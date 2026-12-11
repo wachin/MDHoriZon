@@ -1,3 +1,11 @@
+---
+description: "Yo ya sé cocinar \"básico\" (pensar, hablar, razonar). Pero si me piden hacer sushi, igual no sé exactamente cómo."
+tags:
+  - python
+  - rust
+  - token
+  - pdf
+---
 
 # Qué es un Skill, explicación con analogía de cocina
 

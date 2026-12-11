@@ -1,3 +1,11 @@
+---
+description: "Cuando estás desarrollando un programa asistido por un agente de IA (como Claude Code, Copilot, Cursor, opencode u otros), y además mantienes en el mismo…"
+tags:
+  - linux
+  - qt
+  - pyqt
+  - thunar
+---
 # git sub-módulos de solo consulta para Agente de IA
 
 Cuando estás desarrollando un programa asistido por un agente de IA (como

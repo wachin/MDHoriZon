@@ -1,3 +1,11 @@
+---
+description: "Actualmente OpenAI en su pagina oficial, que se encuentra en:"
+tags:
+  - linux
+  - qt
+  - python
+  - nodejs
+---
 # Instalar Codex CLI en Linux (Guía actualizada 2026)
 
 ![](images/Portada.webp)

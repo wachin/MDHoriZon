@@ -1,3 +1,8 @@
+---
+description: "Los tutoriales de LibreOffice de The Document Foundation están en la siguiente dirección:"
+tags:
+  - libreoffice
+---
 # Tutoriales online de LibreOffice
 
 Por: Washington Indacochea Delgado  

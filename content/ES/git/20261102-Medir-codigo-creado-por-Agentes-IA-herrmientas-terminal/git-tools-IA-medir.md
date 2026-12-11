@@ -1,3 +1,11 @@
+---
+description: "Cuando utilizas un asistente de código o agente de IA trabajando de forma local en tu repositorio Git, es muy común que el proceso se detenga de golpe…"
+tags:
+  - debian
+  - mx-linux
+  - linux
+  - apt
+---
 
 ---
 

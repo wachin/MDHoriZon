@@ -1,3 +1,11 @@
+---
+description: "Los siguientes son los requisitos para este tutorial:"
+tags:
+  - mx-linux
+  - linux
+  - fluxbox
+  - gnome
+---
 # Visual Studio Code no arranca, no funciona con la extensión CodeGeeX en Fluxbox
 
 ![](images/Portada.jpg)

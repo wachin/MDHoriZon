@@ -1,3 +1,8 @@
+---
+description: "Si has usado GitHub por un tiempo, seguramente ya te acostumbraste a ver que los repositorios se ven así:"
+tags:
+  - github
+---
 # ¿Por qué algunos repositorios en GitHub no llevan el nombre de usuario del creador?
 
 Si has usado GitHub por un tiempo, seguramente ya te acostumbraste a ver que los repositorios se ven así:

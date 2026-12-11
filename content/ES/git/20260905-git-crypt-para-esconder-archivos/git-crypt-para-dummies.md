@@ -1,3 +1,11 @@
+---
+description: "Enemigo número 1: Hackers que clonan repositorios privados. Tu arma secreta: git-crypt (¡gratis y de código abierto!)"
+tags:
+  - debian
+  - ubuntu
+  - linux
+  - apt
+---
 # Git-Crypt para Dummies: Cómo Proteger Tus Archivos Sensibles en GitHub
 
 > **Enemigo número 1:** Hackers que clonan repositorios privados.

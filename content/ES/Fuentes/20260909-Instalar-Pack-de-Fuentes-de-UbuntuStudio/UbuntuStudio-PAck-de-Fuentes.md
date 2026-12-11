@@ -1,3 +1,11 @@
+---
+description: "Este tutorial es para sistemas operativos Linux basados en paquetería deb como Debian, MX Linux, Ubuntu, Mint, etc, etc, pero también se podría adaptar a…"
+tags:
+  - debian
+  - ubuntu
+  - mx-linux
+  - linux
+---
 # UbuntuStudio Pack de Fuentes
 
 ![](images/Portada.jpg)

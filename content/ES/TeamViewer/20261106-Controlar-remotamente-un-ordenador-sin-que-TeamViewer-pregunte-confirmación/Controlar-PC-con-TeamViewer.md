@@ -1,3 +1,10 @@
+---
+description: "En algunas ocasiones necesitamos acceder a nuestro ordenador desde otro lugar, ya sea para consultar archivos, ejecutar programas, realizar tareas…"
+tags:
+  - debian
+  - linux
+  - android
+---
 # Cómo controlar remotamente Linux Debian 12 desde un celular Android con TeamViewer sin intervención de otra persona
 
 ![](images/imagen1.jpeg)

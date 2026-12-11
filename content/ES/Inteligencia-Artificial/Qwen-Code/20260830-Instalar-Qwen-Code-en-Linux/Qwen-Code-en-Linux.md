@@ -1,3 +1,9 @@
+---
+description: "poner ese comando en una terminal e instalar Qwen Code"
+tags:
+  - linux
+  - qwen
+---
 
 # Instalar Qwen Code en Linux
 

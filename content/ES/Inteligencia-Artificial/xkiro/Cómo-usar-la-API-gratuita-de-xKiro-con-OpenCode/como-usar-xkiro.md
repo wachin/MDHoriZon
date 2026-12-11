@@ -1,3 +1,11 @@
+---
+description: "Esto resulta especialmente interesante si queremos experimentar con diferentes modelos de IA gratuitos desde OpenCode sin depender de un único proveedor."
+tags:
+  - linux
+  - npm
+  - github
+  - openai
+---
 # Cómo usar la API gratuita de xKiro con OpenCode
 
 [xKiro](https://xkiro.com/) ofrece una API compatible con OpenAI que podemos utilizar en herramientas de programación como OpenCode.

@@ -1,3 +1,11 @@
+---
+description: "Este script fue creado por Freebuff (freebuff.com), el asistente de programación con IA."
+tags:
+  - linux
+  - python
+  - pip
+  - gimp
+---
 # Recursos del manual: diagramas px vs ppp
 
 Este script fue **creado por [Freebuff](https://freebuff.com)** (freebuff.com), el asistente de programación con IA.

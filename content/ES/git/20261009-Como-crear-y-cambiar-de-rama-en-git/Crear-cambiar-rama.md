@@ -1,3 +1,10 @@
+---
+description: "Este tutorial utiliza únicamente los comandos que hemos usado para guardar el logro de rendimiento de PDFAR en una rama de Git y publicarla en GitHub."
+tags:
+  - git
+  - github
+  - pdf
+---
 # Tutorial: Cómo crear y cambiar de rama con Git
 
 Este tutorial utiliza únicamente los comandos que hemos usado para guardar el logro de rendimiento de PDFAR en una rama de Git y publicarla en GitHub.

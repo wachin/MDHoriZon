@@ -1,3 +1,11 @@
+---
+description: "Estaba usando Cursor en MX Linux 23 (que está basado en Debian 12) la versión XFCE y funcionaba todo bien, pero luego instalé el gestor de ventanas…"
+tags:
+  - debian
+  - mx-linux
+  - linux
+  - fluxbox
+---
 # Cursor no arranca, no funciona en Fluxbox en MX Linux 23 XFCE
 
 ![](images/Cursor-no-arranca,-no-funciona-en-Fluxbox-en-MX-Linux-23-XFCE.jpg)

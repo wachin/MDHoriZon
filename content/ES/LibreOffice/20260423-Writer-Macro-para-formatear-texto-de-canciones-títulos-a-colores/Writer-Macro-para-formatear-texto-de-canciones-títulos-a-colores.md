@@ -1,3 +1,8 @@
+---
+description: "Aquí tengo una canción (muy conocida) con acordes:"
+tags:
+  - libreoffice
+---
 
 # LibreOffice Writer Macro para formatear texto de canciones con acordes con corchetes, títulos a color
 

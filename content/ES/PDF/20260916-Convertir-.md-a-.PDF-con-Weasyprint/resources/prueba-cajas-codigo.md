@@ -1,3 +1,12 @@
+---
+description: "Este párrafo contiene un para comparar con las cajas."
+tags:
+  - apt
+  - python
+  - pip
+  - pandoc
+draft: true
+---
 # Prueba de cajas de código
 
 Este párrafo contiene un `código en línea` para comparar con las cajas.

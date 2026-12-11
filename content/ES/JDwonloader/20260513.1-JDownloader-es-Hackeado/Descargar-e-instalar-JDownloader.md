@@ -1,3 +1,11 @@
+---
+description: "Nota: En el canal se menciona este enlace:"
+tags:
+  - debian
+  - ubuntu
+  - linux
+  - apt
+---
 # Actualización Mayo 2026: Hackean a JDownloader
 
 Me encontré con esta noticia:

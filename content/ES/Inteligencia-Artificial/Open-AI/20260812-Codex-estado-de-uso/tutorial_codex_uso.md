@@ -1,3 +1,9 @@
+---
+description: "A veces Codex CLI muestra un aviso como este:"
+tags:
+  - pyqt
+  - chatgpt
+---
 # Cómo revisar el consumo de Codex CLI en ChatGPT Plus
 
 ## ¿Qué significa el mensaje?

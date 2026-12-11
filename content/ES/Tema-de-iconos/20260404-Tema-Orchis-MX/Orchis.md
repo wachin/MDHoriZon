@@ -1,3 +1,11 @@
+---
+description: "Si algo tiene la comunidad de MX Linux es un gran apego a su estética por defecto. Es limpia, profesional y funciona a la perfección."
+tags:
+  - mx-linux
+  - linux
+  - xfce
+  - apt
+---
 # Con el Tema de iconos Orchis en MX Linux 23 XFCE se pueden redimensionar mejor las esquinas de las ventanas porque aparece más rapido
 
 ![](images/Portada.jpg)

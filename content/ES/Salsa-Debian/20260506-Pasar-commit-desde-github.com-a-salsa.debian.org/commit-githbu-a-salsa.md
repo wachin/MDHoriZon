@@ -1,3 +1,11 @@
+---
+description: "Tengo el siguiente problema, hace casi un año creé en salsa.debian.org el proyecto:"
+tags:
+  - debian
+  - kde
+  - apt
+  - git
+---
 # Cómo pasar los commit desde github.com a salsa.debian.org
 
 Tengo el siguiente problema, hace casi un año creé en salsa.debian.org el proyecto:

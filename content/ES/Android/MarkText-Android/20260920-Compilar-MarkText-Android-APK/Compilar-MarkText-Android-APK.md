@@ -1,3 +1,11 @@
+---
+description: "Guía práctica, probada en MX Linux 25 / Debian 13, con Android Studio instalado en y un celular Android conectado por USB."
+tags:
+  - debian
+  - mx-linux
+  - linux
+  - nodejs
+---
 # Cómo compilar MarkText para Android y enviar el APK a tu celular
 
 Guía práctica, probada en **MX Linux 25 / Debian 13**, con **Android Studio instalado en `/opt/android-studio`** y un celular Android conectado por USB.

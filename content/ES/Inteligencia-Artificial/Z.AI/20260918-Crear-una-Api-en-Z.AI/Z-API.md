@@ -1,3 +1,10 @@
+---
+description: "Para crear una clave de API en Zhipu AI (Z.AI), debes registrarte en su plataforma oficial y generar el token de acceso desde la sección de administración…"
+tags:
+  - linux
+  - github
+  - token
+---
 # Como crear una api en zhipu z ai
 
 Ellos tienen unos modelos gratis:

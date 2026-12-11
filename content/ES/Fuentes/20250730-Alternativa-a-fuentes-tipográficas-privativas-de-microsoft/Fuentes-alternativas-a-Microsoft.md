@@ -1,3 +1,11 @@
+---
+description: "Este tutorial es para instalar fuentes gratuitas en Linux que sean una alternativa a las fuentes tipográficas privativas de microsoft, algunas de ellas se…"
+tags:
+  - debian
+  - ubuntu
+  - mx-linux
+  - linux
+---
 ## Instalación de las fuentes libres desde repositorios Linux (Debian/MX Linux/Ubuntu, etc)
 
 ![](images/Portada.jpg)

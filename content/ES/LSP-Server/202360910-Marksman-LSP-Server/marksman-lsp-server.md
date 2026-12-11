@@ -1,3 +1,11 @@
+---
+description: "Marksman es un servidor LSP para Markdown con soporte de wiki-links, ideal para Zettelkasten y note-taking."
+tags:
+  - linux
+  - python
+  - github
+  - markdown
+---
 # Instalar Marksman LSP (binario precompilado, sin .NET SDK)
 
 Marksman es un servidor LSP para Markdown con soporte de wiki-links, ideal para

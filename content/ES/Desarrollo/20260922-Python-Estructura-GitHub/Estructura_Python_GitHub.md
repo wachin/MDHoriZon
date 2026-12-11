@@ -1,3 +1,11 @@
+---
+description: "Si estás empezando a publicar tu primer programa en GitHub es fácil caer en la trampa de poner todo en la raíz, mezclar código con datos y usar nombres…"
+tags:
+  - linux
+  - python
+  - github
+  - pdf
+---
 # Cómo estructurar un proyecto Python para GitHub sin perderte
 
 ![](images/Designer.webp)

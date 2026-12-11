@@ -1,3 +1,11 @@
+---
+description: "En este tutorial vamos a configurar una API de NVIDIA para utilizar modelos de inteligencia artificial desde Qwen Code en Linux."
+tags:
+  - linux
+  - pyqt
+  - apt
+  - github
+---
 # Cómo usar la API gratuita de NVIDIA en Qwen Code para Linux
 
 ![](images/Portada.webp)

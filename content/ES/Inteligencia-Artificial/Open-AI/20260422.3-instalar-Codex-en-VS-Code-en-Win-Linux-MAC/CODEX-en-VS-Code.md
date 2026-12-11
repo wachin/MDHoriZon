@@ -1,3 +1,11 @@
+---
+description: "Codex es el agente de programación de OpenAI que trabaja directamente dentro de tu editor de código, ayudándote a escribir, entender, corregir y…"
+tags:
+  - linux
+  - pyqt
+  - python
+  - github
+---
 # Guía Completa: Cómo instalar y usar Codex de OpenAI (Windows, Linux y macOS)
 
 ![](images/Portada.webp)

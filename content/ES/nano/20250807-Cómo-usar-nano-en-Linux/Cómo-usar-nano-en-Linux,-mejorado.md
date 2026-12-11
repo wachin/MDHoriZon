@@ -1,3 +1,9 @@
+---
+description: "Si vienes de Windows, estás acostumbrado a programas como Bloc de notas o Word donde todo se hace con el mouse."
+tags:
+  - linux
+  - macos
+---
 # Cómo usar Nano en Linux (Pensado para usuarios de Windows)
 
 Si vienes de Windows, estás acostumbrado a programas como **Bloc de notas** o **Word** donde todo se hace con el mouse. En Linux también existen programas gráficos, pero muchas veces necesitarás editar archivos **desde la terminal (pantalla negra)**.

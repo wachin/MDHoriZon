@@ -1,3 +1,8 @@
+---
+description: "¿Te apareció la nueva interfaz de GIMP con herramientas agrupadas y no te gusta? ¿Los iconos se ven demasiado grandes o prefieres usar el tema claro?"
+tags:
+  - gimp
+---
 # 🖌️ Cómo mostrar todas las herramientas en GIMP, ajustar iconos y activar tema claro
 
 ¿Te apareció la nueva interfaz de GIMP con herramientas agrupadas y no te gusta?

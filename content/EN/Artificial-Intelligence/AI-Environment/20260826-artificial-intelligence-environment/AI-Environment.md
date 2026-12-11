@@ -1,3 +1,11 @@
+---
+description: "Definitive guide to prepare a Linux environment where a code agent can investigate, analyze, compile, and document software projects."
+tags:
+  - appimage
+  - debian
+  - linux
+  - pyqt
+---
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg17B8dnErhUFmtXPGKc_u29C6X256Lt5S0Fg1XLHZM6qSCb2QLEi-myuDPcrLYmCDPGd_dN8m3IWWYcrYuXpvgUlXw4OqXqr78sBXbJ8qFcLE_ugEY4HlMhRfkh82w_gHiXk5tnyZ7nD9T3KNQSw6yGQ_rF8EmfUqVQ-G1kWWtyi6ZUOSBJt-xEPqIERA/s1600-rw/Designer.png)
 
 # Complete Guide: Packages for an AI Agent to Work on Linux (Debian 13)

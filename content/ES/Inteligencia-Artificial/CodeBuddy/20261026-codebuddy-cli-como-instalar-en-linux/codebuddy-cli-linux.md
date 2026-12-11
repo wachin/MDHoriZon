@@ -1,3 +1,11 @@
+---
+description: "Si trabajas con herramientas de desarrollo modernas —y especialmente con agentes de IA que corren en la terminal—, tarde o temprano necesitarás una…"
+tags:
+  - debian
+  - ubuntu
+  - mx-linux
+  - linux
+---
 # Cómo instalar Node.js 24 en Ubuntu, Debian y derivados, y cómo dejar a CodeBuddy CLI trabajando sin interrupciones
 
 Si trabajas con herramientas de desarrollo modernas —y especialmente con agentes de IA que corren en la terminal—, tarde o temprano necesitarás una versión reciente de Node.js. Las versiones que incluyen por defecto distribuciones como Debian o Ubuntu suelen quedarse atrás, así que la opción más fiable es tirar de **NodeSource**, que mantiene repositorios actualizados de Node.js para las principales ramas.

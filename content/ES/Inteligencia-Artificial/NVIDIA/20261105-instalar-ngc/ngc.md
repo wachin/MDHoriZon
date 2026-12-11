@@ -1,3 +1,11 @@
+---
+description: "Tutorial: Cómo instalar NVIDIA NGC CLI en Linux Debian, Ubuntu, AV Linux y MX Linux"
+tags:
+  - debian
+  - ubuntu
+  - mx-linux
+  - av-linux
+---
 Tutorial: Cómo instalar NVIDIA NGC CLI en Linux Debian, Ubuntu, AV Linux y MX Linux
 
 Instalación comprobada en AV Linux MXe

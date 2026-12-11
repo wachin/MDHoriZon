@@ -1,3 +1,10 @@
+---
+description: "Para listar métodos, funciones, clases, etc en Visual Studio Code esto se llama:"
+tags:
+  - linux
+  - python
+  - html
+---
 # Visual Studio Code “Outline” (Esquema de símbolos)
 
 ![](images/images/Portada.jpg)

@@ -1,3 +1,8 @@
+---
+description: "Si eres desarrollador y trabajas con Visual Studio Code, es probable que hayas enfrentado este problema o uno similar."
+tags:
+  - git
+---
 # Solucionado: Error de permisos del sandbox en VS Code al migrar repositorios Git
 
 Si eres desarrollador y trabajas con Visual Studio Code, es probable que hayas enfrentado este problema o uno similar. Te cuento mi experiencia y cómo la resolví.

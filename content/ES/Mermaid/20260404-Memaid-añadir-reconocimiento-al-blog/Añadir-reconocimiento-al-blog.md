@@ -1,3 +1,8 @@
+---
+tags:
+  - html
+  - blogger
+---
 # Añadir reconocimiento al blog
 
 Tengo un blog en blogger

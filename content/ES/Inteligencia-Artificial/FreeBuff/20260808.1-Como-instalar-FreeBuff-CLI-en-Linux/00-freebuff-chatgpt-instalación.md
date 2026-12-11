@@ -1,3 +1,11 @@
+---
+description: "Freebuff es un agente de inteligencia artificial para programación que funciona directamente desde la terminal."
+tags:
+  - debian
+  - mx-linux
+  - linux
+  - apt
+---
 # Cómo instalar Freebuff en MX Linux, Debian y derivados
 
 ![](images/Portada.jpg

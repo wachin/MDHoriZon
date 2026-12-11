@@ -1,3 +1,11 @@
+---
+description: "Si estás utilizando AV Linux MXe y decides instalar Konsole como terminal alternativa a Terminology, es posible que al abrir Konsole aparezca un mensaje…"
+tags:
+  - av-linux
+  - linux
+  - konsole
+  - apt
+---
 # Solución: Konsole muestra «not directly running in terminology» y caracteres extraños en AV Linux MXe
 
 ![](images/Portada.jpg)

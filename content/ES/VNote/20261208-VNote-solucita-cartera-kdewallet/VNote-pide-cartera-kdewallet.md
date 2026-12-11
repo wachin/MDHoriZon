@@ -1,3 +1,11 @@
+---
+description: "y cada vez que enciendo la laptop y lo abro aparece el mensaje:"
+tags:
+  - linux
+  - apt
+  - github
+  - gpg
+---
  # VNote pide cada vez que se lo abre en Linux la cartera kdewallet
  
  Estoy usando VNote la versión 4.14.0:

@@ -1,3 +1,11 @@
+---
+description: "Para que puedas usar FreeBuff en AppImage en Linux:"
+tags:
+  - appimage
+  - debian
+  - ubuntu
+  - linux
+---
 # Freebuff AppImage paquetes esenciales de Linux para que funcione 
 
 ![](images/Designer.webp)

@@ -1,3 +1,11 @@
+---
+description: "¿Sabías que puedes convertir prácticamente cualquier página web compatible en una aplicación independiente en Linux?"
+tags:
+  - appimage
+  - linux
+  - deb
+  - github
+---
 # Cómo instalar una página web como aplicación en Linux con Google Chrome
 
 ![](images/01-canva-instalar-pagina-como-app.png)

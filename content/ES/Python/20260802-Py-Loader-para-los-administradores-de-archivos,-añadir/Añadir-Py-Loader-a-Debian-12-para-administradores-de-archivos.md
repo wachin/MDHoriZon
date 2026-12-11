@@ -1,3 +1,11 @@
+---
+description: "He encontrado en MX Linux y además en Debian 13 (Trixie), un pequeño lanzador llamado Py-Loader, que permite ejecutar programas escritos en Python…"
+tags:
+  - debian
+  - mx-linux
+  - linux
+  - pyqt
+---
 # Añadir el lanzador **Py-Loader** (Debian anteriores a 13)
 
 ![](images/Portada.png)

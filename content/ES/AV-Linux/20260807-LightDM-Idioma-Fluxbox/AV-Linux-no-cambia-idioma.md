@@ -1,3 +1,11 @@
+---
+description: "y al cerrar sesión seleccionas otro idioma en el gestor de inicio de sesión, pero al entrar al escritorio el sistema continúa utilizando el idioma…"
+tags:
+  - debian
+  - mx-linux
+  - av-linux
+  - linux
+---
 # LightDM no cambia el idioma de AV Linux MXe 25 al iniciar sesión en Fluxbox
 
 ![](images/Portada.jpg)

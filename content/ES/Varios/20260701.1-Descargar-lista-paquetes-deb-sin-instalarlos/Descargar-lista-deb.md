@@ -1,3 +1,9 @@
+---
+description: "for pkg in $(apt-rdepends cm-super-x11 \"fonts-adf-\" fonts-alee fonts-ancient-scripts fonts-atarismall fonts-beteckna fonts-bpg-georgian fonts-breip…"
+tags:
+  - ubuntu
+  - apt
+---
 # Descargar lista de paquetes deb sin instalarlos
 
 for pkg in $(apt-rdepends \

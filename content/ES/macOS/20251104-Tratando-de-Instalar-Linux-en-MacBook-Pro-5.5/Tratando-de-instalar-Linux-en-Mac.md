@@ -1,3 +1,11 @@
+---
+description: "Estoy probando algunos Linux en una laptop:"
+tags:
+  - ubuntu
+  - mx-linux
+  - linux
+  - fluxbox
+---
 # Tratando de instalar Linux en un MacBook Pro 5.5
 
 Estoy probando algunos Linux en una laptop: 

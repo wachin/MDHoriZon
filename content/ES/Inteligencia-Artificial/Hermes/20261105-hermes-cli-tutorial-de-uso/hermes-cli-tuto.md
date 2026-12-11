@@ -1,3 +1,9 @@
+---
+description: "Para instalar hermes en Linux, macOS, Windows:"
+tags:
+  - linux
+  - macos
+---
 # Hermes CLI: tutorial de uso
 
 Para instalar hermes en Linux, macOS, Windows:

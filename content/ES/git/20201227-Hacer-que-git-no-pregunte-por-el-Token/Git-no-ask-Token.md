@@ -1,3 +1,11 @@
+---
+description: "Debido a que GitHub ha descontinuado el soporte para la autenticación mediante contraseña, el uso de un Personal Access Token (PAT) se ha convertido en un…"
+tags:
+  - linux
+  - git
+  - github
+  - token
+---
 
 # Hacer que git no pregunte por el token Classic en el almacenamiento de credenciales
 

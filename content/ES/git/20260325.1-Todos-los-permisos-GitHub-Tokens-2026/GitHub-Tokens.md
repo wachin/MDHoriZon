@@ -1,3 +1,11 @@
+---
+description: "En GitHub, los Personal Access Tokens (Classic) permiten autenticarte sin necesidad de usar tu contraseña, especialmente cuando trabajas con Git, APIs o…"
+tags:
+  - git
+  - github
+  - ssh
+  - gpg
+---
 
 # Todos los permisos de GitHub Token (Classic) - 2026
 

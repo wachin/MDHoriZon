@@ -1,3 +1,11 @@
+---
+description: "Le puse el título a esta entrada basado en dos circunstancias que me han sucedido:"
+tags:
+  - debian
+  - mx-linux
+  - linux
+  - kde
+---
 # Cómo configurar la cartera KWallet y en Sistemas Operativos no KDE para usar KDE Apps como Viper Browser, etc, y también en KDE
 
 **Fuente:** https://facilitarelsoftwarelibre.blogspot.com/2023/11/como-configurar-la-cartera-kwallet-de-KDE.html

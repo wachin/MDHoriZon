@@ -1,3 +1,8 @@
+---
+description: "Llevo en el mundo de GNU/Linux desde el año 2007 y, a pesar del tiempo y la experiencia, la tecnología siempre encuentra formas de darnos sorpresas sobre…"
+tags:
+  - linux
+---
 # ¿Tu pendrive USB 3.0 realmente funciona a velocidad SuperSpeed en Linux? Cómo comprobarlo desde la terminal
 
 Llevo en el mundo de GNU/Linux desde el año 2007 y, a pesar del tiempo y la experiencia, la tecnología siempre encuentra formas de darnos sorpresas sobre detalles que solemos dar por sentados.

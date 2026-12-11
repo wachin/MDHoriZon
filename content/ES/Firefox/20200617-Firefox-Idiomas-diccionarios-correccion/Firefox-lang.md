@@ -1,3 +1,11 @@
+---
+description: "En antiX y MX Linux no se instala automáticamente el paquete del idioma, y diccionarios de corrección ortográfica, este tutorial es para hacer eso"
+tags:
+  - mx-linux
+  - linux
+  - apt
+  - html
+---
 
 # Firefox, Firefox-ESR Idiomas interfaz & correctores ortográficos - antiX, MX Linux
 

@@ -1,3 +1,11 @@
+---
+description: "MX Linux es especial porque ofrece dos \"sabores\" o formas de gestionar el sistema."
+tags:
+  - debian
+  - ubuntu
+  - mx-linux
+  - linux
+---
 # Configuración de Apagado en Fluxbox para MX Linux 23 XFCE (SysVinit vs Systemd)
 
 MX Linux es especial porque ofrece dos "sabores" o formas de gestionar el sistema. Cuando enciendes tu ordenador y ves el menú del GRUB, te estás enfrentando a esta elección:

@@ -1,3 +1,11 @@
+---
+description: "Si utilizas Qwen Code CLI desde una terminal en Linux, es posible que hayas encontrado un problema muy molesto: cuando Qwen genera una respuesta que ocupa…"
+tags:
+  - linux
+  - konsole
+  - python
+  - github
+---
 # Cómo solucionar el problema de selección de texto largo en Qwen Code CLI en Linux
 
 ![](images/Designer.webp)

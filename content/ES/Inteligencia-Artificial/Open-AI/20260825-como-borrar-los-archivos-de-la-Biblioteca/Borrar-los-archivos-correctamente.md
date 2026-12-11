@@ -1,3 +1,8 @@
+---
+description: "Me sucedió que llegó un momento en el que ya no podía añadir ningún archivo a un chat de ChatGPT para hacer preguntas."
+tags:
+  - chatgpt
+---
 # Cómo borrar los archivos de la biblioteca de ChatGPT cuando se llena
 
 ![](images/Designer.webp)

@@ -1,3 +1,10 @@
+---
+description: "Manual pensado para personas que llegan de Windows a Linux y se topan con GIMP: nada de números misteriosos."
+tags:
+  - linux
+  - gimp
+  - youtube
+---
 # 📘 Guía Didáctica: Píxeles vs Resolución (PPP/PPI) en GIMP
 
 > Manual pensado para personas que llegan de Windows a Linux y se topan con GIMP: nada de números misteriosos.

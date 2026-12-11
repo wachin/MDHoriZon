@@ -1,3 +1,10 @@
+---
+description: "Google AI Studio permite experimentar con los modelos de inteligencia artificial de Google y también obtener una API Key de Gemini para utilizar estos…"
+tags:
+  - python
+  - github
+  - gemini
+---
 ## Tutorial: Cómo crear una API Key gratuita (limitada) de Gemini con Google AI Studio
 
 ### Introducción

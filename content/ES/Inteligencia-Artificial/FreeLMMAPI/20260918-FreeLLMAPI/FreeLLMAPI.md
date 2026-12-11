@@ -1,3 +1,11 @@
+---
+description: "FreeLLMAPI es un router de modelos de inteligencia artificial que permite utilizar los niveles gratuitos de diferentes proveedores mediante una sola API…"
+tags:
+  - appimage
+  - linux
+  - github
+  - token
+---
 # Cómo usar FreeLLMAPI gratis con OpenCode en Linux
 
 **FreeLLMAPI** es un router de modelos de inteligencia artificial que permite utilizar los niveles gratuitos de diferentes proveedores mediante una sola API compatible con OpenAI.

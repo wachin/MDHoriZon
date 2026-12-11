@@ -1,3 +1,8 @@
+---
+description: "Puede ocurrir que cuando descargamos un archivo SVG, a veces ocurre algo extraño: -> vemos el dibujo, pero no podemos editar partes internas, como teclas…"
+tags:
+  - inkscape
+---
 # ¿Por qué no podía editar partes de un archivo SVG? (Y cómo solucionarlo)
 
 ![](images/Qué-hacer-si-no-pudo-editar-partes-de-un-SVG.png)

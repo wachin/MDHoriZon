@@ -1,3 +1,11 @@
+---
+description: "La inteligencia artificial está avanzando rápidamente y Google ofrece una plataforma llamada Google AI Studio, destinada a experimentar con sus modelos de…"
+tags:
+  - html
+  - css
+  - javascript
+  - youtube
+---
 # Google AI Studio: qué es, cómo funciona y por qué actualmente puede pedir un plan de pago
 
 La inteligencia artificial está avanzando rápidamente y Google ofrece una plataforma llamada **Google AI Studio**, destinada a experimentar con sus modelos de inteligencia artificial y a desarrollar aplicaciones utilizando tecnologías como Gemini.

@@ -1,3 +1,11 @@
+---
+description: "Aquí tienes el tutorial redactado especialmente para tu blog."
+tags:
+  - debian
+  - ubuntu
+  - mx-linux
+  - linux
+---
 Aquí tienes el tutorial redactado especialmente para tu blog. Está estructurado paso a paso, utilizando **exclusivamente** los comandos y soluciones que te funcionaron en nuestra sesión, y explicando el *por qué* de cada paso para que los lectores lo entiendan fácilmente.
 
 Puedes copiar y pegar este texto directamente en tu editor de Markdown para el blog.

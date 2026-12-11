@@ -1,3 +1,11 @@
+---
+description: "Cuando instalé VirtualBox 7.2 en MX Linux 23 (basado en Debian 12), me encontré con un mensaje bastante extraño al abrir la configuración USB de una…"
+tags:
+  - debian
+  - ubuntu
+  - mx-linux
+  - linux
+---
 
 
 # VirtualBox 7.2 error sobre MX Linux 23 (Debian 12) No se puede enumerar dispositivos USB

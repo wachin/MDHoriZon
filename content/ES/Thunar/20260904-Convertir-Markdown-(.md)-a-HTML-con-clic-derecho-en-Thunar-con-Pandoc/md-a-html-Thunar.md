@@ -1,3 +1,11 @@
+---
+description: "Si utilizamos Thunar como administrador de archivos y trabajamos frecuentemente con documentos Markdown, podemos crear una Acción personalizada que…"
+tags:
+  - debian
+  - ubuntu
+  - mx-linux
+  - av-linux
+---
 # Cómo convertir Markdown (.md) a HTML con clic derecho en Thunar usando Pandoc
 
 ![](images/Portada.jpg)

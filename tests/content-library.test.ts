@@ -34,12 +34,26 @@ const documents = markdownFiles(contentRoot).map((path) => ({
   text: readFileSync(path, 'utf8'),
 }))
 
-const manifest = buildManifest(documents)
+// Publishing excludes drafts; the assertions that are about *reading the library* ask for them, and the
+// ones about what a reader sees use the default. One document is a draft today (a renderer test).
+const manifest = buildManifest(documents, { includeDrafts: true })
+const published = buildManifest(documents)
 
 describe('the real content library', () => {
   it('indexes every document', () => {
     expect(documents.length).toBeGreaterThan(100)
     expect(manifest.articles).toHaveLength(documents.length)
+  })
+
+  it('keeps a draft in the library but out of what a reader sees', () => {
+    const drafts = manifest.articles.filter((article) => article.draft)
+
+    expect(published.articles).toHaveLength(documents.length - drafts.length)
+    for (const draft of drafts) {
+      expect(published.articles.map((article) => article.id)).not.toContain(
+        draft.id,
+      )
+    }
   })
 
   it('has no document the engine cannot make sense of', () => {

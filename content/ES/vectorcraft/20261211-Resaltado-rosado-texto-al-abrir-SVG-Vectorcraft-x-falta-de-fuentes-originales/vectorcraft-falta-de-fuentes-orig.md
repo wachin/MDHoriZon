@@ -1,3 +1,10 @@
+---
+description: "Cuando abrimos un archivo SVG en Vectorcraft y observamos que muchas palabras aparecen resaltadas con un fondo rosado:"
+tags:
+  - ubuntu
+  - linux
+  - macos
+---
 # Cómo solucionar el resaltado rosado del texto al abrir archivos SVG en Vectorcraft por falta de fuentes tipográficas
 
 Cuando abrimos un archivo SVG en Vectorcraft y observamos que muchas palabras aparecen resaltadas con un fondo rosado:

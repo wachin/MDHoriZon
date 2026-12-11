@@ -1,3 +1,11 @@
+---
+description: "Si te gusta vivir en la terminal, ya conoces el problema: cada agente de IA CLI (Claude Code, Aider, Codex CLI, OpenCode, Cline...) quiere su propia API…"
+tags:
+  - linux
+  - systemd
+  - git
+  - github
+---
 # Cómo crear y usar tu API key de OpenRouter en Linux
 
 Si te gusta vivir en la terminal, ya conoces el problema: cada agente de IA CLI (Claude Code, Aider, Codex CLI, OpenCode, Cline...) quiere su propia API key, su propio proveedor y su propio método de pago. Tu tarjeta termina repartida entre tres nubes y tus credenciales desperdigadas por media docena de archivos de configuración.

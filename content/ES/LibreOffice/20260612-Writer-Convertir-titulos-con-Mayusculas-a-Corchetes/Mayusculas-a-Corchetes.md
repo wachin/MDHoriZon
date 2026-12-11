@@ -1,3 +1,9 @@
+---
+description: "Si trabajas con canciones cristianas, cancioneros, archivos de acordes o letras para grupos de alabanza, seguramente te has encontrado con documentos como…"
+tags:
+  - libreoffice
+  - html
+---
 
 # Macro para LibreOffice Writer que convierte automáticamente los títulos de secciones en canciones con acordes
 

@@ -1,3 +1,9 @@
+---
+description: "Antes de empezar, hay que entender algunos términos. Yo tampoco los entendía, pero con el tiempo los aprendí:"
+tags:
+  - token
+  - deepseek
+---
 # Guía completa de DeepSeek API desde cero
 
 ![](images/Designer.webp)

@@ -1,3 +1,11 @@
+---
+description: "Usando los paquetes instalados ( , , ), puedes convertir un PDF a Markdown manualmente."
+tags:
+  - debian
+  - mx-linux
+  - linux
+  - apt
+---
 
 # Manual para convertir PDF a Markdown en MX Linux 23 (Debian 12)
 

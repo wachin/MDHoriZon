@@ -1,3 +1,9 @@
+---
+description: "Si alguna vez has necesitado tomar capturas de pantalla de LibreOffice Draw en inglés para un tutorial, un artículo o simplemente porque prefieres…"
+tags:
+  - pyqt
+  - libreoffice
+---
 # Cómo lanzar LibreOffice Draw en inglés desde la terminal (y por qué te será útil)
 
 Si alguna vez has necesitado tomar capturas de pantalla de LibreOffice Draw en inglés para un tutorial, un artículo o simplemente porque prefieres trabajar con la interfaz en otro idioma, seguramente te habrás encontrado con que cambiar el idioma de toda la suite es un proceso tedioso.

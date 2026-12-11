@@ -1,3 +1,11 @@
+---
+description: "Si alguna vez le pediste a ChatGPT, Claude o cualquier IA que te escribiera un prompt para Microsoft Designer Image Creator…"
+tags:
+  - youtube
+  - deepseek
+  - chatgpt
+  - claude
+---
 # Cómo pedirle a una IA que cree prompts para Microsoft Designer Image Creator (sin que se corten)
 
 Si alguna vez le pediste a ChatGPT, Claude o cualquier IA que te escribiera un prompt para **Microsoft Designer Image Creator** ([https://designer.microsoft.com/image-creator](https://designer.microsoft.com/image-creator)) y al pegarlo te apareció cortado a la mitad, este post es para ti.

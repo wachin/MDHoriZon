@@ -1,3 +1,11 @@
+---
+description: "Para poderlo usar en Linux debes de usarlo como deb o como AppImage, vea los siguientes tutoriales:"
+tags:
+  - appimage
+  - debian
+  - ubuntu
+  - mx-linux
+---
 # Cómo usar VNote el mejor editor de Markdown gratis, para mí, en Linux + klatexformula (fórmulas matemáticas y científicas) + Tutorial
 
 ![](images/Portada.jpg)

@@ -1,3 +1,11 @@
+---
+description: "Al usar siempre funciona bien porque antes de poner ese comando cierro kate si estuviera abierto."
+tags:
+  - debian
+  - mx-linux
+  - av-linux
+  - linux
+---
 # En AV Linux MXe, con el tema oscuro, qt6ct no funciona
 
 Al usar `QT_QPA_PLATFORMTHEME=kde kate` siempre funciona bien porque antes de poner ese comando cierro kate si estuviera abierto. 

@@ -1,3 +1,11 @@
+---
+description: "Este tutorial explica cómo convertir archivos Markdown ( ) en documentos PDF directamente desde la terminal, tanto en un Linux de escritorio (probado en…"
+tags:
+  - debian
+  - ubuntu
+  - linux
+  - apt
+---
 # Convertir Markdown a PDF con Pandoc y WeasyPrint en Linux y Termux
 
 ## Introducción

@@ -1,3 +1,8 @@
+---
+description: "Cuando trabajamos con logotipos o vectores complejos en Inkscape, a veces nos encontrarnos con este problema:"
+tags:
+  - inkscape
+---
 # Cómo crear una silueta sólida sin huecos en Inkscape (solución definitiva)
 
 Cuando trabajamos con logotipos o vectores complejos en Inkscape, a veces nos encontrarnos con este problema:

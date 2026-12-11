@@ -1,3 +1,9 @@
+---
+description: "En MX Linux viene una herramdienta llamada , allí buscando la palabra:"
+tags:
+  - mx-linux
+  - linux
+---
 
 # Paquetes de desarrollo para paquetes deb en MX Linux
 

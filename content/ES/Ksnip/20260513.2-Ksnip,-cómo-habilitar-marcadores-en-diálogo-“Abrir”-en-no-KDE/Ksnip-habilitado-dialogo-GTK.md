@@ -1,3 +1,11 @@
+---
+description: "Si usas Ksnip en Linux que no es KDE o basado en KDE alguna vez pensaste:"
+tags:
+  - linux
+  - kde
+  - qt
+  - fluxbox
+---
 ## Ksnip, cómo habilitar marcadores y búsqueda de archivos en el diálogo “Abrir”en escritorios no KDE ( XFCE, Fluxbox, etc)
 
 ![](images/Portada.png)

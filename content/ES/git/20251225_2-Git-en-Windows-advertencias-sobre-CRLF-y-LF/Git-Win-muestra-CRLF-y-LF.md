@@ -1,3 +1,11 @@
+---
+description: "Estaba trabajando en mi repositorio de GitHub desde Windows 10 y, al intentar agregar archivos, Git me mostraba este mensaje:"
+tags:
+  - linux
+  - python
+  - git
+  - github
+---
 # Git en Windows muestra advertencias sobre CRLF y LF: qué significa y cómo solucionarlo
 
 ### ❓ El problema

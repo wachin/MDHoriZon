@@ -1,3 +1,11 @@
+---
+description: "PROBLEMA.-- Tengo una carpeta que contiene el contenido de una carpeta de archivos de la ayuda de qt creator, quiero convertir cada archivo a markdown…"
+tags:
+  - debian
+  - ubuntu
+  - linux
+  - qt
+---
 
 # Convertir ayuda de programas HTML a MD y luego a DOCX y a PDF
 

@@ -1,3 +1,11 @@
+---
+description: "Si alguna vez has abierto un repositorio en GitHub y has visto esto:"
+tags:
+  - ubuntu
+  - python
+  - pip
+  - rust
+---
 # ¿Por qué algunos repositorios de GitHub tienen una carpeta `src`?
 
 Si alguna vez has abierto un repositorio en GitHub y has visto esto:
