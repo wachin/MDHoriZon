@@ -1489,7 +1489,7 @@ tags:
 
 ## LSP-Server
 
-### `ES/LSP-Server/202360910-Marksman-LSP-Server/marksman-lsp-server.md`
+### `ES/LSP-Server/20260910-Marksman-LSP-Server/marksman-lsp-server.md`
 
 Title: Instalar Marksman LSP (binario precompilado, sin .NET SDK)
 
@@ -1936,7 +1936,7 @@ tags:
 
 ## VirtualBox
 
-### `ES/VirtualBox/202609001-VirtualBox-7.2-MX-23-No-se-puede-enumerar-dispositivos-USB/VirtuaBox-no-se-puede-enumerar-USB.md`
+### `ES/VirtualBox/20260901-VirtualBox-7.2-MX-23-No-se-puede-enumerar-dispositivos-USB/VirtuaBox-no-se-puede-enumerar-USB.md`
 
 Title: VirtualBox 7.2 error sobre MX Linux 23 (Debian 12) No se puede enumerar dispositivos USB
 
