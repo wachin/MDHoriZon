@@ -81,7 +81,10 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('mermaid diagrams', () => {
+// Mermaid is a real, large dependency: the first diagram in a file initialises it. Under a full-suite run
+// that start-up has been seen to take longer than the default 5 s, failing on time rather than on behaviour
+// (the same file passes alone). The assertions are unchanged; only the budget is explicit.
+describe('mermaid diagrams', { timeout: 30_000 }, () => {
   // Measured, not assumed: Mermaid puts a class on the `<svg>` for some diagram types and none for
   // others (sequence and pie mark their content instead), and the state diagram's class is lowercased.
   const DIAGRAMS: Array<[string, string, string]> = [
