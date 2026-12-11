@@ -1,30 +1,40 @@
 #!/usr/bin/env node
 /**
- * Drafts `description` and `tags` frontmatter for every entry under `content/`, for a human to review.
+ * Drafts `description` and `tags` frontmatter for every entry under `content/`.
  *
- * It writes `docs/content-metadata.md` and **touches nothing else**. The drafts are deliberately
- * mechanical: a description is the entry's own first paragraph, trimmed, and tags come from the program
- * folder plus a dictionary of technologies the text names. Nothing here invents a claim about an
- * article, which is why everything it produces is marked as a draft.
+ * Two modes, one implementation of the drafting:
  *
- * Usage: node tools/metadata-drafts.mjs [--limit N]
+ *   node tools/metadata-drafts.mjs           write docs/content-metadata.md (a review index)
+ *   node tools/metadata-drafts.mjs --apply   write the frontmatter into each entry that has none
+ *
+ * `--apply` never overwrites frontmatter that already exists, so it is safe to run again after adding
+ * entries: it fills the gaps and leaves what a person has edited alone.
+ *
+ * The drafts are deliberately mechanical — a description is the entry's own first paragraph, trimmed;
+ * tags are technologies the text actually names, from a fixed vocabulary — because a machine should not
+ * put a claim about an article into the article. The rest of the metadata (title, date, language,
+ * program, category) is derived from the folders and the heading, so it is not written here: one source
+ * of truth, no field to keep in sync.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
+import { parse as parseYaml } from 'yaml'
 
 const repoRoot = resolve(import.meta.dirname, '..')
 const contentRoot = join(repoRoot, 'content')
 const output = join(repoRoot, 'docs', 'content-metadata.md')
+const apply = process.argv.includes('--apply')
 
-/** Longest description worth drafting. Google truncates snippets around 160 characters. */
+/** Longest description worth drafting. Search results show about 160 characters. */
 const DESCRIPTION_LIMIT = 155
 /** More than this and the tags stop helping anyone. */
-const TAG_LIMIT = 5
+const TAG_LIMIT = 4
 
 /**
  * Technologies worth naming in a tag, in a fixed order so the output is deterministic.
  *
- * Only entries here are ever emitted: an unknown word in an article does not become a tag.
+ * Only entries here are ever emitted: an unknown word in an article does not become a tag. The program
+ * is deliberately absent — it is already a field of the model, and a tag that repeats it says nothing.
  */
 const VOCABULARY = [
   ['appimage', /\bappimage\b/i],
@@ -105,6 +115,22 @@ const markdownFiles = (directory) =>
     return entry.name.endsWith('.md') ? [path] : []
   })
 
+/** The frontmatter block, if the entry already has one, and the body without it. */
+function splitFrontmatter(text) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/.exec(text)
+
+  if (match === null) return { data: undefined, body: text }
+
+  try {
+    const data = parseYaml(match[1])
+    return typeof data === 'object' && data !== null
+      ? { data, body: text.slice(match[0].length) }
+      : { data: undefined, body: text }
+  } catch {
+    return { data: undefined, body: text }
+  }
+}
+
 /** Fenced blocks and inline code say nothing about the article, and often contain noise. */
 const withoutCode = (text) =>
   text
@@ -124,53 +150,7 @@ const plain = (text) =>
     .replace(/\s+/g, ' ')
     .trim()
 
-/**
- * A description is the entry's own opening paragraph.
- *
- * Paragraphs that are only an image, a table, a heading, a quote or a one-liner are not summaries, so
- * they are skipped. A first paragraph that reads like an aside ("Tengo un blog…") is still used — it is
- * the author's own words — but flagged, because a human should decide.
- */
-function describe(body) {
-  const text = withoutCode(body)
-  const blocks = text.split(/\n[ \t]*\n/)
-
-  for (const block of blocks) {
-    const trimmed = block.trim()
-
-    if (trimmed === '' || trimmed.startsWith('#')) continue
-    if (/^\|/.test(trimmed)) continue
-    if (/^[![|<]/.test(trimmed)) continue
-
-    const sentence = plain(trimmed)
-
-    if (sentence.length < 40) continue
-    // A credits line or a banner of categories is not a summary of anything.
-    if (/^(?:por|autor|última actualización|fuente)\s*:/i.test(sentence))
-      continue
-    if ((sentence.match(/ · /g) ?? []).length >= 2) continue
-
-    const whole = wholeSentence(sentence)
-    const cut =
-      sentence.length <= DESCRIPTION_LIMIT
-        ? sentence
-        : whole !== undefined && whole !== ''
-          ? whole
-          : `${trimmedAtWord(sentence)}…`
-
-    return {
-      text: cut,
-      aside: /^(?:tengo|estoy|hoy|hace|hola|aquí|hoy en día)/i.test(sentence),
-    }
-  }
-
-  return { text: '', aside: false }
-}
-
-/**
- * The last complete sentence that fits, if there is one: "Cómo instalar X. Luego…" reads better than a
- * colon and an ellipsis where the author had not finished a thought.
- */
+/** The last complete sentence that fits, so a description does not stop mid-thought. */
 function wholeSentence(sentence) {
   const room = sentence.slice(0, DESCRIPTION_LIMIT)
   const end = room.lastIndexOf('. ')
@@ -189,17 +169,59 @@ function trimmedAtWord(sentence) {
   )
 }
 
-function tagsFor(program, body, title) {
-  const tags = []
-  const slug = (program ?? '').toLowerCase()
+/**
+ * A description is the entry's own opening paragraph.
+ *
+ * Paragraphs that are only an image, a table, a heading, a quote or a one-liner are not summaries, so
+ * they are skipped. An opening that reads like an aside or a credits line is reported rather than used
+ * as if it summarised something.
+ */
+function describe(body) {
+  for (const block of withoutCode(body).split(/\n[ \t]*\n/)) {
+    const trimmed = block.trim()
 
-  // The program is the category; the tag makes it usable as a filter alongside the others.
-  if (slug !== '') tags.push(slug)
+    if (trimmed === '' || trimmed.startsWith('#')) continue
+    if (/^[![|<]/.test(trimmed)) continue
+
+    const sentence = plain(trimmed)
+
+    // The check runs on the *plain* text: the credits line in the real library is written
+    // `**Fuente:** https://…`, and testing the raw Markdown let it through as a description.
+    if (
+      /^(?:por|autor|autora|fuente|publicado|última actualización|actualizado)\s*:/i.test(
+        sentence,
+      )
+    )
+      continue
+    // A banner of categories ("Tutorial · Linux · Debian") is not a summary either.
+    if ((sentence.match(/ · /g) ?? []).length >= 2) continue
+
+    if (sentence.length < 40) continue
+
+    const whole = wholeSentence(sentence)
+    const text =
+      sentence.length <= DESCRIPTION_LIMIT
+        ? sentence
+        : whole !== undefined && whole !== ''
+          ? whole
+          : `${trimmedAtWord(sentence)}…`
+
+    return {
+      text,
+      aside: /^(?:tengo|estoy|hoy|hace|hola|aquí|hoy en día)/i.test(sentence),
+    }
+  }
+
+  return { text: '', aside: false }
+}
+
+function tagsFor(text, title) {
+  const tags = []
 
   for (const [tag, pattern] of VOCABULARY) {
     if (tags.length >= TAG_LIMIT) break
-    if (tags.includes(tag)) continue
-    if (pattern.test(title) || pattern.test(body)) tags.push(tag)
+    if (!tags.includes(tag) && (pattern.test(title) || pattern.test(text)))
+      tags.push(tag)
   }
 
   return tags
@@ -208,61 +230,115 @@ function tagsFor(program, body, title) {
 /** A JSON string is a valid YAML double-quoted scalar, escapes included. */
 const yaml = (value) => JSON.stringify(value)
 
-const limitArgument = process.argv.indexOf('--limit')
-const limit =
-  limitArgument === -1 ? Infinity : Number(process.argv[limitArgument + 1])
+function frontmatterFor({ description, tags }) {
+  const lines = ['---']
 
-const entries = markdownFiles(contentRoot)
-  .map((file) => {
-    const path = file.slice(contentRoot.length + 1)
-    const body = readFileSync(file, 'utf8')
-    const withoutFrontmatter = body.replace(/^---\n[\s\S]*?\n---\n?/, '')
-    const title =
-      /^ {0,3}#[ \t]+(.+)$/m.exec(withoutFrontmatter)?.[1].trim() ?? ''
-    const program = path.split('/')[1]
-    const { text, aside } = describe(withoutFrontmatter)
+  if (description !== '') lines.push(`description: ${yaml(description)}`)
 
-    return {
-      path,
-      title,
-      description: text,
-      aside,
-      tags: tagsFor(program, plain(withoutFrontmatter), title),
+  if (tags.length > 0) {
+    lines.push('tags:')
+    for (const tag of tags) lines.push(`  - ${tag}`)
+  }
+
+  lines.push('---', '')
+
+  return lines.join('\n')
+}
+
+function collect() {
+  return markdownFiles(contentRoot)
+    .map((file) => {
+      const path = file.slice(contentRoot.length + 1)
+      const raw = readFileSync(file, 'utf8')
+      const { data, body } = splitFrontmatter(raw)
+      const heading = /^ {0,3}#[ \t]+(.+)$/m.exec(body)?.[1].trim() ?? ''
+      const text = plain(body)
+
+      // What a person already wrote wins: this tool drafts, it does not overrule.
+      const authored =
+        typeof data?.description === 'string' && data.description.trim() !== ''
+      const draft = describe(body)
+      const description = authored ? data.description.trim() : draft.text
+      const tags = Array.isArray(data?.tags)
+        ? data.tags.map(String)
+        : tagsFor(text, heading)
+
+      return {
+        file,
+        path,
+        title: heading,
+        description,
+        tags,
+        hasFrontmatter: data !== undefined,
+        needsWriting: data === undefined,
+        // Worth a human's attention: nothing yet, too short to tell a reader anything, or still the
+        // draft taken from an opening that reads like an aside. The list shrinks as descriptions are
+        // rewritten, which is the point of it.
+        aside:
+          description === '' ||
+          description.length < 70 ||
+          (description === draft.text && draft.aside),
+      }
+    })
+    .sort((left, right) => left.path.localeCompare(right.path, 'es'))
+}
+
+let entries = collect()
+
+if (apply) {
+  const written = []
+  const skipped = []
+
+  for (const entry of entries) {
+    if (!entry.needsWriting) {
+      skipped.push(entry.path)
+      continue
     }
-  })
-  .sort((a, b) => a.path.localeCompare(b.path, 'es'))
-  .slice(0, limit)
 
-const aside = entries.filter((entry) => entry.aside || entry.description === '')
+    const raw = readFileSync(entry.file, 'utf8')
+    writeFileSync(entry.file, frontmatterFor(entry) + raw)
+    written.push(entry.path)
+  }
+
+  console.log(`wrote frontmatter into ${written.length} entries`)
+  console.log(`left alone (already had some): ${skipped.length}`)
+
+  // The index below describes the files as they are now, not as they were before writing.
+  entries = collect()
+}
+
+const drafts = entries.filter((entry) => entry.aside)
 const lines = [
-  '# Content metadata — drafts for review',
+  '# Content metadata',
   '',
-  'Generated by `node tools/metadata-drafts.mjs` from the entries under `content/`. **Nothing here has been',
-  'written into your files.** Copy what you agree with into the top of an entry, and delete the rest.',
+  apply
+    ? 'The `description` and `tags` of every entry live at the top of its own Markdown file, where they can\nbe read and edited beside the text they describe. This document is an index of them: one page to scan\nall of them, generated by `node tools/metadata-drafts.mjs` from the files themselves.'
+    : 'Drafts generated by `node tools/metadata-drafts.mjs` from the entries under `content/`, **not written**\ninto your files. Run the same command with `--apply` to write them where you can edit them.',
   '',
-  'How each draft was made:',
+  'How each was made:',
   '',
   "- **description**: the entry's own first paragraph, with Markdown removed and trimmed to 155 characters",
-  "  (the length search results show). It is the author's words, not a new claim about the article.",
-  '- **tags**: the program folder, plus technologies the title or the text actually names — from a fixed',
-  '  vocabulary, so an unknown word never becomes a tag. Five at most.',
+  "  (about what a search result shows). It is the author's words, not a new claim about the article.",
+  '- **tags**: technologies the title or the text actually names, from a fixed vocabulary, four at most.',
+  '  The programme is not tagged: it is already a field of the model.',
   '',
-  `Entries: **${entries.length}** · programs: **${new Set(entries.map((e) => e.path.split('/')[1])).size}**`,
+  '`title`, `date`, `language`, `program` and `category` are **not** written: they come from the heading and',
+  'the folders, so there is one source of truth and no field to keep in sync.',
   '',
-  '## What to check before you paste',
-  '',
-  '- A description should say what the reader *gets*, not only how the entry starts. Where the first',
-  '  paragraph is an aside or a command list, the draft is marked **needs a hand-written description**.',
-  '- Tags are suggestions. Remove the ones you would not use to search, and add ones the vocabulary',
-  '  cannot know about.',
-  '- `date`, `title`, `language`, `program` and `category` stay derived from the folders and the heading:',
-  '  there is nothing to add for them.',
+  `Entries: **${entries.length}** · with frontmatter: **${entries.filter((e) => e.hasFrontmatter).length}**`,
   '',
 ]
 
-if (aside.length > 0) {
-  lines.push(`### Needs a hand-written description (${aside.length})`, '')
-  for (const entry of aside) lines.push(`- \`${entry.path}\``)
+if (drafts.length > 0) {
+  lines.push(
+    `### Descriptions worth rewriting by hand (${drafts.length})`,
+    '',
+    'Nothing yet, under 70 characters, or taken from an opening that reads like an aside. The words are',
+    "the author's own — they are just too short, or too much of a lead-in, to tell a reader what the",
+    'entry gives them:',
+    '',
+  )
+  for (const entry of drafts) lines.push(`- \`${entry.path}\``)
   lines.push('')
 }
 
@@ -271,6 +347,7 @@ lines.push('---', '')
 let currentProgram = ''
 for (const entry of entries) {
   const program = entry.path.split('/')[1] ?? ''
+
   if (program !== currentProgram) {
     currentProgram = program
     lines.push(`## ${program}`, '')
@@ -278,20 +355,12 @@ for (const entry of entries) {
 
   lines.push(`### \`${entry.path}\``, '')
   if (entry.title !== '') lines.push(`Title: ${entry.title}`, '')
-
-  lines.push(
-    '```markdown',
-    '---',
-    `description: ${yaml(entry.description)}`,
-    'tags:',
-  )
-  for (const tag of entry.tags) lines.push(`  - ${tag}`)
-  lines.push('---', '```', '')
+  lines.push('```markdown', frontmatterFor(entry).trimEnd(), '```', '')
 }
 
 writeFileSync(output, `${lines.join('\n')}\n`)
 
 console.log(`wrote ${output}`)
 console.log(
-  `entries ${entries.length} · need a hand-written description ${aside.length}`,
+  `entries ${entries.length} · with frontmatter ${entries.filter((e) => e.hasFrontmatter).length} · need a hand-written description ${drafts.length}`,
 )
