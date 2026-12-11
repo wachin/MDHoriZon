@@ -13,6 +13,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildManifest } from '../src/core/content/manifest'
+import { isDateFolder } from '../src/core/content/article'
 import type { Article } from '../src/core/content/article'
 
 const repoRoot = resolve(import.meta.dirname, '..')
@@ -34,8 +35,6 @@ const documents = markdownFiles(contentRoot).map((path) => ({
 }))
 
 const manifest = buildManifest(documents)
-
-const DATE_FOLDER = /^\d{8}/
 
 describe('the real content library', () => {
   it('indexes every document', () => {
@@ -85,22 +84,43 @@ describe('the real content library', () => {
     ).toBe(true)
   })
 
-  it('keeps identity and grouping separate: a collection is never a date folder', () => {
+  it('keeps identity and grouping separate: the entry’s own date folder is not its group', () => {
+    // The rule is that an article is *stored* in a dated folder, not *about* it. This assertion used
+    // to say "no collection ever ends in a date folder", which was an observation about the first
+    // library rather than the rule — and the library grew an entry filed inside a dated sub-collection
+    // (`…/20200718-Diccionario-ES-LibreOffice/20260829-…/…`), where the outer folder is a grouping
+    // label that happens to start with digits. Stripping it would be wrong: that one is the series.
     for (const article of manifest.articles) {
-      const last = article.collection.split('/').at(-1) ?? ''
+      const section = article.path.split('/').slice(0, -1)
+      const dated = isDateFolder(section.at(-1) ?? '')
 
-      expect(
-        DATE_FOLDER.test(last),
-        `${article.path} → ${article.collection}`,
-      ).toBe(false)
+      expect(article.collection, article.path).toBe(
+        dated ? section.slice(0, -1).join('/') : section.join('/'),
+      )
+
+      // The bug this guards against is one category per article: an article stored in a dated folder
+      // must never be grouped *by* that folder. A folder without a date is the group itself, so it
+      // legitimately is the collection.
+      if (dated) {
+        expect(article.collection, article.path).not.toBe(section.join('/'))
+      }
     }
+  })
+
+  it('groups a nested dated folder as a series, keeping the outer folder in the collection', () => {
+    const nested = manifest.articles.find((article) =>
+      article.collection.includes('/20200718-Diccionario-ES-LibreOffice'),
+    )
+
+    // Present today; if the content is reorganised this test says so instead of failing obscurely.
+    expect(nested?.path).toContain('20260829-')
   })
 
   it('turns a date folder into a real calendar date', () => {
     for (const article of manifest.articles) {
       const dated = article.section
         .split('/')
-        .some((segment) => DATE_FOLDER.test(segment))
+        .some((segment) => isDateFolder(segment))
 
       if (!dated) continue
       // An invalid date folder is reported instead of guessed at, so it may legitimately be absent.
@@ -164,7 +184,7 @@ describe('the real content library', () => {
       (article) => article.cover !== null,
     )
     const dated = manifest.articles.filter((article) =>
-      article.section.split('/').some((segment) => DATE_FOLDER.test(segment)),
+      article.section.split('/').some((segment) => isDateFolder(segment)),
     )
     const languages = new Map<string, number>()
     const programs = new Set<string>()

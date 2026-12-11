@@ -149,7 +149,7 @@ function readLanguage(segment: string | undefined): string | undefined {
 }
 
 /** Whether a folder is named after a date: eight digits, and a real calendar date. */
-function isDateFolder(segment: string): boolean {
+export function isDateFolder(segment: string): boolean {
   const digits = /^(\d{8})/.exec(segment)
 
   if (digits === null) return false
