@@ -876,6 +876,10 @@ The PWA offline mechanism and mobile offline library may share concepts, but the
 - [ ] Add SEO title.
 - [ ] Add description.
 - [ ] Add Open Graph metadata.
+- [ ] Render every article to its own HTML file at build time, with its text in the HTML rather than only in the bundle.
+- [ ] Give every page a canonical link.
+- [ ] Declare the page language (`lang`), and `hreflang` for the ES/EN pair.
+- [ ] Generate `sitemap.xml` and `robots.txt` from the article list.
 - [ ] Add appropriate favicon/app icons later.
 
 ### Bootstrap status

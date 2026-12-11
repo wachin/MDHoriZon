@@ -18,13 +18,13 @@ Current state: **Phases 0–9 are complete** — foundation, the Markdown render
 golden test suite, code blocks and tables, mathematics with KaTeX, Mermaid diagrams, the reading experience
 (typography, theming, table of contents), a document's own relative assets, and the content model. The app still
 renders `tests/fixtures/Golden-Test-Document.md` as a Phase 1 preview; **`content/` now holds the real library**
-(122 documents in `content/<LANG>/<Program>/<YYYYMMDD…>/`), and Phase 10 (content loading) is what will serve it.
+(133 documents in `content/<LANG>/<Program>/<YYYYMMDD…>/`, at the time of writing), and Phase 10 (content loading) is what will serve it.
 Several earlier phases carry open checkboxes that belong to later work — article navigation and search interfaces
 (Phase 17), offline storage (Phases 11–12) and real-browser/WebView verification (Phase 20). Check `ROADMAP.md`
 for the current list rather than trusting this paragraph.
 
 The content model is [ADR 0009](docs/architecture/0009-content-model.md): identity comes from the folder tree, not
-from frontmatter — measured, **none** of the 122 real documents declares any — and legacy Blogger markup (embedded
+from frontmatter — measured, **none** of the real documents declares any — and legacy Blogger markup (embedded
 players, image size hints) is rescued in the text before rendering, so raw HTML still never reaches the tree.
 Playing a video in place is a click-to-play facade
 ([ADR 0010](docs/architecture/0010-media-and-embeds.md)): a paragraph that is only a video link shows the still
@@ -127,7 +127,7 @@ Never report work as complete based only on "it looked right in the browser".
 | `tests/articles/example.md`                | The target of the cross-directory relative link. Keep it short and keep both of its relative paths working.                                                                                                                               |
 | `package-lock.json`                        | Generated. Never hand-edit it; change dependencies through npm.                                                                                                                                                                           |
 | `.gitignore`                               | Hand-curated (Capacitor, Android/iOS, keystores, secrets). Never overwrite it with a template default.                                                                                                                                    |
-| `public/images/default-cover.webp`         | The cover used by entries with no image of their own (56 of 122). Deleting it leaves those entries with a broken image.                                                                                                                   |
+| `public/images/default-cover.webp`         | The cover used by entries with no image of their own (47 at the time of writing). Deleting it leaves those entries with a broken image.                                                                                                   |
 | `.prettierignore`                          | Keeps the spec documents byte-stable. Do not remove `ROADMAP.md` or `tests/fixtures/` from it.                                                                                                                                            |
 | `vite.config.ts`                           | `base` is `/MDHoriZon/` in production and overridable with `VITE_BASE`. Do not hard-code a different base. `previewFixtureImages` copies the fixture's images into the build so the deployed preview resolves what the document asks for. |
 
