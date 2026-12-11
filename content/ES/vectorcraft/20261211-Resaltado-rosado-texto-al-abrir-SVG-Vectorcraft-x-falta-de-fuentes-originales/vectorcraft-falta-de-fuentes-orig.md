@@ -55,17 +55,25 @@ Este es probablemente el paso más importante, porque para recuperar la aparienc
 
 Vectorcraft dispone de una herramienta específica para ello:
 
-**Type → Find Font** (Texto → Buscar fuente).
+**Type → Find Font** (Texto → Buscar fuente)
+
+
 
 Esta herramienta permite consultar las fuentes utilizadas en el documento e identificar aquellas que no están disponibles en el sistema.
 
 Podemos utilizarla de la siguiente manera:
 
-1. Abrir el archivo SVG en Vectorcraft.
-2. Entrar en el menú **Type**.
-3. Seleccionar **Find Font**.
-4. Examinar la lista de fuentes utilizadas en el documento.
-5. Identificar las fuentes que aparecen como faltantes o sustituidas.
+- Abrir el archivo SVG en Vectorcraft.
+- Entrar en el menú **Texto**.
+- Seleccionar **Buscar Fuente**
+
+![](vectorcraft-falta-de-fuentes-orig_assets/03-Texto-Buscar-fuente.png)
+
+- Examinar la lista de fuentes utilizadas en el documento:
+
+![](images/04-la-herramienta-señala-las-fuentes-faltantes.png)
+
+- Identificar las fuentes que aparecen como faltantes o sustituidas.
 
 Vectorcraft distingue entre diferentes situaciones:
 
