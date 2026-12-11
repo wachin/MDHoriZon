@@ -1,6 +1,4 @@
-Aquí tienes tu HTML convertido a **Markdown limpio y listo para tu blog**:
-
----
+# Tratando de instalar Linux en un MacBook Pro 5.5
 
 Estoy probando algunos Linux en una laptop: 
 

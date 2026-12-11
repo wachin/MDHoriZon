@@ -1,5 +1,4 @@
-
-
+# Hermes CLI: tutorial de uso
 
 Para instalar hermes en Linux, macOS, Windows:
 

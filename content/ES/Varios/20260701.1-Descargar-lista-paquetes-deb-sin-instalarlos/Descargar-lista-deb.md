@@ -1,4 +1,4 @@
-
+# Descargar lista de paquetes deb sin instalarlos
 
 for pkg in $(apt-rdepends \
 cm-super-x11 "fonts-adf-*" \

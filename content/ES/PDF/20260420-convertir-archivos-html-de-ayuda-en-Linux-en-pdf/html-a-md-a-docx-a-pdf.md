@@ -11,9 +11,9 @@ Necesitas tener Python instalado. Además, necesitas instalar una librería muy 
 
 Este paquete está en Debian, Ubuntu
 
-[packages.debian.org/python3-html2text](packages.debian.org/python3-html2text)
+[packages.debian.org/python3-html2text](https://packages.debian.org/python3-html2text)
 
-[packages.ubuntu.com/python3-html2text](packages.ubuntu.com/python3-html2text)
+[packages.ubuntu.com/python3-html2text](https://packages.ubuntu.com/python3-html2text)
 
 Abre tu terminal o consola de comandos y ejecuta:
 

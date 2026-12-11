@@ -1,5 +1,5 @@
 
-### Cómo crear un token en GitLab con permisos similares a los de GitHub
+# Cómo crear un token en GitLab con permisos similares a los de GitHub
 
 ![](images/Token-Gitlab-como-Github.jpg)
 

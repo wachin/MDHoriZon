@@ -457,7 +457,7 @@ y se abrirá el programa.
 
 ### Proyectos de programas en Qt en GitHub
 
-Puede buscar en [www.github.com](www.github.com) las palabras:
+Puede buscar en [www.github.com](https://www.github.com) las palabras:
 
 Text Editor Qt
 
