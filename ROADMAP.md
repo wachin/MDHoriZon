@@ -1041,6 +1041,8 @@ Once the content model is stable:
 - [ ] Recently read articles.
 - [ ] Reading position persistence.
 - [ ] Previous/next article navigation.
+- [ ] Show related articles at the end of an article, with thumbnails.
+- [ ] Decide what the bottom of an article shows when nothing is related (the newest articles, or nothing).
 - [ ] Table of contents.
 
 Do not add these merely because they are common in note applications. Each feature should improve the reading experience.
