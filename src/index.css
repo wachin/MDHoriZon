@@ -299,6 +299,42 @@ body {
   }
 }
 
+/*
+ * On a truly wide screen the centred 64 rem container leaves a wide empty margin to the left of the
+ * navigator, which is exactly the space it should be using. So from here the page goes full-bleed
+ * and the grid becomes three columns: the navigator against the left edge of the window, the article
+ * dead centre, a matching empty column on the right to keep it centred.
+ *
+ * The breakpoint is 82 rem (1312 px), not 64: the three columns need 13 rem on each side plus the
+ * 46 rem reading measure and the gaps — about 77 rem — and a little more so that a 15 px scrollbar
+ * does not squeeze the side columns below their minimum. Below it the two-column layout above stays
+ * as it is.
+ */
+@media (min-width: 82rem) {
+  #root {
+    max-width: none;
+  }
+
+  .page-header {
+    max-width: var(--layout-width);
+    margin-inline: auto;
+  }
+
+  .page-layout {
+    grid-template-columns:
+      minmax(13rem, 1fr) minmax(0, var(--reading-width))
+      minmax(13rem, 1fr);
+    gap: 2.5rem;
+  }
+
+  .heading-sidebar {
+    /* The first column is the flexible one: pushing the navigator to its start puts it against the
+       window's left edge instead of against the article. */
+    justify-self: start;
+    width: 13rem;
+  }
+}
+
 .heading-nav {
   font-size: 0.9375rem;
 }
