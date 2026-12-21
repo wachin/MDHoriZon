@@ -69,6 +69,9 @@ describe('App', { timeout: 30_000 }, () => {
         .querySelector('meta[name="description"]')
         ?.getAttribute('content'),
     ).toMatch(/AppImage/)
+
+    // The shell is English; this article is not.
+    expect(document.documentElement.lang).toBe('es')
   })
 
   it('navigates from the index to an article without reloading the page', () => {

@@ -32,6 +32,7 @@ function App() {
         ? 'MDHoriZon'
         : 'Not found — MDHoriZon',
     route.kind === 'article' ? route.article.description : undefined,
+    route.kind === 'article' ? route.article.language : undefined,
   )
 
   return (
