@@ -23,15 +23,21 @@ export function relatedCards(
   articles: readonly Article[],
   options: {
     hrefFor: (article: Article) => string
-    resolveThumbnail?: (src: string) => string
+    /**
+     * The full URL of an article's thumbnail. Passing the article rather than its `src` is deliberate:
+     * an image of the article's own is written relative to its document and resolves against that,
+     * while the fallback cover lives in `public/` — two different bases the caller owns.
+     */
+    thumbnailFor?: (article: Article) => string
   },
 ): RelatedCard[] {
-  const resolve = options.resolveThumbnail ?? ((src: string) => src)
+  const thumbnail =
+    options.thumbnailFor ?? ((article: Article) => coverFor(article).src)
 
   return articles.map((article) => ({
     title: article.title,
     href: options.hrefFor(article),
-    thumbnail: resolve(coverFor(article).src),
+    thumbnail: thumbnail(article),
     ...(metaOf(article) === undefined ? {} : { meta: metaOf(article) }),
   }))
 }

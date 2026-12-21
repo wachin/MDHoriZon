@@ -1,81 +1,133 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
 /**
  * Mermaid is mocked here for the same reason as in the golden document test: `mermaid.render` needs
- * layout measurements jsdom does not have, so rendering the fixture for real would exercise the
- * failure path seven times and make this smoke test slow enough to time out under load. Diagrams have
- * their own tests.
+ * layout measurements jsdom does not have, and a real diagram would exercise the failure path.
  */
 vi.mock('./core/mermaid/loader', () => ({
   renderMermaid: () => new Promise(() => undefined),
   parseMermaid: () => Promise.resolve(),
 }))
 
-// Smoke test for the application shell and the toolchain: jsdom, Testing Library and the jest-dom
-// matchers are wired up, and the application really renders the golden fixture through the core.
-//
-// The timeout is raised because every case here renders the whole contract document — 900 lines with
-// tables, formulas and code — which takes a couple of seconds on its own and more than the 5 s default
-// when the suite is running its files in parallel.
+const APPIMAGE = '/es/appimage/20260916-que-es-una-appimage/appimage/'
+
+/** Opens a path in the browser history and tells the application, as a real navigation would. */
+const go = (pathname: string): void => {
+  act(() => {
+    window.history.pushState(null, '', pathname)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+  })
+}
+
+beforeEach(() => {
+  window.history.replaceState(null, '', '/')
+})
+
+afterEach(() => {
+  window.history.replaceState(null, '', '/')
+  document.title = ''
+  document.head.querySelector('meta[name="description"]')?.remove()
+})
+
 describe('App', { timeout: 30_000 }, () => {
-  it('mounts and renders a single top-level heading', () => {
+  it('shows the content index at the root, grouped by programme', () => {
     render(<App />)
 
-    const headings = screen.getAllByRole('heading', { level: 1 })
-    expect(headings.length).toBeGreaterThanOrEqual(1)
-    expect(headings[0]).toHaveTextContent('MDHoriZon')
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Articles' }),
+    ).toBeDefined()
+    expect(
+      screen.getByRole('heading', { level: 2, name: /AppImage/ }),
+    ).toBeDefined()
+    // Every article is reachable from the index.
+    expect(screen.getAllByRole('link').length).toBeGreaterThan(100)
   })
 
-  it('offers the theme control', () => {
+  it('links each index card to that article’s URL', () => {
+    render(<App />)
+
+    const link = screen
+      .getAllByRole('link')
+      .find((element) => element.getAttribute('href') === APPIMAGE)
+
+    expect(link).toBeDefined()
+  })
+
+  it('renders an article when its path is opened directly', () => {
+    window.history.replaceState(null, '', APPIMAGE)
+    render(<App />)
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Qué es una AppImage/ }),
+    ).toBeDefined()
+    // The tab title names the article, and the description becomes the meta description.
+    expect(document.title).toBe('Qué es una AppImage y cómo usarla — MDHoriZon')
+    expect(
+      document.head
+        .querySelector('meta[name="description"]')
+        ?.getAttribute('content'),
+    ).toMatch(/AppImage/)
+  })
+
+  it('navigates from the index to an article without reloading the page', () => {
+    render(<App />)
+
+    fireEvent.click(
+      screen.getByRole('link', { name: /Qué es una AppImage y cómo usarla/ }),
+    )
+
+    expect(window.location.pathname).toBe(APPIMAGE)
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Qué es una AppImage/ }),
+    ).toBeDefined()
+    expect(
+      screen.queryByRole('heading', { level: 1, name: 'Articles' }),
+    ).toBeNull()
+  })
+
+  it('shows the article’s heading outline beside it', async () => {
+    window.history.replaceState(null, '', APPIMAGE)
+    render(<App />)
+
+    const nav = await screen.findByRole('navigation', { name: 'Headings' })
+
+    expect(nav.querySelectorAll('a').length).toBeGreaterThan(2)
+  })
+
+  it('offers the theme toggle in the header', () => {
     render(<App />)
 
     expect(
       screen.getByRole('button', { name: /switch to (?:dark|light) theme/i }),
-    ).toBeInTheDocument()
+    ).toBeDefined()
   })
 
-  it('builds a table of contents whose every link resolves to a heading', () => {
-    render(<App />)
-
-    const contents = screen.getByRole('navigation', {
-      name: /table of contents/i,
-    })
-    const links = [...contents.querySelectorAll('a')]
-
-    expect(links.length).toBeGreaterThan(10)
-    // The point of reading the headings back out of the DOM: an anchor that does not exist would be
-    // a table of contents that silently goes nowhere.
-    for (const link of links) {
-      const id = (link.getAttribute('href') ?? '').slice(1)
-
-      expect(id, link.textContent ?? '').not.toBe('')
-      expect(document.getElementById(id), id).not.toBeNull()
-    }
-  })
-
-  it('renders the golden fixture, not a sample', () => {
+  it('answers an unknown path with a not-found page that links back to the index', () => {
+    window.history.replaceState(null, '', '/es/does-not-exist/')
     render(<App />)
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /Golden Test Document/ }),
-    ).toBeInTheDocument()
-    expect(screen.getAllByRole('table').length).toBeGreaterThanOrEqual(11)
+      screen.getByRole('heading', { level: 1, name: 'Page not found' }),
+    ).toBeDefined()
+
+    fireEvent.click(screen.getByRole('link', { name: 'Back to the index' }))
+
+    expect(window.location.pathname).toBe('/')
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Articles' }),
+    ).toBeDefined()
   })
 
-  it('keeps the fixture’s unsafe links from being followed', () => {
-    const { container } = render(<App />)
-
-    expect(container.querySelector('a[href^="javascript:"]')).toBeNull()
-    expect(container.querySelector('a[href^="data:"]')).toBeNull()
-  })
-
-  it('shows the image that cannot be resolved by its alternative text', () => {
+  it('follows the back button, which is what the popstate listener is for', () => {
+    window.history.replaceState(null, '', APPIMAGE)
     render(<App />)
 
+    go('/')
+
     expect(
-      screen.getByAltText('This image intentionally does not exist'),
-    ).toBeInTheDocument()
+      screen.getByRole('heading', { level: 1, name: 'Articles' }),
+    ).toBeDefined()
   })
 })

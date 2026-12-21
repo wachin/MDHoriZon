@@ -129,13 +129,16 @@ describe('cards from articles', () => {
     expect(built.thumbnail).toBe('images/default-cover.webp')
   })
 
-  it('lets the caller resolve the base the thumbnails live under', () => {
+  it('lets the caller resolve the thumbnail, because two bases are involved', () => {
     const [built] = relatedCards([article], {
       hrefFor: () => '/algo/',
-      resolveThumbnail: (src) => `/MDHoriZon/${src}`,
+      thumbnailFor: (other) =>
+        `/MDHoriZon/content/${other.section}/images/Portada.jpg`,
     })
 
-    expect(built.thumbnail).toBe('/MDHoriZon/images/Portada.jpg')
+    expect(built.thumbnail).toBe(
+      '/MDHoriZon/content/ES/Android-Studio/20260414.2-Instalar-Android-Studio/images/Portada.jpg',
+    )
   })
 
   it('leaves the URL to the caller, since the model has no opinion about it', () => {
