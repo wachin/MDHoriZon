@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import goldenDocument from '../tests/fixtures/Golden-Test-Document.md?raw'
+import { HeadingNavigator } from './components/HeadingNavigator'
 import { MarkdownRenderer } from './components/MarkdownRenderer'
+import { ReadingProgress } from './components/ReadingProgress'
 import { TableOfContents } from './components/TableOfContents'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { readHeadings } from './core/navigation/headings'
@@ -43,6 +45,8 @@ function App() {
 
   return (
     <main>
+      <ReadingProgress />
+
       <header className="page-header">
         <h1>MDHoriZon</h1>
         <ThemeSwitcher />
@@ -53,13 +57,23 @@ function App() {
         </p>
       </header>
 
-      <TableOfContents headings={headings} />
+      <div className="page-layout">
+        <aside className="heading-sidebar">
+          <HeadingNavigator headings={headings} />
+        </aside>
 
-      <article ref={article}>
-        <MarkdownRenderer documentUrl={documentUrl}>
-          {document}
-        </MarkdownRenderer>
-      </article>
+        <div className="page-content">
+          <div className="page-toc-narrow">
+            <TableOfContents headings={headings} />
+          </div>
+
+          <article ref={article}>
+            <MarkdownRenderer documentUrl={documentUrl}>
+              {document}
+            </MarkdownRenderer>
+          </article>
+        </div>
+      </div>
     </main>
   )
 }

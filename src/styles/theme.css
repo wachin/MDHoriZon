@@ -63,6 +63,8 @@
 
   --line-height-body: 1.7;
   --reading-width: 46rem;
+  /* The page is wider than the text: the heading navigator needs a column of its own. */
+  --layout-width: 64rem;
 }
 
 /* Dark because the operating system says so, for as long as the reader has not chosen light. */

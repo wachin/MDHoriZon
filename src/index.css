@@ -25,7 +25,7 @@ body {
 }
 
 #root {
-  max-width: var(--reading-width);
+  max-width: var(--layout-width);
   margin: 0 auto;
   /* `dvh` units are not used on purpose: an older WebView that does not understand them would
      collapse the padding, and this layout has nothing to gain from them. */
@@ -229,4 +229,122 @@ body {
 .related-meta {
   color: var(--text-secondary);
   font-size: 0.8125rem;
+}
+
+/* -------------------------------------------------------------------------------------------
+ * Reading progress (Phase 17)
+ *
+ * A thin line at the top of the viewport that fills as the document is scrolled. It is fixed and
+ * out of the flow, so it costs no layout and never shifts the text. The bar is scaled, not resized:
+ * `scaleX` is a compositor operation, a width change is a layout one.
+ * ----------------------------------------------------------------------------------------- */
+
+.reading-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 100;
+  /* Never in the way of a tap or a text selection. */
+  pointer-events: none;
+}
+
+.reading-progress-bar {
+  block-size: 100%;
+  background: var(--link-color);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* -------------------------------------------------------------------------------------------
+ * Heading navigator (Phase 17)
+ *
+ * A second column on a wide screen, the same idea as the outline pane of Obsidian or VNote: it
+ * stays put while the article scrolls past, and the heading the reader is inside is marked. On a
+ * narrow screen the column is gone and the collapsed list above the article takes over — there is
+ * no room for two columns on a phone.
+ * ----------------------------------------------------------------------------------------- */
+
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-content {
+  max-width: var(--reading-width);
+}
+
+.heading-sidebar {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .page-layout {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .heading-sidebar {
+    display: block;
+    position: sticky;
+    /* Clear of the progress line, and no taller than the screen it sits beside. */
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+
+  .page-toc-narrow {
+    display: none;
+  }
+}
+
+.heading-nav {
+  font-size: 0.9375rem;
+}
+
+.heading-nav-title {
+  margin: 0 0 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.heading-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heading-list :is(ol) {
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 0.75rem;
+  list-style: none;
+}
+
+.heading-list li {
+  margin: 0;
+}
+
+.heading-link {
+  display: block;
+  padding: 0.2rem 0.5rem;
+  border-inline-start: 2px solid transparent;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.heading-link:hover,
+.heading-link:focus-visible {
+  color: var(--link-color);
+}
+
+.heading-link[aria-current='location'] {
+  border-inline-start-color: var(--link-color);
+  color: var(--link-color);
+  font-weight: 600;
 }
