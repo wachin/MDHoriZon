@@ -701,10 +701,10 @@ The web application fetches Markdown and assets from the deployed content source
 
 Requirements:
 
-- [ ] Content manifest.
-- [ ] Version identifier.
-- [ ] Relative asset resolution.
-- [ ] Error handling.
+- [x] Content manifest.
+- [x] Version identifier.
+- [x] Relative asset resolution.
+- [x] Error handling.
 
 ### Source C — Downloaded local content
 

@@ -52,5 +52,14 @@ not part of this release.
 
 ## [Unreleased]
 
-Phase 10 (content loading), Phase 11 (offline library), Phase 13 (search-engine publishing) and
-Phase 17 (search and navigation interfaces) are next; see `ROADMAP.md`.
+### Added
+
+- **Content loading (Phase 10)** — the application serves the real library: an index grouped by
+  programme (133 articles in 56 programmes), one page per article at a real path derived from its
+  folders, the outline beside the article, related articles below it, and a `404.html` fallback so
+  every path works on GitHub Pages.
+- A content `version` in the manifest (deterministic fingerprint of the documents) for caches and the
+  offline library to come.
+
+Phase 11 (offline library), Phase 13 (search-engine publishing) and Phase 17 (search and navigation
+interfaces) are next; see `ROADMAP.md`.
