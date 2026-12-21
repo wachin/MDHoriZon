@@ -9,8 +9,9 @@ import {
 import { ThemeSwitcher } from './ThemeSwitcher'
 
 /**
- * The theme control. What matters is not that three pills appear but that the choice reaches the
- * document — the attribute the stylesheet keys off — and survives a reload.
+ * The theme control. What matters is that the choice reaches the document — the attribute the
+ * stylesheet keys off — that the icon says what a click will do, and that the choice survives a
+ * reload.
  */
 
 /** A system that always says light, so a failure cannot be blamed on the environment. */
@@ -33,49 +34,72 @@ afterEach(() => {
   delete document.documentElement.dataset.theme
 })
 
-describe('the theme switcher', () => {
-  it('offers system, light and dark as one labelled group', () => {
+describe('the theme toggle', () => {
+  it('is one button, named by what clicking it will do', () => {
     stubLightSystem()
     initialiseTheme()
     render(<ThemeSwitcher />)
 
-    // A radio group is what this is, so that is what assistive technology must be told.
-    expect(screen.getByRole('group', { name: /colour theme/i })).toBeDefined()
-    expect(screen.getAllByRole('radio')).toHaveLength(3)
-    for (const name of ['System', 'Light', 'Dark']) {
-      expect(screen.getByRole('radio', { name })).toBeDefined()
-    }
+    // On a light page the moon is offered: the icon is the mode you are going to get.
+    expect(
+      screen.getByRole('button', { name: 'Switch to dark theme' }),
+    ).toBeDefined()
+    expect(document.querySelector('[data-icon="moon"]')).not.toBeNull()
   })
 
-  it('shows the preference that is in force', () => {
+  it('shows the sun in a dark theme', () => {
     stubLightSystem()
     localStorage.setItem(THEME_STORAGE_KEY, 'dark')
     initialiseTheme()
     render(<ThemeSwitcher />)
 
     expect(
-      (screen.getByRole('radio', { name: 'Dark' }) as HTMLInputElement).checked,
-    ).toBe(true)
-    expect(
-      (screen.getByRole('radio', { name: 'Light' }) as HTMLInputElement)
-        .checked,
-    ).toBe(false)
+      screen.getByRole('button', { name: 'Switch to light theme' }),
+    ).toBeDefined()
+    expect(document.querySelector('[data-icon="sun"]')).not.toBeNull()
   })
 
-  it('applies and remembers the chosen theme', () => {
+  it('applies the theme it switches to, and remembers it', () => {
     stubLightSystem()
     initialiseTheme()
     render(<ThemeSwitcher />)
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Dark' }))
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Switch to dark theme' }),
+    )
 
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark')
+
+    // And back: one button, two states.
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Switch to light theme' }),
+    )
+
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light')
   })
 
-  it('keeps the control in step with the theme when it changes from outside', () => {
+  it('follows the system until the reader clicks, then keeps the choice', () => {
+    stubLightSystem()
+    initialiseTheme()
+    render(<ThemeSwitcher />)
+
+    // A first visit is still `system`, so the OS decides and the moon is offered.
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull()
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Switch to dark theme' }),
+    )
+
+    // The click makes the choice explicit.
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark')
+  })
+
+  it('keeps the icon in step when the theme changes from outside', () => {
     // The store is a module singleton, so another part of the app can change the theme too; the
-    // control must follow rather than show a stale choice.
+    // control must follow rather than show a stale icon.
     stubLightSystem()
     initialiseTheme()
     render(<ThemeSwitcher />)
@@ -83,21 +107,9 @@ describe('the theme switcher', () => {
     // A state change from outside React has to be flushed before it can be asserted.
     act(() => setThemePreference('dark'))
 
+    expect(document.querySelector('[data-icon="sun"]')).not.toBeNull()
     expect(
-      (screen.getByRole('radio', { name: 'Dark' }) as HTMLInputElement).checked,
-    ).toBe(true)
-  })
-
-  it('lets the reader go back to following the system', () => {
-    stubLightSystem()
-    localStorage.setItem(THEME_STORAGE_KEY, 'dark')
-    initialiseTheme()
-    render(<ThemeSwitcher />)
-
-    fireEvent.click(screen.getByRole('radio', { name: 'System' }))
-
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('system')
-    // The system here is light, so the page follows it again.
-    expect(document.documentElement.dataset.theme).toBe('light')
+      screen.getByRole('button', { name: 'Switch to light theme' }),
+    ).toBeDefined()
   })
 })

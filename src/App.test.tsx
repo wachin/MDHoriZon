@@ -32,7 +32,7 @@ describe('App', { timeout: 30_000 }, () => {
     render(<App />)
 
     expect(
-      screen.getByRole('group', { name: /colour theme/i }),
+      screen.getByRole('button', { name: /switch to (?:dark|light) theme/i }),
     ).toBeInTheDocument()
   })
 

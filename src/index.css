@@ -35,7 +35,7 @@ body {
 .page-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1rem;
   padding-bottom: 1.25rem;
@@ -56,61 +56,28 @@ body {
 
 /* Theme switcher ---------------------------------------------------------- */
 
-.theme-switcher {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  /* A fieldset with no border: the grouping is for assistive technology, which announces the legend. */
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.theme-switcher legend {
-  /* Visually hidden but still read out; the options are self-explanatory on screen. */
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.theme-switcher label {
-  padding: 0.4rem 0.7rem;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  /* Touch target: 44px is the smallest comfortable target, so the padding above is not decorative. */
-  min-height: 2.75rem;
+.theme-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  /* A full 44 px square: the smallest comfortable touch target. */
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
 }
 
-.theme-switcher input {
-  /* The radio is a real control for keyboard and assistive technology; the pill around it is the
-     visual state. Hiding it with `display: none` would remove it from the tab order. */
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.theme-switcher input:checked + span {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.theme-switcher label:has(input:checked) {
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
   border-color: var(--link-color);
+  color: var(--link-color);
 }
 
-.theme-switcher label:has(input:focus-visible) {
+.theme-toggle:focus-visible {
   outline: 2px solid var(--link-color);
   outline-offset: 2px;
 }
