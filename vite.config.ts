@@ -68,6 +68,13 @@ export default defineConfig(({ mode }) => ({
     normalizeBase(process.env.VITE_BASE) ??
     (mode === 'production' ? githubPagesBase : '/'),
   plugins: [react(), previewFixtureImages()],
+  build: {
+    // Without this Vite targets the newest widely available browsers and minifies CSS media queries
+    // into the modern range form (`(width>=64rem)`). Older Android and iOS WebViews do not understand
+    // that form and would skip the whole block, which is how the heading panel would disappear on
+    // exactly the devices this project is meant to run on. An explicit target keeps `(min-width: …)`.
+    cssTarget: ['chrome87', 'firefox78', 'safari14', 'edge88'],
+  },
   test: {
     // jsdom matches the browsers the renderer targets and is what React component tests
     // need. Node-only tests opt out per file with `// @vitest-environment node`.
