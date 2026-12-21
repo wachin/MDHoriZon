@@ -1044,6 +1044,8 @@ Once the content model is stable:
 - [ ] Show related articles at the end of an article, with thumbnails.
 - [ ] Decide what the bottom of an article shows when nothing is related (the newest articles, or nothing).
 - [ ] Table of contents.
+- [ ] Show reading progress as a thin bar under the top edge, filling as the article is scrolled.
+- [ ] Show the document's headings in a panel beside the article, marking the heading the reader is in.
 
 Do not add these merely because they are common in note applications. Each feature should improve the reading experience.
 
