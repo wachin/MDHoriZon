@@ -48,7 +48,15 @@ function HeadingList({
             href={`#${node.heading.id}`}
             aria-current={node.heading.id === active ? 'location' : undefined}
           >
-            {node.heading.text}
+            <span className="heading-label">{node.heading.text}</span>
+            {/* How many sub-headings this branch has, as an outline pane shows it. Decorative: the
+                link's name stays the heading's text, and a count read out between the title and the
+                next link would be noise. */}
+            {node.children.length > 0 ? (
+              <span className="heading-count" aria-hidden="true">
+                {node.children.length}
+              </span>
+            ) : null}
           </a>
           {node.children.length > 0 ? (
             <HeadingList nodes={node.children} active={active} />

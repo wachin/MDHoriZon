@@ -74,13 +74,23 @@ describe('the heading navigator', () => {
       '#one-a',
       '#two',
     ])
-    expect(links.map((link) => link.textContent)).toEqual([
-      'First',
-      'First child',
-      'Second',
-    ])
+    expect(
+      links.map((link) => link.querySelector('.heading-label')?.textContent),
+    ).toEqual(['First', 'First child', 'Second'])
     // The child sits inside the nested list of its parent, not beside it.
     expect(nav.querySelectorAll('ol ol a')).toHaveLength(1)
+  })
+
+  it('shows how many sub-headings a branch has, as an outline pane does', () => {
+    render(<HeadingNavigator headings={headings} />)
+    const nav = screen.getByRole('navigation', { name: 'Headings' })
+    const counts = [...nav.querySelectorAll('.heading-count')]
+
+    // "First" has one child ("First child"); the other two have none and carry no badge.
+    expect(counts.map((count) => count.textContent)).toEqual(['1'])
+    expect(counts[0].getAttribute('aria-hidden')).toBe('true')
+    // The badge is decoration: the link's accessible name is still just the heading's text.
+    expect(screen.getByRole('link', { name: 'First' })).toBeDefined()
   })
 
   it('marks the heading the reader is inside with aria-current', async () => {

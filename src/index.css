@@ -278,10 +278,11 @@ body {
   display: none;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 67rem) {
   .page-layout {
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: 2.5rem;
+    /* 15 rem of navigator, a 24 px gutter, then the article: the narrowest this fits is about 67 rem. */
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1.5rem;
     align-items: start;
   }
 
@@ -305,12 +306,11 @@ body {
  * and the grid becomes three columns: the navigator against the left edge of the window, the article
  * dead centre, a matching empty column on the right to keep it centred.
  *
- * The breakpoint is 82 rem (1312 px), not 64: the three columns need 13 rem on each side plus the
- * 46 rem reading measure and the gaps — about 77 rem — and a little more so that a 15 px scrollbar
- * does not squeeze the side columns below their minimum. Below it the two-column layout above stays
- * as it is.
+ * The breakpoint is 84 rem (1344 px), not 64: the three columns need 15 rem on each side plus the
+ * 46 rem reading measure, the gaps and a little more so that a 15 px scrollbar does not squeeze the
+ * side columns below their minimum. Below it the two-column layout above stays as it is.
  */
-@media (min-width: 82rem) {
+@media (min-width: 84rem) {
   #root {
     max-width: none;
   }
@@ -322,27 +322,27 @@ body {
 
   .page-layout {
     grid-template-columns:
-      minmax(13rem, 1fr) minmax(0, var(--reading-width))
-      minmax(13rem, 1fr);
-    gap: 2.5rem;
+      minmax(15rem, 1fr) minmax(0, var(--reading-width))
+      minmax(15rem, 1fr);
+    gap: 1.5rem;
   }
 
   .heading-sidebar {
     /* The first column is the flexible one: pushing the navigator to its start puts it against the
        window's left edge instead of against the article. */
     justify-self: start;
-    width: 13rem;
+    width: 15rem;
   }
 }
 
 .heading-nav {
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
 }
 
 .heading-nav-title {
   margin: 0 0 0.5rem;
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -354,24 +354,62 @@ body {
   list-style: none;
 }
 
+/*
+ * The tree. A nested list carries a vertical guide along its left edge, and each of its items draws a
+ * short tick back to that guide — the connector lines an outline pane draws, which is what makes a
+ * deep heading list readable at a glance. They are 1 px borders in the border colour, not a second
+ * colour to maintain.
+ */
 .heading-list :is(ol) {
   margin: 0;
+  margin-inline-start: 0.15rem;
   padding: 0;
-  padding-inline-start: 0.75rem;
+  padding-inline-start: 0.7rem;
+  border-inline-start: 1px solid var(--border-color);
   list-style: none;
 }
 
 .heading-list li {
+  position: relative;
   margin: 0;
 }
 
+.heading-list :is(ol) > li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.65rem;
+  inset-inline-start: -0.7rem;
+  inline-size: 0.45rem;
+  block-size: 1px;
+  background: var(--border-color);
+}
+
 .heading-link {
-  display: block;
-  padding: 0.2rem 0.5rem;
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+  padding: 0.1rem 0.4rem;
   border-inline-start: 2px solid transparent;
   color: var(--text-secondary);
-  line-height: 1.35;
+  line-height: 1.3;
   text-decoration: none;
+}
+
+.heading-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+/* The count of sub-headings, as an outline pane shows it: a small pill on the right of its entry. */
+.heading-count {
+  flex: none;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  line-height: 1.5;
 }
 
 .heading-link:hover,
