@@ -18,3 +18,16 @@
    private mode, a full quota and no storage at all. Nothing is sent anywhere.
 5. **Tags are a filter, not a category tree**: the index shows a tag cloud from `buildTagIndex`, each chip
    opening the search for that tag.
+
+## Update — the header search (22 December 2026)
+
+The author asked for the Ask Ubuntu pattern: a small search box **always in the header** that you type
+into directly, with a panel dropping down below it instead of a separate page taking over.
+
+- `HeaderSearch` sits in the page header on every page. Focused and empty, its panel explains what the
+  query understands (every word must appear, `tag:<name>`, accents and case ignored). As you type it
+  lists up to six live matches with the matched words marked, each linking straight to the article;
+  **Enter** or "See all results" goes to `/search/?q=…` for the full list.
+- The query gained the `tag:<name>` operator (`searchArticles`), accent- and case-insensitive like the
+  rest; `tag:debian gimp` combines it with words.
+- Escape and a click outside close the panel; the layout uses only theme variables.

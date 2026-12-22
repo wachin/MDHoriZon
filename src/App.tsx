@@ -4,6 +4,7 @@ import { ArticleView } from './components/ArticleView'
 import { NotFound } from './components/NotFound'
 import { OfflineStatus } from './components/OfflineStatus'
 import { ReadingProgress } from './components/ReadingProgress'
+import { HeaderSearch } from './components/HeaderSearch'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { usePathname } from './components/router'
 import { SearchView } from './components/SearchView'
@@ -58,10 +59,8 @@ function App({ initialPathname }: { initialPathname?: string } = {}) {
         <div className="site-title">
           <AppLink href={base}>MDHoriZon</AppLink>
         </div>
+        <HeaderSearch articles={content.articles} routes={routes} base={base} />
         <div className="header-actions">
-          <AppLink className="header-search" href={`${base}search/`}>
-            Search
-          </AppLink>
           <OfflineStatus />
           <ThemeSwitcher />
         </div>

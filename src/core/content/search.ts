@@ -47,15 +47,33 @@ export function searchArticles(
   query: string,
   options: { limit?: number } = {},
 ): SearchResult[] {
-  const words = normalizeForSearch(query)
+  const tokens = normalizeForSearch(query)
     .split(/\s+/)
     .filter((word) => word !== '')
 
-  if (words.length === 0) return []
+  // `tag:linux` restricts the query to articles carrying that tag; the rest of the words are searched
+  // as usual, and a tag filter on its own lists every article with it.
+  const tagFilters = tokens
+    .filter((token) => token.startsWith('tag:') && token.length > 4)
+    .map((token) => token.slice(4))
+  const words = tokens.filter(
+    (token) => !(token.startsWith('tag:') && token.length > 4),
+  )
+
+  if (words.length === 0 && tagFilters.length === 0) return []
 
   const results: SearchResult[] = []
 
   for (const article of articles) {
+    if (!tagFilters.every((tag) => article.tags.some((own) => normalizeForSearch(own) === tag))) {
+      continue
+    }
+
+    if (words.length === 0) {
+      results.push({ article, score: 0, matchedIn: ['tag'] })
+      continue
+    }
+
     const fields = fieldsOf(article)
     let score = 0
     const matchedIn = new Set<SearchField>()

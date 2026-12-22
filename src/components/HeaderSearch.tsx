@@ -1,0 +1,179 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { Article } from '../core/content/article'
+import { highlightText, snippetAround } from '../core/content/highlight'
+import { searchArticles } from '../core/content/search'
+import type { ContentRoutes } from '../core/content/urls'
+import { articleHref } from '../core/content/urls'
+import { AppLink } from './AppLink'
+import { navigate } from './router'
+
+export type HeaderSearchProps = {
+  articles: Article[]
+  routes: ContentRoutes
+  base: string
+}
+
+/**
+ * Search in the header: type straight into it and a panel drops down — the latest matches as you
+ * type, and, while it is empty, what the query language actually understands (the hint panel).
+ *
+ * The page does not go away to search: results open in the panel and a result link takes you to the
+ * article. Enter (or "See all results") goes to `/search/?q=…` when you want the full list, which is
+ * the same screen the query is shareable from.
+ */
+export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+
+  const results = useMemo(
+    () => searchArticles(articles, query, { limit: 6 }),
+    [articles, query],
+  )
+
+  const trimmed = query.trim()
+
+  useEffect(() => {
+    if (!open) return
+
+    const onPointer = (event: MouseEvent): void => {
+      if (
+        root.current !== null &&
+        !root.current.contains(event.target as Node)
+      ) {
+        setOpen(false)
+      }
+    }
+
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+
+    document.addEventListener('mousedown', onPointer)
+    document.addEventListener('keydown', onKey)
+
+    return () => {
+      document.removeEventListener('mousedown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const fullSearch = (): void => {
+    if (trimmed === '') return
+    navigate(`${base}search/?q=${encodeURIComponent(trimmed)}`)
+    setOpen(false)
+  }
+
+  return (
+    <div className="header-search" ref={root}>
+      <form
+        className="header-search-form"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault()
+          fullSearch()
+        }}
+      >
+        <input
+          className="header-search-input"
+          type="search"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value)
+            setOpen(true)
+          }}
+          onFocus={() => setOpen(true)}
+          placeholder="Search on MDHoriZon…"
+          aria-label="Search on MDHoriZon"
+          aria-expanded={open}
+          aria-controls="header-search-panel"
+          autoComplete="off"
+          spellCheck={false}
+        />
+      </form>
+
+      {open && (
+        <div className="header-search-panel" id="header-search-panel">
+          {trimmed === '' ? (
+            <div className="header-search-hints">
+              <p className="header-search-hints-title">How to search</p>
+              <ul>
+                <li>
+                  <code>android studio</code> — every word must appear
+                </li>
+                <li>
+                  <code>tag:linux</code> — only articles with that tag
+                </li>
+                <li>
+                  <code>tag:debian gimp</code> — both together
+                </li>
+              </ul>
+              <p className="header-search-hints-note">
+                Accents and case are ignored. Title, tags, description and body
+                are searched.
+              </p>
+            </div>
+          ) : (
+            <>
+              <ul className="header-search-results">
+                {results.map(({ article }) => (
+                  <li key={article.id}>
+                    <AppLink
+                      className="header-search-result"
+                      href={articleHref(routes, article, base)}
+                      onClick={() => setOpen(false)}
+                    >
+                      <span className="header-search-result-title">
+                        {highlightText(article.title, query).map(
+                          (part, index) =>
+                            part.match ? (
+                              <mark key={index}>{part.text}</mark>
+                            ) : (
+                              part.text
+                            ),
+                        )}
+                      </span>
+                      <span className="header-search-result-meta">
+                        {[article.program, article.date]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                      {article.description !== undefined && (
+                        <span className="header-search-result-summary">
+                          {highlightText(
+                            snippetAround(article.description, query, 60),
+                            query,
+                          ).map((part, index) =>
+                            part.match ? (
+                              <mark key={index}>{part.text}</mark>
+                            ) : (
+                              part.text
+                            ),
+                          )}
+                        </span>
+                      )}
+                    </AppLink>
+                  </li>
+                ))}
+              </ul>
+              {results.length === 0 && (
+                <p className="header-search-empty">
+                  No articles match “{trimmed}”.
+                </p>
+              )}
+              <AppLink
+                className="header-search-all"
+                href={`${base}search/?q=${encodeURIComponent(trimmed)}`}
+                onClick={() => setOpen(false)}
+              >
+                {results.length === 0
+                  ? 'Open the search page'
+                  : 'See all results →'}
+              </AppLink>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
