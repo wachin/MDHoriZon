@@ -35,17 +35,15 @@ afterEach(() => {
 })
 
 describe('App', { timeout: 30_000 }, () => {
-  it('shows the content index at the root, grouped by programme', () => {
+  it('shows the content index newest first, fifty per page', () => {
     render(<App />)
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Articles' }),
     ).toBeDefined()
-    expect(
-      screen.getByRole('heading', { level: 2, name: /AppImage/ }),
-    ).toBeDefined()
-    // Every article is reachable from the index.
-    expect(screen.getAllByRole('link').length).toBeGreaterThan(100)
+    expect(screen.getByText(/newest first/)).toBeDefined()
+    expect(document.querySelectorAll('.index-card')).toHaveLength(50)
+    expect(screen.getAllByRole('link').length).toBeGreaterThan(50)
   })
 
   it('links each index card to that article’s URL', () => {

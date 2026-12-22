@@ -241,6 +241,18 @@ export function readNavigation(articles: Article[]): NavigationEntry[] {
   })
 }
 
+/** The home index's order: newest date first, undated entries after the dated ones, title as tiebreak. */
+export function newestFirst(articles: readonly Article[]): Article[] {
+  return [...articles].sort((left, right) => {
+    const a = left.date ?? ''
+    const b = right.date ?? ''
+
+    if (a !== b) return b.localeCompare(a)
+
+    return left.title.localeCompare(right.title, 'es')
+  })
+}
+
 function link(article: Article): NavigationLink {
   return { id: article.id, title: article.title }
 }

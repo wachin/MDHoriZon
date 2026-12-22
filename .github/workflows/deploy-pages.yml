@@ -47,6 +47,8 @@ jobs:
         # default base that the config uses for this repository.
         env:
           VITE_BASE: ${{ steps.pages.outputs.base_path }}
+          # Optional: the AdSense unit's slot id (set a repository variable once the ad unit exists).
+          VITE_ADSENSE_SLOT: ${{ vars.VITE_ADSENSE_SLOT }}
         run: npm run build
 
       - name: Upload artifact
