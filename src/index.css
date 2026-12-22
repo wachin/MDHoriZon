@@ -591,7 +591,7 @@ body {
   padding: 0.6rem;
   border: 1px solid var(--border-color);
   border-radius: 0.5rem;
-  background: var(--surface);
+  background: var(--background);
   color: var(--text-primary);
   font-size: 0.875rem;
 }
@@ -633,7 +633,9 @@ body {
 }
 .header-search-result:hover,
 .header-search-result:focus-visible {
-  background: var(--background);
+  /* `--surface` is a translucent tint: over the opaque panel it reads as a hover, over the page it
+     would show the article through the panel. */
+  background: var(--surface);
 }
 .header-search-result-title {
   font-weight: 600;
