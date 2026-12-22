@@ -1,11 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import {
-  articleId,
-  firstHeading,
-  normalizeContentPath,
-  readArticle,
-} from './article'
+import { articleId, firstHeading, normalizeContentPath, readArticle, hasLevelOneHeading } from './article'
 
 /**
  * Reading one document out of the folder tree.
@@ -204,5 +199,13 @@ describe('the cover', () => {
     expect(article.body).toContain(
       'https://www.youtube.com/watch?v=kN_jFjBW21U',
     )
+  })
+})
+
+describe('hasLevelOneHeading', () => {
+  it('finds the article title heading and ignores headings inside code fences', () => {
+    expect(hasLevelOneHeading('# Title\n\nText')).toBe(true)
+    expect(hasLevelOneHeading('## Not a title\n\nText')).toBe(false)
+    expect(hasLevelOneHeading('```bash\n# a comment\n```\n\nText')).toBe(false)
   })
 })

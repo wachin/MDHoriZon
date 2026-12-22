@@ -264,3 +264,16 @@ function fromFileName(name: string): string {
       .trim() || name
   )
 }
+
+/**
+ * Whether the document's body already carries a level-one heading — the article page's own `h1`.
+ *
+ * Four documents in the library start at `##`; for them the page renders the article title as its
+ * `h1` instead of leaving the page with no first-level heading. Fenced code is removed first so a
+ * `# comment` in a shell sample is not mistaken for a heading.
+ */
+export function hasLevelOneHeading(body: string): boolean {
+  const prose = body.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1\s*$/gm, '')
+
+  return /^#\s/m.test(prose)
+}

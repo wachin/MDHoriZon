@@ -136,4 +136,16 @@ describe('App', { timeout: 30_000 }, () => {
       screen.getByRole('heading', { level: 1, name: 'Articles' }),
     ).toBeDefined()
   })
+
+  it('offers a skip link and keeps the site header outside the main landmark', () => {
+    render(<App />)
+
+    const skip = screen.getByRole('link', { name: 'Skip to content' })
+    expect(skip.getAttribute('href')).toBe('#main-content')
+
+    const main = screen.getByRole('main')
+    expect(main.id).toBe('main-content')
+    const header = document.querySelector('header.page-header')!
+    expect(main.contains(header)).toBe(false)
+  })
 })

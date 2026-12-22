@@ -52,7 +52,11 @@ function App({ initialPathname }: { initialPathname?: string } = {}) {
   }, [pathname, route])
 
   return (
-    <main>
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
       <ReadingProgress />
 
       <header className="page-header">
@@ -66,22 +70,28 @@ function App({ initialPathname }: { initialPathname?: string } = {}) {
         </div>
       </header>
 
-      {route.kind === 'index' && (
-        <ArticleIndex articles={content.articles} routes={routes} base={base} />
-      )}
-      {route.kind === 'article' && (
-        <ArticleView
-          article={route.article}
-          articles={content.articles}
-          routes={routes}
-          base={base}
-        />
-      )}
-      {route.kind === 'search' && (
-        <SearchView articles={content.articles} routes={routes} base={base} />
-      )}
-      {route.kind === 'missing' && <NotFound base={base} />}
-    </main>
+      <main id="main-content">
+        {route.kind === 'index' && (
+          <ArticleIndex
+            articles={content.articles}
+            routes={routes}
+            base={base}
+          />
+        )}
+        {route.kind === 'article' && (
+          <ArticleView
+            article={route.article}
+            articles={content.articles}
+            routes={routes}
+            base={base}
+          />
+        )}
+        {route.kind === 'search' && (
+          <SearchView articles={content.articles} routes={routes} base={base} />
+        )}
+        {route.kind === 'missing' && <NotFound base={base} />}
+      </main>
+    </>
   )
 }
 

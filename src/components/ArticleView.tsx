@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Article } from '../core/content/article'
+import { hasLevelOneHeading } from '../core/content/article'
 import { latestArticles, relatedArticles } from '../core/content/related'
 import type { ContentRoutes } from '../core/content/urls'
 import { articleHref, coverUrl, documentUrlOf } from '../core/content/urls'
@@ -139,6 +140,9 @@ export function ArticleView({
         )}
 
         <article ref={element}>
+          {!hasLevelOneHeading(article.body) && (
+            <h1 className="article-title">{article.title}</h1>
+          )}
           <MarkdownRenderer documentUrl={documentUrlOf(article, base)}>
             {article.body}
           </MarkdownRenderer>

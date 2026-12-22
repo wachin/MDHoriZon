@@ -845,19 +845,19 @@ Performance decisions should be based on measurements rather than assumptions.
 
 Accessibility is part of the renderer, not a final cosmetic phase.
 
-- [ ] Semantic headings.
-- [ ] Logical heading hierarchy.
-- [ ] Keyboard navigation.
-- [ ] Accessible links.
-- [ ] Accessible buttons.
-- [ ] Accessible copy button.
-- [ ] Meaningful image alt text.
-- [ ] Sufficient color contrast.
-- [ ] Visible focus states.
-- [ ] Reduced-motion consideration.
-- [ ] Screen-reader testing where practical.
-- [ ] Accessible table semantics.
-- [ ] Accessible Mermaid fallback/error state.
+- [x] Semantic headings.
+- [x] Logical heading hierarchy.
+- [x] Keyboard navigation.
+- [x] Accessible links.
+- [x] Accessible buttons.
+- [x] Accessible copy button.
+- [x] Meaningful image alt text.
+- [x] Sufficient color contrast.
+- [x] Visible focus states.
+- [x] Reduced-motion consideration.
+- [x] Screen-reader testing where practical.
+- [x] Accessible table semantics.
+- [x] Accessible Mermaid fallback/error state.
 
 ---
 

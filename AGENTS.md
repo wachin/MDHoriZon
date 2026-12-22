@@ -14,7 +14,7 @@ browser, mobile browsers, Android WebView and iOS WebView, with an optional, use
 library. It is not a CMS, and it is not an editor — that ambition was withdrawn
 ([ADR 0004](docs/architecture/0004-editor-out-of-scope.md)).
 
-Current state: **Phases 0–13 are complete, and Phase 14's bundle split is done** (two Phase 14 tasks remain: offline-library startup and low-end Android hardware; Phase 11 leaves one task that waits on the offline library) —
+Current state: **Phases 0–13 and 15 are complete; Phase 14's bundle split and image optimisation are done** (two Phase 14 tasks remain: offline-library startup and low-end Android hardware; Phase 11 leaves one task that waits on the offline library) —
 foundation, the Markdown rendering core, the security boundary, the
 golden test suite, code blocks and tables, mathematics with KaTeX, Mermaid diagrams, the reading experience
 (typography, theming, table of contents, heading navigator, reading progress), a document's own relative assets,
@@ -224,8 +224,8 @@ A pull request must state **what** changed, **why** (with the roadmap phase/mile
 ## 11. Useful first tasks
 
 Checklist items still open include: the device measurements of Phase 14 (offline-library startup and
-low-end Android hardware — its bundle split and image optimisation are done, ADR 0016), the accessibility pass
-(Phase 15), the cross-platform validation matrix (Phase 16), the offline content library (Phase 17, which also
+low-end Android hardware — its bundle split and image optimisation are done, ADR 0016), the cross-platform
+validation matrix (Phase 16), the offline content library (Phase 17, which also
 owns the PWA's "cache downloaded content" task), the sanitization element/attribute/URL lists that Phases 4–6
 each narrowed (Phase 2 — its shape is [ADR 0003](docs/architecture/0003-sanitization-policy.md)), and the
 Search Console submission and custom-domain decision (both manual, noted in ADR 0014).
