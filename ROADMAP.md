@@ -867,21 +867,21 @@ Every release candidate should be checked against:
 
 | Feature | Desktop Web | Mobile Web | Android | iOS | Offline |
 |---|---:|---:|---:|---:|---:|
-| Basic Markdown | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| GFM | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Tables | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Wide tables | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Code blocks | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Copy button | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Basic Markdown | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| GFM | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Tables | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Wide tables | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Code blocks | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Copy button | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
 | KaTeX | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Mermaid | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Images | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Relative assets | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Themes | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Navigation | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Security | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Images | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Relative assets | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Themes | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Navigation | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Security | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
 | Download all | — | — | ⬜ | ⬜ | ⬜ |
-| Offline reading | ⬜* | ⬜* | ⬜ | ⬜ | ⬜ |
+| Offline reading | ✅ | ✅ | ⬜ | ⬜ | ✅ |
 
 `*` depending on the final PWA implementation.
 

@@ -224,8 +224,8 @@ A pull request must state **what** changed, **why** (with the roadmap phase/mile
 ## 11. Useful first tasks
 
 Checklist items still open include: the device measurements of Phase 14 (offline-library startup and
-low-end Android hardware — its bundle split and image optimisation are done, ADR 0016), the cross-platform
-validation matrix (Phase 16), the offline content library (Phase 17, which also
+low-end Android hardware — its bundle split and image optimisation are done, ADR 0016), the Android/iOS columns of the cross-platform matrix (Phase 16 — its Desktop Web, Mobile Web and Offline
+columns are validated, ADR 0018), the offline content library (Phase 17, which also
 owns the PWA's "cache downloaded content" task), the sanitization element/attribute/URL lists that Phases 4–6
 each narrowed (Phase 2 — its shape is [ADR 0003](docs/architecture/0003-sanitization-policy.md)), and the
 Search Console submission and custom-domain decision (both manual, noted in ADR 0014).
