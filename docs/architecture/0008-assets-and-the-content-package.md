@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-09-16
-- **Context:** Phase 8; binds the content loader (Phase 10) and the offline library (Phase 11)
+- **Context:** Phase 8; binds the content loader (Phase 10) and the offline library (Phase 17)
 
 ## Context
 
@@ -12,7 +12,7 @@ URL, so the golden document's image was looked for beside `index.html` and the p
 
 Two more problems follow from the same root, and neither can be fixed by patching the renderer alone:
 
-- **How offline downloads carry assets.** The offline library (Phase 11) has to store an article _and_ the files
+- **How offline downloads carry assets.** The offline library (Phase 17) has to store an article _and_ the files
   it references, and has to know which those are.
 - **What happens when content is copied.** If a document's paths are rewritten when it is stored — to an absolute
   device path, a `blob:` URL, or a data URI — the copy breaks the moment the content moves to another device or
@@ -30,7 +30,7 @@ Two more problems follow from the same root, and neither can be fixed by patchin
 4. **A content package is the document plus the assets reachable from it by relative path**, rooted at the
    directory the loader treats as the document's home. Absolute and remote URLs are not part of the package, and
    are never required for a document to render.
-5. **Offline storage keeps package-relative keys** (Phase 11): the package is downloaded as a unit, each asset is
+5. **Offline storage keeps package-relative keys** (Phase 17): the package is downloaded as a unit, each asset is
    stored under its package-relative path, and the package root becomes the `documentUrl` when the stored copy is
    rendered. No absolute path, no `blob:` URL and no data URI is ever persisted into content.
 6. **A missing asset is a rendered placeholder, not a failed article**: the `alt` text stays, the image is marked
@@ -57,10 +57,10 @@ Two more problems follow from the same root, and neither can be fixed by patchin
 
 ## Consequences
 
-- The content loader (Phase 10) owes `MarkdownRenderer` a `documentUrl`; the offline library (Phase 11) owes the
+- The content loader (Phase 10) owes `MarkdownRenderer` a `documentUrl`; the offline library (Phase 17) owes the
   package-relative storage scheme and must render stored packages through the package root.
 - The roadmap task _"Prevent broken relative paths after content is copied to local storage"_ stays open until
-  Phase 11 can demonstrate it: the design above is what will make it work, and a checkbox that claims behaviour
+  Phase 17 can demonstrate it: the design above is what will make it work, and a checkbox that claims behaviour
   nobody has exercised yet is worse than an open one.
 - Remote images remain allowed on purpose and are never required: offline they fail exactly like a missing file,
   which the fixture pins.

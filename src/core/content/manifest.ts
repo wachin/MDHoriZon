@@ -19,7 +19,7 @@
  * an author already has organises the library, with no second field to keep in agreement — and it is
  * what the real content tree will look like.
  *
- * Search is built here too, as data and a query; its interface belongs to Phase 17.
+ * Search is built here too, as data and a query; its interface belongs to Phase 13.
  */
 
 import type { Article, ContentSource } from './article'

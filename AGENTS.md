@@ -21,8 +21,8 @@ the content model, and content loading. **The application now serves the real li
 (at the time of writing 134 documents in `content/<LANG>/<Program>/<YYYYMMDD…>/`, 133 published and one draft):
 an index grouped by programme, and one page per article with its own real URL. The Golden Test Document is no
 longer shown by the app; it remains the rendering contract the tests render. Several earlier phases carry open
-checkboxes that belong to later work — search and navigation interfaces (Phase 17), offline storage (Phases 11–12),
-static per-article HTML for search engines (Phase 13) and real-browser/WebView verification (Phase 20). Check
+checkboxes that belong to later work — search and navigation interfaces (Phase 13), offline and PWA storage (Phases 11 and 17),
+static per-article HTML for search engines (Phase 12) and real-browser/WebView verification (Phase 16). Check
 `ROADMAP.md` for the current list rather than trusting this paragraph.
 
 The content model is [ADR 0009](docs/architecture/0009-content-model.md): identity comes from the folder tree, not
@@ -38,7 +38,7 @@ Content is **bundled at build time** (Phase 10, source A: `import.meta.glob` of 
 carries a deterministic `version`, and URLs are real slugged paths (`src/core/content/urls.ts`) resolved by a
 History-API router with a `404.html` fallback — fragments are forbidden, for the reason in
 [ADR 0011](docs/architecture/0011-publishing-for-search.md). The full reasoning is
-[ADR 0012](docs/architecture/0012-content-loading.md). The route table is the map Phase 13 will use to emit static
+[ADR 0012](docs/architecture/0012-content-loading.md). The route table is the map Phase 12 will use to emit static
 HTML per article; until then the reader is client-rendered and `document.title` / the meta description follow the
 route.
 
@@ -214,11 +214,11 @@ A pull request must state **what** changed, **why** (with the roadmap phase/mile
 
 ## 11. Useful first tasks
 
-Checklist items still open include: the offline content library (Phase 11), the search and navigation interfaces
-(Phase 17), static per-article HTML and the sitemap that let search engines index the library (Phase 13 — its plan
-is [ADR 0011](docs/architecture/0011-publishing-for-search.md)), the bundle budget (Phase 18 — the bundled Markdown
+Checklist items still open include: the offline content library (Phase 17), the search and navigation interfaces
+(Phase 13), static per-article HTML and the sitemap that let search engines index the library (Phase 12 — its plan
+is [ADR 0011](docs/architecture/0011-publishing-for-search.md)), the bundle budget (Phase 14 — the bundled Markdown
 is 765 kB gzipped today), the sanitization element/attribute/URL lists that Phases 4–6 each narrowed (Phase 2 — its
-shape is [ADR 0003](docs/architecture/0003-sanitization-policy.md)), and end-to-end and WebView testing (Phase 20),
+shape is [ADR 0003](docs/architecture/0003-sanitization-policy.md)), and end-to-end and WebView testing (Phase 16),
 which is where the device half of every feature lives.
 Pick one from `ROADMAP.md` rather than inventing work.
 

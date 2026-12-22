@@ -92,7 +92,7 @@ describe('the copy button', () => {
     const button = screen.getByRole('button', { name: 'Copy python code' })
     expect(button).toHaveAttribute('type', 'button')
     // Being a real, focusable button is what makes it operable from the keyboard; the visible focus
-    // ring is CSS. Driving that part needs a real browser, which is Phase 20's device validation.
+    // ring is CSS. Driving that part needs a real browser, which is Phase 16's device validation.
     expect(button.tabIndex).toBe(0)
   })
 

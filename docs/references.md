@@ -56,7 +56,7 @@ current tooling actually uses. There is no exotic stack to discover.
 3. **CJK emphasis (Phase 1).** See below — this is the highest-value single lesson in the whole list.
 4. **Math delimiters (Phase 5).** `remark-math` is dollar-only; DSH extends it to TeX delimiters. Decide whether the
    fixture should cover `\(…\)` and `\[…\]`.
-5. **Plain-text projection and viewport highlighting (Phases 17–18).** Both are reusable ideas for search, TOC, alt
+5. **Plain-text projection and viewport highlighting (Phases 13–14).** Both are reusable ideas for search, TOC, alt
    text and long-document performance — and both are examples of _reusing one parser_ instead of writing a second.
 
 ### The CJK lesson, in detail
@@ -127,7 +127,7 @@ that no application repository can give you:
 | [KaTeX supported functions](https://katex.org/docs/supported)                                               | What the maths fixture may legitimately contain                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | [comrak's `math_dollars.md`](https://docs.rs/crate/comrak/0.28.0/source/src/tests/fixtures/math_dollars.md) | The dollar-delimiter rules for maths: the opening `$` must not be followed by whitespace, the closing `$` must not be preceded by one, and display delimiters may be padded. Derived from [commonmark-hs](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/math.md). Phase 5 needed it: `micromark-extension-math@3.1.0` implements the opening rule only, so `the item costs $5 and the other costs $10` parsed as a formula. See `src/core/markdown/remark-inline-math-rule.ts` |
 | [Mermaid documentation](https://mermaid.js.org/)                                                            | Supported diagram types, and what a syntax error looks like                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [WCAG 2.2](https://www.w3.org/TR/WCAG22/)                                                                   | Phase 19 accessibility expectations                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| [WCAG 2.2](https://www.w3.org/TR/WCAG22/)                                                                   | Phase 15 accessibility expectations                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 ## MarkText, Muya and the Android port (all MIT)
 
@@ -149,7 +149,7 @@ Three things follow, in order of usefulness to us:
    ([ADR 0004](architecture/0004-editor-out-of-scope.md)), but the prior art stays recorded: if an editor ever
    returns as a separate project, its central research question is answered by reading this instead of designing
    from scratch.
-2. **The Android port is a working example of the Phase 14 packaging approach**: a web app wrapped with
+2. **The Android port is a working example of the Phase 18 packaging approach**: a web app wrapped with
    **Capacitor** for Android, with the usual `android:sync` / `android:open` workflow. Even if we never use Muya,
    this is the closest thing we have to a reference for "our web reader, packaged for Android".
 3. **The trade-off that decided it: Muya is a second Markdown implementation.** It carries its own parser, its own

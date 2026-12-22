@@ -10,7 +10,7 @@ import { MarkdownRenderer } from './MarkdownRenderer'
  * (`getBBox`, `getComputedTextLength`, …) are stubbed below: the *structure* of the output is real
  * and is what is asserted — that a diagram becomes an `<svg>`, that a broken one becomes readable
  * feedback, and that nothing dangerous is inserted. Coordinates and pixel sizes in this environment
- * are meaningless, and the visual result on a device is Phase 20's validation, not this file's.
+ * are meaningless, and the visual result on a device is Phase 16's validation, not this file's.
  */
 
 /** Gives Mermaid the measurements jsdom does not implement. Values are arbitrary but stable. */

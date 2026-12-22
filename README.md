@@ -338,11 +338,11 @@ Milestones (see [`ROADMAP.md`](ROADMAP.md) for the full breakdown):
 | **M5**    | Reading experience and themes                           |
 | **M6**    | Content model and article navigation                    |
 | **M7**    | GitHub Pages publishing                                 |
-| **M8**    | Android Capacitor application                           |
+| **M8**    | Search, performance, accessibility, release hardening   |
 | **M9**    | Offline content download/library                        |
-| **M10**   | Android CI/CD and signed builds                         |
-| **M11**   | iOS application                                         |
-| **M12**   | Search, performance, accessibility, release hardening   |
+| **M10**   | Android Capacitor application                           |
+| **M11**   | Android CI/CD and signed builds                         |
+| **M12**   | iOS application                                         |
 
 **M0 is complete.** All other milestones are open. **M7 is partially wired up early**: the repository setting is
 set to _GitHub Actions_ and [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) publishes
@@ -624,7 +624,7 @@ section before opening a pull request; it is short, and it exists so your work c
 - **Own an open decision.** The sanitization policy, the content model and the offline storage strategy are waiting
   for someone to propose an option (see [`docs/architecture/`](docs/architecture/README.md)).
 - **Write end-to-end tests.** Unit and component coverage exists now, but nothing drives a real browser or a WebView
-  yet (Phase 20).
+  yet (Phase 16).
 - **Extend the fixture.** Add cases to the Golden Test Document that expose rendering regressions.
 - **Report bugs with a fixture.** The best bug report is a new section in the fixture plus the observed vs
   expected rendering.

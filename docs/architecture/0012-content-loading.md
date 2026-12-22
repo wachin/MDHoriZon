@@ -38,9 +38,9 @@ unless something makes it answer with the application.
 5. **Assets the bundle cannot contain are copied to the same path the document asks for**:
    `content/**` minus its Markdown is published under `dist/content/…`, so `documentUrlOf` resolves
    `images/…` exactly as the dev server does.
-6. **Until Phase 13 the per-page metadata is set from the client**: `document.title` and
+6. **Until Phase 12 the per-page metadata is set from the client**: `document.title` and
    `<meta name="description">` follow the route. The values are the ones static per-article HTML will
-   carry, so the two cannot drift apart when Phase 13 renders them at build time.
+   carry, so the two cannot drift apart when Phase 12 renders them at build time.
 7. **Error handling**: an unknown pathname resolves to a plain "not found" view that links back to the
    index; a missing image keeps the placeholder the renderer already shows; frontmatter problems are
    reported as manifest warnings rather than thrown.
@@ -51,9 +51,9 @@ unless something makes it answer with the application.
   ([ADR 0011](0011-publishing-for-search.md)), and all articles would be one page.
 - **URL from the article id, URL-encoded.** Rejected: addresses with `%20` and `%C3%B1` are unreadable
   and fragile; slugs are what a reader can type.
-- **Emit a manifest file and lazy-load the Markdown now.** Deferred to Phase 18: the eager import puts
+- **Emit a manifest file and lazy-load the Markdown now.** Deferred to Phase 14: the eager import puts
   the 1.3 MB of Markdown in the entry bundle (about 765 kB gzipped). It is the simplest thing that
-  works and the size is Phase 18's problem to solve — a generated manifest plus one chunk per article.
+  works and the size is Phase 14's problem to solve — a generated manifest plus one chunk per article.
 - **A router dependency.** Rejected: the whole router is under sixty lines, and a dependency for it
   would be harder to keep compatible with older WebViews than the fifty lines are.
 
@@ -62,10 +62,10 @@ unless something makes it answer with the application.
 - The application now serves the library: an index grouped by programme, one page per article with
   its own URL, the outline, related articles and the reading aids.
 - The bundle grew from about 870 kB to 2.3 MB (765 kB gzipped) because every document is in it; the
-  search and navigation phase and Phase 18 (bundle budget) are where that is split up.
+  search and navigation phase and Phase 14 (bundle budget) are where that is split up.
 - About 56 MB of images are copied to the published site; they load lazily, and optimising them is
-  content work and Phase 18.
-- Still client-rendered: a crawler sees the shell, not the articles, until Phase 13 emits HTML per
-  article. The route table is the same map Phase 13 will use to generate those files.
-- A web-hosted source (B) and the offline download (C, Phase 11) plug in where `bundled.ts` does —
+  content work and Phase 14.
+- Still client-rendered: a crawler sees the shell, not the articles, until Phase 12 emits HTML per
+  article. The route table is the same map Phase 12 will use to generate those files.
+- A web-hosted source (B) and the offline download (C, Phase 17) plug in where `bundled.ts` does —
   same manifest, same routes.

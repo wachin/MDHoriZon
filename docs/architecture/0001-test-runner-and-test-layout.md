@@ -56,7 +56,7 @@ Supporting pieces:
 - **`node:test`.** Zero dependencies, but no DOM, no JSX, and no Vite module resolution — it cannot test the
   components that hold most of the project's behavior.
 - **Playwright only.** The right tool for the cross-platform checks the roadmap requires on real Android/iOS
-  WebViews, but far too heavy as the only way to assert how a component renders. It is expected later, in Phase 20.
+  WebViews, but far too heavy as the only way to assert how a component renders. It is expected later, in Phase 16.
 - **A separate `vitest.config.ts`.** Avoids the `test` key in the Vite config, but creates two configs that must be
   kept in sync by hand. Rejected: the roadmap asks for centralized configuration.
 
@@ -69,5 +69,5 @@ Supporting pieces:
 - A `.test.ts(x)` file placed under `src/` is automatically excluded from the application type-check and included in
   the test one. Adding a test in a new directory means checking `include` in `vite.config.ts` and
   `tsconfig.test.json`.
-- End-to-end and WebView verification is still uncovered. Phase 20 must decide whether that becomes Playwright,
+- End-to-end and WebView verification is still uncovered. Phase 16 must decide whether that becomes Playwright,
   manual checklists, or a combination.

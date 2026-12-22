@@ -9,7 +9,7 @@ import { parseMermaid } from '../src/core/mermaid/loader'
  * This is the diagram half of the rendering contract. `mermaid.parse` runs the actual grammar with
  * the actual production configuration but needs no layout engine, which is what makes it usable here:
  * `mermaid.render` cannot run in jsdom (it asks for measurements jsdom does not implement), so the
- * *visual* result is Phase 20's validation. What is asserted here is that the document's diagrams are
+ * *visual* result is Phase 16's validation. What is asserted here is that the document's diagrams are
  * valid — and that the two the document deliberately breaks really are broken, so the "invalid
  * diagrams must not crash the article" requirement has something to bite on.
  */

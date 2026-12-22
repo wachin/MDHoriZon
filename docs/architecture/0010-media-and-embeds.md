@@ -72,9 +72,9 @@ Two constraints shape the answer:
 - The facade is a component, not a sanitizer change: it is our own markup, created after an interaction,
   and it never passes through the Markdown pipeline.
 - The thumbnail is a request to `i.ytimg.com` when a cover is displayed. That is a third-party request, but
-  a single image, and one the content already depends on for its covers — worth recording in Phase 14's
+  a single image, and one the content already depends on for its covers — worth recording in Phase 18's
   privacy review alongside remote images.
-- Phase 17 (search and navigation) and Phase 19 (accessibility) inherit the facade: a play control needs a
+- Phase 13 (search and navigation) and Phase 15 (accessibility) inherit the facade: a play control needs a
   keyboard path and an accessible name, and a thumbnail that is also a link needs both roles kept distinct. The
   first is done here; the second does not arise, because the poster is not a link.
 - Measured on the golden document: the two standalone video paragraphs in section 19 render as a control and a

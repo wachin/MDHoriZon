@@ -60,13 +60,13 @@ const PLAIN_TEXT_LANGUAGES = ['mermaid', 'text', 'txt', 'plaintext']
  * gzipped). `rehype-highlight` imports lowlight's 37-grammar `common` set statically, so trimming
  * languages with its `subset` option changes nothing — verified by building both ways. The real win
  * is loading the highlighter on demand, which is the same mechanism Phase 6 needs for Mermaid, so it
- * belongs with that work rather than being bolted on here. Phase 18 owns the budget.
+ * belongs with that work rather than being bolted on here. Phase 14 owns the budget.
  *
  * Measured cost of mathematics (Phase 5): the bundle goes from 583 kB to 856 kB (185 kB to 266 kB
  * gzipped), the KaTeX stylesheet adds 34.6 kB (9.4 kB gzipped), and the build emits KaTeX's 59 font
  * files (1.2 MB across `.woff2`, `.woff` and `.ttf`; a browser fetches only the `.woff2` faces the
  * page actually uses). The font URLs are rewritten with the deployed base path, so they resolve
- * under `/MDHoriZon/`. Both figures belong to the Phase 18 budget: KaTeX is not tree-shakeable, so
+ * under `/MDHoriZon/`. Both figures belong to the Phase 14 budget: KaTeX is not tree-shakeable, so
  * the only structural lever is loading it on demand, which is Phase 6's mechanism.
  */
 export const rehypePlugins: PluginList = [

@@ -61,5 +61,5 @@ not part of this release.
 - A content `version` in the manifest (deterministic fingerprint of the documents) for caches and the
   offline library to come.
 
-Phase 11 (offline library), Phase 13 (search-engine publishing) and Phase 17 (search and navigation
-interfaces) are next; see `ROADMAP.md`.
+Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
+(offline library) are next; see `ROADMAP.md`.

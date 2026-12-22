@@ -714,7 +714,179 @@ This becomes the preferred path for user-controlled offline reading.
 
 ---
 
-## Phase 11 — Offline Content Library
+## Phase 11 — Progressive Web App / Web Offline
+
+The web version should eventually support offline reading too, where practical.
+
+### Tasks
+
+- [ ] Evaluate PWA requirements.
+- [ ] Add service worker.
+- [ ] Cache application shell.
+- [ ] Cache downloaded content.
+- [ ] Define cache versioning.
+- [ ] Define cache invalidation.
+- [ ] Avoid stale content becoming silently permanent.
+- [ ] Provide offline/online status when useful.
+- [ ] Test reload while offline.
+- [ ] Test navigation while offline.
+
+The PWA offline mechanism and mobile offline library may share concepts, but they should not be artificially forced into the same storage implementation.
+
+The download that fills the cache is Phase 17 (offline content library); this phase covers the application shell and
+the cache lifecycle.
+
+---
+
+## Phase 12 — Web Publishing on GitHub Pages
+
+### Tasks
+
+- [ ] Configure GitHub Pages deployment.
+- [ ] Build with GitHub Actions.
+- [ ] Deploy the `dist` directory.
+- [ ] Configure correct repository base path.
+- [ ] Verify all static assets.
+- [ ] Verify relative Markdown links.
+- [ ] Verify relative images.
+- [ ] Verify code blocks.
+- [ ] Verify tables.
+- [ ] Verify KaTeX.
+- [ ] Verify Mermaid.
+- [ ] Verify mobile browser rendering.
+- [ ] Add SEO title.
+- [ ] Add description.
+- [ ] Add Open Graph metadata.
+- [ ] Render every article to its own HTML file at build time, with its text in the HTML rather than only in the bundle.
+- [ ] Give every page a canonical link.
+- [ ] Declare the page language (`lang`), and `hreflang` for the ES/EN pair.
+- [ ] Generate `sitemap.xml` and `robots.txt` from the article list.
+- [ ] Add appropriate favicon/app icons later.
+
+### Bootstrap status
+
+The deployment plumbing was wired up early, while the project is still in Phase 0, so that enabling Pages does not
+leave the repository in a half-configured state:
+
+- Repository setting: **Settings → Pages → Source = GitHub Actions**. With that source, Pages publishes nothing
+  until a workflow uploads an artifact; without a workflow the site simply returns 404.
+- `.github/workflows/deploy-pages.yml` installs with `npm ci`, runs `npm run build`, uploads `dist/` and deploys the
+  resulting artifact.
+- The build receives the base path reported by `actions/configure-pages` through `VITE_BASE`, so a fork or a renamed
+  repository deploys correctly without editing `vite.config.ts`.
+
+The remaining tasks below stay open for the phase itself: publishing the starter screen is not the same as
+publishing a working reader, and the phase is not complete until they pass.
+
+Recommended deployment principle:
+
+```text
+main
+ ↓
+GitHub Actions
+ ↓
+npm ci
+ ↓
+tests
+ ↓
+npm run build
+ ↓
+GitHub Pages
+```
+
+Deployment should fail if the test suite fails.
+
+---
+
+## Phase 13 — Content Search and Application Navigation
+
+Once the content model is stable:
+
+- [ ] Article index.
+- [ ] Search.
+- [ ] Search result highlighting.
+- [ ] Tags/categories if useful.
+- [ ] Favorites/bookmarks if useful.
+- [ ] Recently read articles.
+- [ ] Reading position persistence.
+- [ ] Previous/next article navigation.
+- [ ] Show related articles at the end of an article, with thumbnails.
+- [ ] Decide what the bottom of an article shows when nothing is related (the newest articles, or nothing).
+- [ ] Table of contents.
+- [ ] Show reading progress as a thin bar under the top edge, filling as the article is scrolled.
+- [ ] Show the document's headings in a panel beside the article, marking the heading the reader is in.
+
+Do not add these merely because they are common in note applications. Each feature should improve the reading experience.
+
+---
+
+## Phase 14 — Performance and Bundle Optimization
+
+### Tasks
+
+- [ ] Measure initial JavaScript bundle.
+- [ ] Lazy-load Mermaid.
+- [ ] Evaluate KaTeX loading cost.
+- [ ] Avoid loading unused languages into highlight.js.
+- [ ] Evaluate code splitting.
+- [ ] Optimize images.
+- [ ] Avoid duplicate Markdown parsing.
+- [ ] Avoid re-rendering unchanged articles.
+- [ ] Measure large documents.
+- [ ] Measure large content collections.
+- [ ] Measure offline library startup.
+- [ ] Test low-end Android hardware.
+
+Performance decisions should be based on measurements rather than assumptions.
+
+---
+
+## Phase 15 — Accessibility
+
+Accessibility is part of the renderer, not a final cosmetic phase.
+
+- [ ] Semantic headings.
+- [ ] Logical heading hierarchy.
+- [ ] Keyboard navigation.
+- [ ] Accessible links.
+- [ ] Accessible buttons.
+- [ ] Accessible copy button.
+- [ ] Meaningful image alt text.
+- [ ] Sufficient color contrast.
+- [ ] Visible focus states.
+- [ ] Reduced-motion consideration.
+- [ ] Screen-reader testing where practical.
+- [ ] Accessible table semantics.
+- [ ] Accessible Mermaid fallback/error state.
+
+---
+
+## Phase 16 — Cross-Platform Validation Matrix
+
+Every release candidate should be checked against:
+
+| Feature | Desktop Web | Mobile Web | Android | iOS | Offline |
+|---|---:|---:|---:|---:|---:|
+| Basic Markdown | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| GFM | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Tables | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Wide tables | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Code blocks | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Copy button | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| KaTeX | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Mermaid | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Images | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Relative assets | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Themes | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Navigation | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Security | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Download all | — | — | ⬜ | ⬜ | ⬜ |
+| Offline reading | ⬜* | ⬜* | ⬜ | ⬜ | ⬜ |
+
+`*` depending on the final PWA implementation.
+
+---
+## Phase 17 — Offline Content Library
 
 ### Objective
 
@@ -836,88 +1008,7 @@ The rendering layer must not know or care where the Markdown originated.
 
 ---
 
-## Phase 12 — Progressive Web App / Web Offline
-
-The web version should eventually support offline reading too, where practical.
-
-### Tasks
-
-- [ ] Evaluate PWA requirements.
-- [ ] Add service worker.
-- [ ] Cache application shell.
-- [ ] Cache downloaded content.
-- [ ] Define cache versioning.
-- [ ] Define cache invalidation.
-- [ ] Avoid stale content becoming silently permanent.
-- [ ] Provide offline/online status when useful.
-- [ ] Test reload while offline.
-- [ ] Test navigation while offline.
-
-The PWA offline mechanism and mobile offline library may share concepts, but they should not be artificially forced into the same storage implementation.
-
----
-
-## Phase 13 — Web Publishing on GitHub Pages
-
-### Tasks
-
-- [ ] Configure GitHub Pages deployment.
-- [ ] Build with GitHub Actions.
-- [ ] Deploy the `dist` directory.
-- [ ] Configure correct repository base path.
-- [ ] Verify all static assets.
-- [ ] Verify relative Markdown links.
-- [ ] Verify relative images.
-- [ ] Verify code blocks.
-- [ ] Verify tables.
-- [ ] Verify KaTeX.
-- [ ] Verify Mermaid.
-- [ ] Verify mobile browser rendering.
-- [ ] Add SEO title.
-- [ ] Add description.
-- [ ] Add Open Graph metadata.
-- [ ] Render every article to its own HTML file at build time, with its text in the HTML rather than only in the bundle.
-- [ ] Give every page a canonical link.
-- [ ] Declare the page language (`lang`), and `hreflang` for the ES/EN pair.
-- [ ] Generate `sitemap.xml` and `robots.txt` from the article list.
-- [ ] Add appropriate favicon/app icons later.
-
-### Bootstrap status
-
-The deployment plumbing was wired up early, while the project is still in Phase 0, so that enabling Pages does not
-leave the repository in a half-configured state:
-
-- Repository setting: **Settings → Pages → Source = GitHub Actions**. With that source, Pages publishes nothing
-  until a workflow uploads an artifact; without a workflow the site simply returns 404.
-- `.github/workflows/deploy-pages.yml` installs with `npm ci`, runs `npm run build`, uploads `dist/` and deploys the
-  resulting artifact.
-- The build receives the base path reported by `actions/configure-pages` through `VITE_BASE`, so a fork or a renamed
-  repository deploys correctly without editing `vite.config.ts`.
-
-The remaining tasks below stay open for the phase itself: publishing the starter screen is not the same as
-publishing a working reader, and the phase is not complete until they pass.
-
-Recommended deployment principle:
-
-```text
-main
- ↓
-GitHub Actions
- ↓
-npm ci
- ↓
-tests
- ↓
-npm run build
- ↓
-GitHub Pages
-```
-
-Deployment should fail if the test suite fails.
-
----
-
-## Phase 14 — Mobile Packaging with Capacitor
+## Phase 18 — Mobile Packaging with Capacitor
 
 Only begin this phase when the web renderer is mature.
 
@@ -966,7 +1057,7 @@ Before adding Capacitor, verify:
 
 ---
 
-## Phase 15 — Android CI/CD
+## Phase 19 — Android CI/CD
 
 ### Signing
 
@@ -1016,7 +1107,7 @@ Do not put passwords or signing material in workflow source files.
 
 ---
 
-## Phase 16 — iOS CI/CD (Optional)
+## Phase 20 — iOS CI/CD (Optional)
 
 Requires macOS runners and Apple signing infrastructure.
 
@@ -1029,94 +1120,6 @@ Requires macOS runners and Apple signing infrastructure.
 
 ---
 
-## Phase 17 — Content Search and Application Navigation
-
-Once the content model is stable:
-
-- [ ] Article index.
-- [ ] Search.
-- [ ] Search result highlighting.
-- [ ] Tags/categories if useful.
-- [ ] Favorites/bookmarks if useful.
-- [ ] Recently read articles.
-- [ ] Reading position persistence.
-- [ ] Previous/next article navigation.
-- [ ] Show related articles at the end of an article, with thumbnails.
-- [ ] Decide what the bottom of an article shows when nothing is related (the newest articles, or nothing).
-- [ ] Table of contents.
-- [ ] Show reading progress as a thin bar under the top edge, filling as the article is scrolled.
-- [ ] Show the document's headings in a panel beside the article, marking the heading the reader is in.
-
-Do not add these merely because they are common in note applications. Each feature should improve the reading experience.
-
----
-
-## Phase 18 — Performance and Bundle Optimization
-
-### Tasks
-
-- [ ] Measure initial JavaScript bundle.
-- [ ] Lazy-load Mermaid.
-- [ ] Evaluate KaTeX loading cost.
-- [ ] Avoid loading unused languages into highlight.js.
-- [ ] Evaluate code splitting.
-- [ ] Optimize images.
-- [ ] Avoid duplicate Markdown parsing.
-- [ ] Avoid re-rendering unchanged articles.
-- [ ] Measure large documents.
-- [ ] Measure large content collections.
-- [ ] Measure offline library startup.
-- [ ] Test low-end Android hardware.
-
-Performance decisions should be based on measurements rather than assumptions.
-
----
-
-## Phase 19 — Accessibility
-
-Accessibility is part of the renderer, not a final cosmetic phase.
-
-- [ ] Semantic headings.
-- [ ] Logical heading hierarchy.
-- [ ] Keyboard navigation.
-- [ ] Accessible links.
-- [ ] Accessible buttons.
-- [ ] Accessible copy button.
-- [ ] Meaningful image alt text.
-- [ ] Sufficient color contrast.
-- [ ] Visible focus states.
-- [ ] Reduced-motion consideration.
-- [ ] Screen-reader testing where practical.
-- [ ] Accessible table semantics.
-- [ ] Accessible Mermaid fallback/error state.
-
----
-
-## Phase 20 — Cross-Platform Validation Matrix
-
-Every release candidate should be checked against:
-
-| Feature | Desktop Web | Mobile Web | Android | iOS | Offline |
-|---|---:|---:|---:|---:|---:|
-| Basic Markdown | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| GFM | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Tables | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Wide tables | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Code blocks | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Copy button | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| KaTeX | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Mermaid | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Images | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Relative assets | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Themes | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Navigation | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Security | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Download all | — | — | ⬜ | ⬜ | ⬜ |
-| Offline reading | ⬜* | ⬜* | ⬜ | ⬜ | ⬜ |
-
-`*` depending on the final PWA implementation.
-
----
 
 # Repository Structure — Target
 
@@ -1323,11 +1326,11 @@ During research, record useful discoveries in `docs/architecture/` instead of pu
 | **M5** | Reading experience and themes | ⬜ |
 | **M6** | Content model and article navigation | ⬜ |
 | **M7** | GitHub Pages publishing | ⬜ |
-| **M8** | Android Capacitor application | ⬜ |
+| **M8** | Search, performance, accessibility, release hardening | ⬜ |
 | **M9** | Offline content download/library | ⬜ |
-| **M10** | Android CI/CD and signed builds | ⬜ |
-| **M11** | iOS application | ⬜ |
-| **M12** | Search, performance, accessibility, release hardening | ⬜ |
+| **M10** | Android Capacitor application | ⬜ |
+| **M11** | Android CI/CD and signed builds | ⬜ |
+| **M12** | iOS application | ⬜ |
 
 `✅` complete · `🟡` in progress · `⬜` not started
 

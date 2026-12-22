@@ -52,7 +52,7 @@ named variable system. The roadmap fixes the names, so the palette had to be reo
 - `color-scheme` is set per theme, so scrollbars and form controls follow the page rather than the system.
 - The duplicate dark block is the cost of the no-inline-script decision; it is guarded, not trusted.
 - The code token palette stays **provisional**: the roadmap says not to settle a fixed syntax-highlighting theme
-  permanently, so Phase 18 inherits the decision along with the bundle budget.
-- Phase 19 inherits a contrast floor with tests behind it rather than an intention.
+  permanently, so Phase 14 inherits the decision along with the bundle budget.
+- Phase 15 inherits a contrast floor with tests behind it rather than an intention.
 - Not decided here, and deliberately left to the phases that own the data: article navigation, scroll-position
   handling and back navigation, all of which need the content model (Phase 9) and the content loader (Phase 10).

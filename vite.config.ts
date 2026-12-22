@@ -8,7 +8,7 @@ import { defineConfig } from 'vitest/config'
 // assets must be requested relative to that base path. It stays overridable through the
 // VITE_BASE environment variable because other targets need different values: the deploy
 // workflow passes the base path reported by GitHub Pages (so forks work without editing this
-// file), the Capacitor builds (Phase 14) load from a local scheme, and the dev server uses '/'.
+// file), the Capacitor builds (Phase 18) load from a local scheme, and the dev server uses '/'.
 const githubPagesBase = '/MDHoriZon/'
 
 /**

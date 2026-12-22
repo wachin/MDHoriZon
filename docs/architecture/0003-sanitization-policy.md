@@ -95,7 +95,7 @@ the schema would reject.
 - Phase 2's open tasks (element list, attribute list, URL schemes, SVG and `data:` review) become concrete work
   against one schema, and the acceptance criterion is already written: the seven malicious cases plus the fixture's
   section 14.
-- The sanitizer sits on the render path. If it ever shows up in a performance budget (Phase 18), the fix is caching
+- The sanitizer sits on the render path. If it ever shows up in a performance budget (Phase 14), the fix is caching
   or memoization — never removing the stage.
 - Reviewers gain a rule they can enforce: a pull request that introduces `dangerouslySetInnerHTML`, a widened schema,
   or a new plugin without a markup review is incomplete.

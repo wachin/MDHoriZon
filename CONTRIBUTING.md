@@ -9,7 +9,7 @@ there is only one place to keep up to date.
 | Document                     | What it is                                                                       |
 | ---------------------------- | -------------------------------------------------------------------------------- |
 | [`README.md`](README.md)     | What the project is, quick start, architecture, fixtures, contribution workflow. |
-| [`ROADMAP.md`](ROADMAP.md)   | **The authoritative plan.** Phases 0–22, milestones, definitions of done.        |
+| [`ROADMAP.md`](ROADMAP.md)   | **The authoritative plan.** Phases 0–20, milestones, definitions of done.        |
 | [`AGENTS.md`](AGENTS.md)     | The rules the code must respect, for humans and AI agents alike.                 |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability **privately**.                                     |
 

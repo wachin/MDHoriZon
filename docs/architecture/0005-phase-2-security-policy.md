@@ -71,14 +71,14 @@ assumed away:
   depends on the network.
 - **Privacy.** Loading a remote image tells a third party the reader's IP address and that the document was opened.
   A future "load images on request" preference is worth considering in Phase 7; it is not a blocker here.
-- **Offline (Phase 11) must treat them as expected failures.** An article has to degrade gracefully when a remote
+- **Offline (Phase 17) must treat them as expected failures.** An article has to degrade gracefully when a remote
   image cannot be fetched, exactly like the fixture's deliberately missing image, which already pins the behaviour.
 
-### Review: links opened externally from Android/iOS — marked now, implemented in Phase 14
+### Review: links opened externally from Android/iOS — marked now, implemented in Phase 18
 
 External `http(s)` links get `target="_blank"` and `rel="noopener noreferrer"` today. In a Capacitor WebView,
 `target="_blank"` is **not** a browser navigation: without help it either does nothing or opens inside the app's own
-WebView, which is a worse experience and a bigger surface. Phase 14 must intercept external navigation and hand it to
+WebView, which is a worse experience and a bigger surface. Phase 18 must intercept external navigation and hand it to
 the system browser (Capacitor's App Launcher or Browser plugin). The renderer's job is only to mark the link, which
 it does; the review is what Phase 2 owed.
 
@@ -105,7 +105,7 @@ Asserted in `MarkdownRenderer.security.test.tsx`: a fence containing `<script>` 
   change to one file, instead of a silent widening.
 - Three phases inherit explicit obligations from this record: Phase 5 (KaTeX — see the amendment at the end
   of this file, which revises the output-mode decision), Phase 6 (SVG containment,
-  and the reason its Phase 2 checkbox is still open) and Phase 14 (external navigation in the WebViews).
+  and the reason its Phase 2 checkbox is still open) and Phase 18 (external navigation in the WebViews).
 - The privacy cost of remote images is documented, so the future "images on request" option is a decision someone
   can pick up rather than a discovery.
 
@@ -141,7 +141,7 @@ not to be preceded by whitespace; `micromark-extension-math@3.1.0` implements th
 `the item costs $5 and the other costs $10` parsed as a formula. `src/core/markdown/remark-inline-math-rule.ts`
 restores the missing half, and the reference is recorded in `docs/references.md`.
 
-**Cost, recorded for Phase 18.** +273 kB of JavaScript (185 kB → 266 kB gzipped), 34.6 kB of CSS, and 59 font
+**Cost, recorded for Phase 14.** +273 kB of JavaScript (185 kB → 266 kB gzipped), 34.6 kB of CSS, and 59 font
 files. KaTeX is not tree-shakeable, so the only structural lever is loading it on demand.
 
 **Carried forward.** The SVG allowance is an input to Phase 6: Mermaid needs far more of it than three elements,

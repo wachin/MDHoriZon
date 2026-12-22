@@ -1,7 +1,7 @@
 /**
  * Search over the manifest.
  *
- * This is the *query*, not the interface: Phase 17 owns the search screen and result highlighting. What
+ * This is the *query*, not the interface: Phase 13 owns the search screen and result highlighting. What
  * is fixed here is the behaviour a reader can rely on, so that a later interface cannot quietly change
  * what "found" means.
  *

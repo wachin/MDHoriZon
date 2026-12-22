@@ -4,7 +4,7 @@ import { MarkdownRenderer } from './MarkdownRenderer'
 
 /**
  * Tables, Phase 4: the scroll region, accessible header semantics, and the widths the roadmap asks
- * to cover. Touch behaviour itself is CSS and belongs to Phase 20's device validation.
+ * to cover. Touch behaviour itself is CSS and belongs to Phase 16's device validation.
  */
 const renderMarkdown = (markdown: string): HTMLElement => {
   const { container } = render(<MarkdownRenderer>{markdown}</MarkdownRenderer>)

@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Phase 13 target, wired up early so the repository's Pages setting is not left
+# Phase 12 target, wired up early so the repository's Pages setting is not left
 # half-configured (Pages with "GitHub Actions" as the source publishes nothing until a
 # workflow uploads an artifact). This workflow is intentionally minimal: it publishes
 # whatever `npm run build` produces, which is currently the Vite starter screen.

@@ -1,8 +1,8 @@
 # 0011. Publishing for search engines: one HTML file per article
 
-- **Status:** proposed — the tasks are Phase 13's; nothing here is implemented yet
+- **Status:** proposed — the tasks are Phase 12's; nothing here is implemented yet
 - **Date:** 2026-12-11
-- **Context:** Phase 13 (web publishing); depends on [ADR 0009](0009-content-model.md) for identity and on
+- **Context:** Phase 12 (web publishing); depends on [ADR 0009](0009-content-model.md) for identity and on
   [ADR 0010](0010-media-and-embeds.md) for media
 
 ## Context
@@ -24,7 +24,7 @@ crawler receives is this and nothing else:
 
 One URL. No text. No `meta name="description"`, no canonical link, no Open Graph, `lang="en"` over Spanish content,
 and no `robots.txt` or sitemap. The reading experience is complete and the _publishing_ side is not, which is why
-the roadmap's Phase 13 exists.
+the roadmap's Phase 12 exists.
 
 Two facts constrain the answer:
 

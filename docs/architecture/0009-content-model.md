@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-09-17
-- **Context:** Phase 9; feeds the loader (Phase 10) and the navigation UI (Phase 17)
+- **Context:** Phase 9; feeds the loader (Phase 10) and the navigation UI (Phase 13)
 
 ## Context
 
@@ -60,7 +60,7 @@ sees the Markdown source instead of the image.
 9. **Order is deterministic**: `order` ascending, then `date` newest first, then title, then id. Previous /
    next navigation is derived from that order rather than declared, so reordering an index cannot leave a
    dozen stale `next:` fields behind.
-10. **Search is data and a query here; its interface is Phase 17's.** Every query word must match, accents
+10. **Search is data and a query here; its interface is Phase 13's.** Every query word must match, accents
     and case are ignored, and fields are weighted title > tag > summary > body.
 
 ## Alternatives considered
@@ -80,7 +80,7 @@ sees the Markdown source instead of the image.
 
 - Phase 10 owes the loader: it reads the tree, builds the manifest, and supplies the `documentUrl` each
   document needs ([ADR 0008](0008-assets-and-the-content-package.md)).
-- Phase 17 owes the interface: index, search screen, tags, previous/next, bookmarks.
+- Phase 13 owes the interface: index, search screen, tags, previous/next, bookmarks.
 - The 35 local image references that do not resolve stay the content's own problem. 16 of them are a
   `image/` → `images/` typo and 19 point at folders that do not exist (`vx_images/`, bare file names).
   The engine reports nothing about them today; a content-health report would be a useful addition, and it

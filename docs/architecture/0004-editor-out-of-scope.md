@@ -14,7 +14,7 @@ Two things then changed.
 
 1. **The need is met elsewhere.** MarkText (MIT) is a fast live-preview editor in daily use on Linux, and
    `Renakoni/marktext-android` (MIT) packages a browser-based editor core for Android using **Capacitor** — the same
-   packaging technology this roadmap plans for Phase 14. Both are surveyed in [`docs/references.md`](../references.md).
+   packaging technology this roadmap plans for Phase 18. Both are surveyed in [`docs/references.md`](../references.md).
 2. **The cost of building it here became clear.** A live-preview editor needs its own parser and rendering model.
    The reference implementation carries its own (`@muyajs/core`, and the legacy `@marktext/muyajs`), so adopting it
    would put **two Markdown implementations** in the project — the one thing the architecture rules forbid, and the

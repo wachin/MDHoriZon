@@ -59,7 +59,7 @@ wants to own them:
 | Sanitization policy — **shape decided**, see 0003; the element, attribute and URL-scheme lists remain | Phase 2  |
 | Frontmatter parser and the supported metadata model                                                   | Phase 9  |
 | Content loading sources and their precedence                                                          | Phase 10 |
-| Offline storage mechanism and integrity strategy                                                      | Phase 11 |
+| Offline storage mechanism and integrity strategy                                                      | Phase 17 |
 
 ## Existing records
 

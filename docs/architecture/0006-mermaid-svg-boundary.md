@@ -70,6 +70,6 @@ inflating the initial bundle, and in both colour schemes.
   (`tests/mermaid-fixture.test.ts`); real diagram rendering is covered with the layout measurements stubbed
   (`src/components/MermaidDiagram.test.tsx`); the boundary has its own security tests
   (`src/core/mermaid/sanitize-svg.test.ts`). The **visual** result — sizes, wrapping, touch scrolling, WebView
-  behaviour — is Phase 20's validation and is not claimed here.
+  behaviour — is Phase 16's validation and is not claimed here.
 - Revisit: rendering diagrams at build time would remove the runtime dependency altogether. That is a content
   pipeline decision (Phase 10 owns where content comes from), not a change to this record.
