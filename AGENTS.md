@@ -186,7 +186,7 @@ docs/continuing-development.md  ready-to-paste prompt for an agent starting work
 docs/references.md            curated third-party sources, pinned revisions and what was found
 tests/*.test.ts               fixture and cross-cutting guards (node environment)
 src/**/*.test.ts(x)           unit and component tests, colocated with the code (jsdom)
-ROADMAP.md                    authoritative specification (Phases 0–20, milestones M0–M12)
+ROADMAP.md                    authoritative specification (Phases 0–20, 23, milestones M0–M12)
 README.md                     purpose, quick start, contribution guide, bootstrap history
 CONTRIBUTING.md               short entry point for new contributors
 CODE_OF_CONDUCT.md            Contributor Covenant 2.1

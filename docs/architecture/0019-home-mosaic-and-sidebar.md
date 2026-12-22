@@ -1,6 +1,6 @@
 # 0019. The home page: newest first, a mosaic, and the sidebar
 
-- **Status:** accepted — Phase 21
+- **Status:** accepted — Phase 23
 - **Date:** 2026-12-22
 - **Context:** the author asked for newest-first browsing, a paged mosaic and a right sidebar with an ad and
   a tag cloud.

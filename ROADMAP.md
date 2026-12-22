@@ -1360,7 +1360,7 @@ A phase is complete when:
 ---
 # Out of Scope — the Markdown Editor
 
-An early version of this roadmap planned a future **MDHoriZon Live Markdown Editor**: Phase 21 would research the
+An early version of this roadmap planned a future **MDHoriZon Live Markdown Editor**: Phase 23 would research the
 architecture and Phase 22 would build a prototype, with *"reading and writing the same document as two natural
 states of one experience"* as the project's stated ambition.
 
@@ -1377,12 +1377,12 @@ states of one experience"* as the project's stated ambition.
 
 What this changes:
 
-- **Phases 0–20 are the whole plan.** There is no Phase 21 and no Phase 22.
+- **Phases 0–20 are the whole plan.** There is no Phase 23 and no Phase 22.
 - Nothing in this document is "future research": every phase here is meant to be finished.
 - The editor may return as a **separate project** with its own roadmap if the reader is ever stable enough to
   justify it. That would be a new decision, not a leftover of this one.
 
-## Phase 21 — Home Page Browsing and Sidebar
+## Phase 23 — Home Page Browsing and Sidebar
 
 - [x] Order the home page newest first (date from the folder; undated entries last).
 - [x] Show 50 entries in a responsive mosaic: 3 per row on small screens, 4–5 on medium, as many as fit on
