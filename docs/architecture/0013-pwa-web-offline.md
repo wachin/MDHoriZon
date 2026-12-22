@@ -36,7 +36,10 @@ which are separate files the browser fetches lazily.
 4. **Navigations answer with the cached shell** (falling back to the network when it is not cached yet). That
    is what makes an article reachable offline, and it also turns GitHub Pages' 404-status fallback into a real
    shell response while offline — routing is the application's job and the shell is the same document for
-   every address.
+   every address. **Except a navigation that names a file**: a last segment with an extension (`sitemap.xml`,
+   `robots.txt`, the verification file) goes to the network. The first version answered those with the shell
+   too, so opening the sitemap in a browser that had loaded the site showed "Page not found" instead of the
+   XML — Googlebot never runs the worker, which is why the live test passed while a reader's browser did not.
 5. **Cache versioning is the build's fingerprint**: the version is an FNV-1a hash of the precache list, which
    contains the hashed asset names, so any change to the shell changes it. Caches are named
    `mdhorizon-shell-<version>` and `mdhorizon-runtime-<version>`.

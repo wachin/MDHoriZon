@@ -28,9 +28,15 @@ describe('the generated service worker', () => {
     expect(source).toContain('key !== SHELL_CACHE && key !== RUNTIME_CACHE')
   })
 
-  it('answers every navigation with the cached application shell', () => {
+  it('answers navigations with the cached application shell', () => {
     expect(source).toContain("request.mode === 'navigate'")
     expect(source).toContain('caches.match(SHELL_URL)')
+  })
+
+  it('leaves a navigation that names a file to the network', () => {
+    // Opening /sitemap.xml in a browser is a navigation; answering it with the shell gave the reader
+    // "Page not found" instead of the XML.
+    expect(source).toContain("if (last.includes('.')) return")
   })
 
   it('leaves non-GET and cross-origin requests alone', () => {

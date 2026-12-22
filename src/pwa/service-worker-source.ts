@@ -14,7 +14,9 @@
  *   step: nothing stale survives a deploy, and nothing becomes silently permanent.
  * - **Navigations** answer with the cached shell, which is what makes an article reachable offline and
  *   also what gives a real article path a 200 rather than GitHub Pages' 404-status fallback. Routing
- *   happens in the application, so the shell is the same document for every address.
+ *   happens in the application, so the shell is the same document for every address. A navigation that
+ *   names a file (its last segment has an extension — `sitemap.xml`, `robots.txt`, the verification
+ *   file) is left to the network: those are files, not routes.
  * - **Other same-origin GETs** are cache-first and stored on first success; the network is the fallback
  *   when nothing is cached. Cross-origin requests — YouTube's thumbnails, mostly — are left alone.
  *
@@ -76,6 +78,12 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return
 
   if (request.mode === 'navigate') {
+    // A navigation whose last segment has an extension is a real file — sitemap.xml, robots.txt,
+    // the search-engine verification file — not an application route. Answering those with the cached
+    // shell is how opening the sitemap in a browser showed "Page not found" instead of the XML.
+    const last = url.pathname.slice(url.pathname.lastIndexOf('/') + 1)
+    if (last.includes('.')) return
+
     event.respondWith(answerNavigation(request))
     return
   }
