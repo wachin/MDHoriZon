@@ -1,0 +1,206 @@
+import type { Article } from '../core/content/article'
+import { coverUrl, articleHref } from '../core/content/urls'
+import type { ContentRoutes } from '../core/content/urls'
+
+export const SITE_NAME = 'MDHoriZon'
+export const DEFAULT_ORIGIN = 'https://wachin.github.io'
+export const SITE_DESCRIPTION =
+  'A Markdown reading library: tutorials on Linux software and AI, read the same way on the web and in WebView.'
+
+export type Origins = { base: string; origin: string }
+
+export type HeadTag = { tag: 'meta' | 'link'; attrs: Record<string, string> }
+
+/**
+ * Everything a page tells a crawler about itself, in one object.
+ *
+ * Built once and used twice: the prerender writes it into a static HTML file, and the application
+ * applies the same object when the reader navigates without a reload. One description of the page's
+ * identity is the only way the static file and the client cannot disagree.
+ */
+export type PageHead = {
+  title: string
+  lang: string
+  canonical: string
+  tags: HeadTag[]
+}
+
+const withTrailingSlash = (base: string): string =>
+  base.endsWith('/') ? base : `${base}/`
+
+/** An absolute URL for a path that already includes the deployment base. */
+export function absoluteUrl(origins: Origins, path: string): string {
+  const base = withTrailingSlash(origins.base)
+  const relative = path.startsWith(base)
+    ? path
+    : `${base}${path.replace(/^\/+/, '')}`
+
+  return `${origins.origin.replace(/\/+$/, '')}${relative}`
+}
+
+export function defaultOrigins(
+  base: string,
+  origin: string | undefined,
+): Origins {
+  return {
+    base,
+    origin:
+      (origin ?? '').trim() === '' ? DEFAULT_ORIGIN : (origin ?? '').trim(),
+  }
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function meta(
+  property: string,
+  content: string,
+  kind: 'name' | 'property' = 'name',
+): HeadTag {
+  return { tag: 'meta', attrs: { [kind]: property, content } }
+}
+
+export function indexHead(origins: Origins): PageHead {
+  const path = withTrailingSlash(origins.base)
+  const canonical = absoluteUrl(origins, path)
+
+  return {
+    title: SITE_NAME,
+    lang: 'en',
+    canonical,
+    tags: [
+      meta('description', SITE_DESCRIPTION),
+      { tag: 'link', attrs: { rel: 'canonical', href: canonical } },
+      meta('og:title', SITE_NAME, 'property'),
+      meta('og:description', SITE_DESCRIPTION, 'property'),
+      meta('og:type', 'website', 'property'),
+      meta('og:url', canonical, 'property'),
+      meta('og:site_name', SITE_NAME, 'property'),
+      {
+        tag: 'link',
+        attrs: { rel: 'alternate', hreflang: 'en', href: canonical },
+      },
+      {
+        tag: 'link',
+        attrs: { rel: 'alternate', hreflang: 'x-default', href: canonical },
+      },
+    ],
+  }
+}
+
+export function notFoundHead(origins: Origins): PageHead {
+  const canonical = absoluteUrl(origins, withTrailingSlash(origins.base))
+
+  return {
+    title: `Page not found — ${SITE_NAME}`,
+    lang: 'en',
+    canonical: '',
+    tags: [
+      meta('description', 'The page you asked for does not exist.'),
+      meta('robots', 'noindex'),
+      meta('og:title', `Page not found — ${SITE_NAME}`, 'property'),
+      meta('og:type', 'website', 'property'),
+      meta('og:site_name', SITE_NAME, 'property'),
+      meta('og:url', canonical, 'property'),
+    ],
+  }
+}
+
+export function articleHead(
+  article: Article,
+  origins: Origins,
+  routes: ContentRoutes,
+  alternate?: Article,
+): PageHead {
+  const path = articleHref(routes, article, origins.base)
+  const canonical = absoluteUrl(origins, path)
+  const lang = article.language ?? 'en'
+  const cover = coverUrl(article, origins.base)
+  const image = /^https?:\/\//i.test(cover)
+    ? cover
+    : absoluteUrl(origins, cover)
+  const tags: HeadTag[] = []
+
+  if (article.description !== undefined) {
+    tags.push(meta('description', article.description))
+  }
+
+  tags.push(
+    { tag: 'link', attrs: { rel: 'canonical', href: canonical } },
+    meta('og:title', article.title, 'property'),
+    ...(article.description === undefined
+      ? []
+      : [meta('og:description', article.description, 'property')]),
+    meta('og:type', 'article', 'property'),
+    meta('og:url', canonical, 'property'),
+    meta('og:site_name', SITE_NAME, 'property'),
+    meta('og:image', image, 'property'),
+    {
+      tag: 'link',
+      attrs: { rel: 'alternate', hreflang: lang, href: canonical },
+    },
+  )
+
+  if (alternate !== undefined) {
+    const alternatePath = articleHref(routes, alternate, origins.base)
+
+    tags.push({
+      tag: 'link',
+      attrs: {
+        rel: 'alternate',
+        hreflang: alternate.language ?? lang,
+        href: absoluteUrl(origins, alternatePath),
+      },
+    })
+  }
+
+  tags.push({
+    tag: 'link',
+    attrs: { rel: 'alternate', hreflang: 'x-default', href: canonical },
+  })
+
+  return { title: `${article.title} — ${SITE_NAME}`, lang, canonical, tags }
+}
+
+/** The head as HTML for a static page. Every attribute value is escaped. */
+export function headToHtml(head: PageHead): string {
+  const lines = head.tags.map(({ tag, attrs }) => {
+    const attributes = Object.entries(attrs)
+      .map(([name, value]) => `${name}="${escapeHtml(value)}"`)
+      .join(' ')
+
+    return `<${tag} ${attributes} />`
+  })
+
+  return lines.join('\n    ')
+}
+
+/**
+ * Applies the head to the live document, for client-side navigation.
+ *
+ * Only the tags this module owns carry `data-managed-head`: the manifest link, the icons and the
+ * theme-colour metas are the build's and must survive every navigation.
+ */
+export function applyHead(head: PageHead): void {
+  if (typeof document === 'undefined') return
+
+  document.title = head.title
+  document.documentElement.lang = head.lang
+
+  for (const node of document.head.querySelectorAll('[data-managed-head]'))
+    node.remove()
+
+  for (const { tag, attrs } of head.tags) {
+    const element = document.createElement(tag)
+    element.setAttribute('data-managed-head', '')
+
+    for (const [name, value] of Object.entries(attrs))
+      element.setAttribute(name, value)
+    document.head.append(element)
+  }
+}

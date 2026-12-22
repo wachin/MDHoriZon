@@ -5,6 +5,7 @@ tags:
   - debian
   - ubuntu
   - linux
+alternate: EN/Artificial-Intelligence/AI-Environment/20260826-artificial-intelligence-environment/AI-Environment
 ---
 # Guía Completa: Paquetes para que un Agente IA Trabaje en Linux (Debian 13)
 

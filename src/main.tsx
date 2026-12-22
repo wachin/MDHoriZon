@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { initialiseTheme } from './core/theme/store'
 // The visual system first: every other stylesheet consumes its variables.
 import './styles/theme.css'
@@ -15,11 +15,18 @@ import { registerServiceWorker } from './pwa/register'
 // would paint the wrong one for a frame.
 initialiseTheme()
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!
+// The build prerenders each page: its root carries the pathname it was rendered for, so hydration
+// starts from the same route. A page without it (dev, tests) is rendered from scratch.
+const initialPathname = container.dataset.pathname
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App initialPathname={initialPathname} />
+  </StrictMode>
 )
+
+if (container.hasChildNodes()) hydrateRoot(container, app)
+else createRoot(container).render(app)
 
 // After the first render: registering earlier would compete with the assets this page is loading.
 registerServiceWorker()

@@ -6,9 +6,11 @@ import { OfflineStatus } from './components/OfflineStatus'
 import { ReadingProgress } from './components/ReadingProgress'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { usePathname } from './components/router'
-import { usePageMeta } from './components/usePageMeta'
+import { useEffect } from 'react'
+import type { Article } from './core/content/article'
 import { loadBundledContent } from './core/content/bundled'
 import { buildRoutes, resolveRoute } from './core/content/urls'
+import { applyHead, articleHead, defaultOrigins, indexHead } from './seo/head'
 
 /**
  * The application: the shell, and whichever view the pathname names.
@@ -21,20 +23,31 @@ import { buildRoutes, resolveRoute } from './core/content/urls'
 const base = import.meta.env.BASE_URL
 const content = loadBundledContent()
 const routes = buildRoutes(content.articles)
+const origins = defaultOrigins(base, import.meta.env.VITE_SITE_ORIGIN)
+const byId = new Map(content.articles.map((article) => [article.id, article]))
 
-function App() {
-  const pathname = usePathname()
+/**
+ * `initialPathname` is what the static page was rendered for. During hydration the browser reads it
+ * from the root element, so the first client render matches the server's and the head is applied on
+ * top of the one the static file already carries. Without it — in tests, or in a page rendered only
+ * by the browser — the location is the truth.
+ */
+function App({ initialPathname }: { initialPathname?: string } = {}) {
+  const pathname = usePathname(initialPathname)
   const route = resolveRoute(pathname, base, routes)
 
-  usePageMeta(
-    route.kind === 'article'
-      ? `${route.article.title} — MDHoriZon`
-      : route.kind === 'index'
-        ? 'MDHoriZon'
-        : 'Not found — MDHoriZon',
-    route.kind === 'article' ? route.article.description : undefined,
-    route.kind === 'article' ? route.article.language : undefined,
-  )
+  useEffect(() => {
+    const alternate: Article | undefined =
+      route.kind === 'article' && route.article.alternate !== undefined
+        ? byId.get(route.article.alternate)
+        : undefined
+
+    applyHead(
+      route.kind === 'article'
+        ? articleHead(route.article, origins, routes, alternate)
+        : indexHead(origins),
+    )
+  }, [pathname, route])
 
   return (
     <main>

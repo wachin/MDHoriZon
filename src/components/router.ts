@@ -41,6 +41,10 @@ export function subscribeToNavigation(listener: () => void): () => void {
   }
 }
 
-export function usePathname(): string {
-  return useSyncExternalStore(subscribeToNavigation, currentPathname, () => '/')
+export function usePathname(initial?: string): string {
+  return useSyncExternalStore(
+    subscribeToNavigation,
+    currentPathname,
+    () => initial ?? '/',
+  )
 }

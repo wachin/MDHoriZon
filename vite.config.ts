@@ -47,6 +47,7 @@ function normalizeBase(value: string | undefined): string | undefined {
 function publishContent(): Plugin {
   let root = process.cwd()
   let outDir = 'dist'
+  let ssr = false
 
   return {
     name: 'mdhorizon-publish-content',
@@ -54,8 +55,13 @@ function publishContent(): Plugin {
     configResolved(config) {
       root = config.root
       outDir = config.build.outDir
+      ssr = Boolean(config.build.ssr)
     },
     closeBundle() {
+      // The SSR build only produces the render function; copying content and writing 404.html is the
+      // client build's job, and doing it twice would race the prerender that follows.
+      if (ssr) return
+
       const output = join(root, outDir)
 
       cpSync(join(root, 'content'), join(output, 'content'), {
@@ -88,6 +94,7 @@ function pwaPlugin(): Plugin {
   let root = process.cwd()
   let outDir = 'dist'
   let base = '/'
+  let ssr = false
 
   return {
     name: 'mdhorizon-pwa',
@@ -96,6 +103,7 @@ function pwaPlugin(): Plugin {
       root = config.root
       outDir = config.build.outDir
       base = config.base.endsWith('/') ? config.base : `${config.base}/`
+      ssr = Boolean(config.build.ssr)
     },
     transformIndexHtml() {
       return [
@@ -133,6 +141,8 @@ function pwaPlugin(): Plugin {
       ]
     },
     closeBundle() {
+      if (ssr) return
+
       const output = join(root, outDir)
 
       writeFileSync(

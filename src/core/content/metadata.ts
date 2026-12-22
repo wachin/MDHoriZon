@@ -36,6 +36,8 @@ export type ArticleMetadata = {
   order?: number
   /** Kept out of the index unless drafts are explicitly included. */
   draft: boolean
+  /** The id of this entry's version in the other language, when it has one (for hreflang). */
+  alternate?: string
 }
 
 export const EMPTY_METADATA: ArticleMetadata = { tags: [], draft: false }
@@ -48,6 +50,7 @@ const KNOWN_KEYS = new Set([
   'tags',
   'order',
   'draft',
+  'alternate',
 ])
 
 export type MetadataResult = {
@@ -86,6 +89,9 @@ export function readMetadata(data: Record<string, unknown>): MetadataResult {
 
   const draft = readBoolean(data.draft, 'draft', issues)
   if (draft !== undefined) metadata.draft = draft
+
+  const alternate = readString(data.alternate, 'alternate', issues)
+  if (alternate !== undefined) metadata.alternate = alternate
 
   return { metadata, issues }
 }

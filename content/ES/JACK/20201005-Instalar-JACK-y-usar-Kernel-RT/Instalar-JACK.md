@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - av-linux
+alternate: EN/JACK/20201005-Instalar-JACK-y-usar-Kernel-RT/install-JACK
 ---
 # Cómo instalar y usar Jack Audio Connection Kit JACK + Ardour y sus plugins con un Kernel Tiempo Real en MX Linux, Debian
 
