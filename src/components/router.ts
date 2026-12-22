@@ -48,3 +48,12 @@ export function usePathname(initial?: string): string {
     () => initial ?? '/',
   )
 }
+
+/** The query string, so the search screen can keep its query in the address (shareable, reflexive). */
+export function currentSearch(): string {
+  return window.location.search
+}
+
+export function useSearch(): string {
+  return useSyncExternalStore(subscribeToNavigation, currentSearch, () => '')
+}

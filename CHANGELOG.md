@@ -68,6 +68,7 @@ not part of this release.
   the same application components and hydrated in the browser: title, description, canonical link, Open
   Graph tags, `lang`, `hreflang` from an optional `alternate` field, `sitemap.xml`, `robots.txt` and a
   prerendered 404 page.
+- **Search and navigation (Phase 13)** — a search screen with highlighting, previous/next, tags as filters, reading position, recently read and bookmarks (all local to the browser).
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
 (offline library) are next; see `ROADMAP.md`.

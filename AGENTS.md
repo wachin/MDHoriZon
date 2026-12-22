@@ -14,7 +14,7 @@ browser, mobile browsers, Android WebView and iOS WebView, with an optional, use
 library. It is not a CMS, and it is not an editor — that ambition was withdrawn
 ([ADR 0004](docs/architecture/0004-editor-out-of-scope.md)).
 
-Current state: **Phases 0–12 are complete** (Phase 11 leaves one task that waits on the offline library) —
+Current state: **Phases 0–13 are complete** (Phase 11 leaves one task that waits on the offline library) —
 foundation, the Markdown rendering core, the security boundary, the
 golden test suite, code blocks and tables, mathematics with KaTeX, Mermaid diagrams, the reading experience
 (typography, theming, table of contents, heading navigator, reading progress), a document's own relative assets,

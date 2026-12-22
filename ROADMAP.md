@@ -802,19 +802,19 @@ Deployment should fail if the test suite fails.
 
 Once the content model is stable:
 
-- [ ] Article index.
-- [ ] Search.
-- [ ] Search result highlighting.
-- [ ] Tags/categories if useful.
-- [ ] Favorites/bookmarks if useful.
-- [ ] Recently read articles.
-- [ ] Reading position persistence.
-- [ ] Previous/next article navigation.
-- [ ] Show related articles at the end of an article, with thumbnails.
-- [ ] Decide what the bottom of an article shows when nothing is related (the newest articles, or nothing).
-- [ ] Table of contents.
-- [ ] Show reading progress as a thin bar under the top edge, filling as the article is scrolled.
-- [ ] Show the document's headings in a panel beside the article, marking the heading the reader is in.
+- [x] Article index.
+- [x] Search.
+- [x] Search result highlighting.
+- [x] Tags/categories if useful.
+- [x] Favorites/bookmarks if useful.
+- [x] Recently read articles.
+- [x] Reading position persistence.
+- [x] Previous/next article navigation.
+- [x] Show related articles at the end of an article, with thumbnails.
+- [x] Decide what the bottom of an article shows when nothing is related (the newest articles, or nothing).
+- [x] Table of contents.
+- [x] Show reading progress as a thin bar under the top edge, filling as the article is scrolled.
+- [x] Show the document's headings in a panel beside the article, marking the heading the reader is in.
 
 Do not add these merely because they are common in note applications. Each feature should improve the reading experience.
 

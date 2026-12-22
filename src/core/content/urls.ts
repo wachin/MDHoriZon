@@ -13,6 +13,7 @@ import { DEFAULT_COVER, DEFAULT_COVER_PATH, coverFor } from './defaults'
 /** What the application is showing for the current pathname. */
 export type Route =
   | { kind: 'index' }
+  | { kind: 'search' }
   | { kind: 'article'; article: Article }
   | { kind: 'missing' }
 
@@ -139,6 +140,7 @@ export function resolveRoute(
   rest = rest.replace(/^\/+/, '').replace(/\/+$/, '')
 
   if (rest === '') return { kind: 'index' }
+  if (rest === 'search') return { kind: 'search' }
 
   const article = routes.byPath.get(rest)
 

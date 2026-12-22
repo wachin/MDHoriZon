@@ -1,6 +1,8 @@
 import type { Article } from '../core/content/article'
 import type { ContentRoutes } from '../core/content/urls'
+import { buildTagIndex } from '../core/content/manifest'
 import { articleHref, coverUrl, slugOf } from '../core/content/urls'
+import { useReadingState } from './useReadingState'
 import { AppLink } from './AppLink'
 
 export type ArticleIndexProps = {
@@ -23,6 +25,15 @@ type Group = {
  */
 export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
   const groups = groupByProgram(articles)
+  const tags = buildTagIndex([...articles]).slice(0, 24)
+  const reading = useReadingState()
+  const byId = new Map(articles.map((article) => [article.id, article]))
+  const recent = reading.recent
+    .map((id) => byId.get(id))
+    .filter((a): a is Article => a !== undefined)
+  const bookmarks = reading.bookmarks
+    .map((id) => byId.get(id))
+    .filter((a): a is Article => a !== undefined)
 
   return (
     <div className="index">
@@ -32,6 +43,51 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
           {articles.length} articles in {groups.length} programmes
         </p>
       </header>
+
+      {(recent.length > 0 || bookmarks.length > 0) && (
+        <section className="index-group" aria-label="Your reading">
+          {recent.length > 0 && (
+            <p className="index-count">
+              <strong>Recently read:</strong>{' '}
+              {recent.slice(0, 5).map((article, index) => (
+                <span key={article.id}>
+                  {index > 0 ? ' · ' : ''}
+                  <AppLink href={articleHref(routes, article, base)}>
+                    {article.title}
+                  </AppLink>
+                </span>
+              ))}
+            </p>
+          )}
+          {bookmarks.length > 0 && (
+            <p className="index-count">
+              <strong>Bookmarks:</strong>{' '}
+              {bookmarks.map((article, index) => (
+                <span key={article.id}>
+                  {index > 0 ? ' · ' : ''}
+                  <AppLink href={articleHref(routes, article, base)}>
+                    {article.title}
+                  </AppLink>
+                </span>
+              ))}
+            </p>
+          )}
+        </section>
+      )}
+
+      {tags.length > 0 && (
+        <p className="index-count tag-cloud">
+          {tags.map(({ tag, articles: tagged }) => (
+            <AppLink
+              key={tag}
+              className="tag-chip"
+              href={`${base}search/?q=${encodeURIComponent(tag)}`}
+            >
+              {tag} <span className="index-group-count">{tagged.length}</span>
+            </AppLink>
+          ))}
+        </p>
+      )}
 
       {groups.map((group) => (
         <section

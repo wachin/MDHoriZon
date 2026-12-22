@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Article } from '../core/content/article'
-import { relatedArticles } from '../core/content/related'
+import { latestArticles, relatedArticles } from '../core/content/related'
 import type { ContentRoutes } from '../core/content/urls'
 import { articleHref, coverUrl, documentUrlOf } from '../core/content/urls'
 import { readHeadings } from '../core/navigation/headings'
@@ -8,7 +8,15 @@ import type { ArticleHeading } from '../core/navigation/headings'
 import { HeadingNavigator } from './HeadingNavigator'
 import { MarkdownRenderer } from './MarkdownRenderer'
 import { RelatedArticles } from './RelatedArticles'
+import { ArticlePager } from './ArticlePager'
 import { relatedCards } from './relatedCards'
+import { useReadingState } from './useReadingState'
+import {
+  positionOf,
+  rememberPosition,
+  rememberRead,
+  toggleBookmark,
+} from '../core/navigation/reading-state'
 import { TableOfContents } from './TableOfContents'
 
 export type ArticleViewProps = {
@@ -40,12 +48,45 @@ export function ArticleView({
 
   useEffect(() => {
     setHeadings(readHeadings(element.current))
+    rememberRead(article.id)
+
+    // Where the reader stopped last time, in this browser only.
+    const saved = positionOf(article.id)
+    if (saved > 0) document.documentElement.scrollTop = saved
   }, [article.id])
 
-  const related = relatedCards(relatedArticles(article, articles), {
-    hrefFor: (other) => articleHref(routes, other, base),
-    thumbnailFor: (other) => coverUrl(other, base),
-  })
+  // Remember the position while reading; the scroll is passive and the write is throttled to a timer.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    const onScroll = (): void => {
+      clearTimeout(timer)
+      timer = setTimeout(
+        () => rememberPosition(article.id, window.scrollY),
+        200,
+      )
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      clearTimeout(timer)
+      rememberPosition(article.id, window.scrollY)
+    }
+  }, [article.id])
+
+  const reading = useReadingState()
+  const bookmarked = reading.bookmarks.includes(article.id)
+
+  const neighbours = relatedArticles(article, articles)
+  const related = relatedCards(
+    neighbours.length > 0 ? neighbours : latestArticles(article, articles),
+    {
+      hrefFor: (other) => articleHref(routes, other, base),
+      thumbnailFor: (other) => coverUrl(other, base),
+    },
+  )
 
   const meta = [article.program, article.date]
     .filter((part): part is string => part !== undefined && part !== '')
@@ -68,6 +109,14 @@ export function ArticleView({
             {article.description !== undefined && (
               <p className="article-description">{article.description}</p>
             )}
+            <button
+              type="button"
+              className="bookmark-button"
+              aria-pressed={bookmarked}
+              onClick={() => toggleBookmark(article.id)}
+            >
+              {bookmarked ? '★ Saved' : '☆ Save'}
+            </button>
           </header>
         )}
 
@@ -77,7 +126,19 @@ export function ArticleView({
           </MarkdownRenderer>
         </article>
 
-        <RelatedArticles cards={related} />
+        <RelatedArticles
+          cards={related}
+          heading={
+            neighbours.length > 0 ? 'Related articles' : 'Latest articles'
+          }
+        />
+
+        <ArticlePager
+          article={article}
+          articles={articles}
+          routes={routes}
+          base={base}
+        />
       </div>
     </div>
   )

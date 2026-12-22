@@ -1,0 +1,126 @@
+import type { Article } from '../core/content/article'
+import { highlightText, snippetAround } from '../core/content/highlight'
+import { searchArticles } from '../core/content/search'
+import type { ContentRoutes } from '../core/content/urls'
+import { articleHref, coverUrl } from '../core/content/urls'
+import { AppLink } from './AppLink'
+import { useSearch } from './router'
+
+export type SearchViewProps = {
+  articles: Article[]
+  routes: ContentRoutes
+  base: string
+}
+
+/**
+ * The search screen. The query lives in the address (`?q=`), so a search can be linked to and the
+ * back button walks through the searches; the model's weight and accent-insensitive AND matching come
+ * from `searchArticles`. Results mark the words they matched with `<mark>` — real text, never HTML.
+ */
+export function SearchView({ articles, routes, base }: SearchViewProps) {
+  const search = useSearch()
+  const query = new URLSearchParams(search).get('q') ?? ''
+
+  const results = searchArticles(articles, query, { limit: 30 })
+  const words = query.trim().split(/\s+/).filter(Boolean)
+
+  return (
+    <div className="search">
+      <header className="index-header">
+        <h1>Search</h1>
+        <form
+          className="search-form"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const next = String(
+              new FormData(event.currentTarget).get('q') ?? '',
+            ).trim()
+            window.history.pushState(
+              null,
+              '',
+              `${base}search/${next === '' ? '' : `?q=${encodeURIComponent(next)}`}`,
+            )
+            window.dispatchEvent(new PopStateEvent('popstate'))
+          }}
+        >
+          <input
+            className="search-input"
+            name="q"
+            key={query}
+            type="search"
+            defaultValue={query}
+            placeholder="Search the library…"
+            aria-label="Search the library"
+            autoFocus
+          />
+          <button className="search-submit" type="submit">
+            Search
+          </button>
+        </form>
+        {query !== '' && (
+          <p className="index-count" role="status">
+            {results.length === 0
+              ? `No articles match “${query}”.`
+              : `${results.length} article${results.length === 1 ? '' : 's'} match “${query}”.`}
+          </p>
+        )}
+      </header>
+
+      <ul className="search-results">
+        {results.map(({ article, matchedIn }) => {
+          const summary = snippetAround(article.description ?? '', query)
+
+          return (
+            <li key={article.id} className="search-result">
+              <AppLink
+                className="search-result-link"
+                href={articleHref(routes, article, base)}
+              >
+                <img
+                  className="search-result-cover"
+                  src={coverUrl(article, base)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="search-result-body">
+                  <span className="search-result-title">
+                    {highlightText(article.title, query).map((part, index) =>
+                      part.match ? (
+                        <mark key={index}>{part.text}</mark>
+                      ) : (
+                        part.text
+                      ),
+                    )}
+                  </span>
+                  {summary !== '' && (
+                    <span className="search-result-summary">
+                      {highlightText(summary, query).map((part, index) =>
+                        part.match ? (
+                          <mark key={index}>{part.text}</mark>
+                        ) : (
+                          part.text
+                        ),
+                      )}
+                    </span>
+                  )}
+                  <span className="search-result-meta">
+                    {[article.program, article.date, matchedIn.join(', ')]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
+                </span>
+              </AppLink>
+            </li>
+          )
+        })}
+      </ul>
+      {query !== '' && words.length > 0 && results.length === 0 && (
+        <p className="index-count">
+          Try fewer or different words; every word has to appear.
+        </p>
+      )}
+    </div>
+  )
+}

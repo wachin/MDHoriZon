@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { resetReadingState } from './core/navigation/reading-state'
 
 /**
  * Mermaid is mocked here for the same reason as in the golden document test: `mermaid.render` needs
@@ -23,6 +24,8 @@ const go = (pathname: string): void => {
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/')
+  localStorage.clear()
+  resetReadingState()
 })
 
 afterEach(() => {

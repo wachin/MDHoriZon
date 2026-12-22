@@ -6,6 +6,7 @@ import { OfflineStatus } from './components/OfflineStatus'
 import { ReadingProgress } from './components/ReadingProgress'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { usePathname } from './components/router'
+import { SearchView } from './components/SearchView'
 import { useEffect } from 'react'
 import type { Article } from './core/content/article'
 import { loadBundledContent } from './core/content/bundled'
@@ -58,6 +59,9 @@ function App({ initialPathname }: { initialPathname?: string } = {}) {
           <AppLink href={base}>MDHoriZon</AppLink>
         </div>
         <div className="header-actions">
+          <AppLink className="header-search" href={`${base}search/`}>
+            Search
+          </AppLink>
           <OfflineStatus />
           <ThemeSwitcher />
         </div>
@@ -73,6 +77,9 @@ function App({ initialPathname }: { initialPathname?: string } = {}) {
           routes={routes}
           base={base}
         />
+      )}
+      {route.kind === 'search' && (
+        <SearchView articles={content.articles} routes={routes} base={base} />
       )}
       {route.kind === 'missing' && <NotFound base={base} />}
     </main>
