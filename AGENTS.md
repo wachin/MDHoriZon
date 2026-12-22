@@ -14,7 +14,7 @@ browser, mobile browsers, Android WebView and iOS WebView, with an optional, use
 library. It is not a CMS, and it is not an editor — that ambition was withdrawn
 ([ADR 0004](docs/architecture/0004-editor-out-of-scope.md)).
 
-Current state: **Phases 0–13, 15 and 21 are complete; Phase 14's bundle split and image optimisation are done** (two Phase 14 tasks remain: offline-library startup and low-end Android hardware; Phase 11 leaves one task that waits on the offline library) —
+Current state: **Phases 0–13, 15 and 23 are complete; Phase 14's bundle split and image optimisation are done** (two Phase 14 tasks remain: offline-library startup and low-end Android hardware; Phase 11 leaves one task that waits on the offline library) —
 foundation, the Markdown rendering core, the security boundary, the
 golden test suite, code blocks and tables, mathematics with KaTeX, Mermaid diagrams, the reading experience
 (typography, theming, table of contents, heading navigator, reading progress), a document's own relative assets,
@@ -186,7 +186,7 @@ docs/continuing-development.md  ready-to-paste prompt for an agent starting work
 docs/references.md            curated third-party sources, pinned revisions and what was found
 tests/*.test.ts               fixture and cross-cutting guards (node environment)
 src/**/*.test.ts(x)           unit and component tests, colocated with the code (jsdom)
-ROADMAP.md                    authoritative specification (Phases 0–20, 23, milestones M0–M12)
+ROADMAP.md                    authoritative specification (Phases 0–20 and 23, milestones M0–M12)
 README.md                     purpose, quick start, contribution guide, bootstrap history
 CONTRIBUTING.md               short entry point for new contributors
 CODE_OF_CONDUCT.md            Contributor Covenant 2.1
