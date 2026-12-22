@@ -1382,6 +1382,17 @@ What this changes:
 - The editor may return as a **separate project** with its own roadmap if the reader is ever stable enough to
   justify it. That would be a new decision, not a leftover of this one.
 
+## Phase 21 — Home Page Browsing and Sidebar
+
+- [x] Order the home page newest first (date from the folder; undated entries last).
+- [x] Show 50 entries in a responsive mosaic: 3 per row on small screens, 4–5 on medium, as many as fit on
+      large monitors.
+- [x] A "See more…" button loads the next 50 entries.
+- [x] A right-hand sidebar on the home page with a Google AdSense slot at the top.
+- [x] A tag cloud with each tag's count: the first 45 tags, plus "See more…" for the rest.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not
