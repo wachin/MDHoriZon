@@ -9,7 +9,7 @@ tags:
 
 Cuando abrimos un archivo SVG en Vectorcraft y observamos que muchas palabras aparecen resaltadas con un fondo rosado:
 
-![](images/01-Texto-resaltado-en-colo-rosado-en-vector-k-no-tiene-sus-fuentes-originales.png)
+![](images/01-Texto-resaltado-en-colo-rosado-en-vector-k-no-tiene-sus-fuentes-originales.webp)
 
 puede parecer que el documento tiene algún problema de diseño, que los textos tienen un color de fondo aplicado o que el archivo SVG está dañado.
 
@@ -50,7 +50,7 @@ Los pasos son los siguientes:
 4. Localizar la opción **Highlight Substituted Fonts**.
 5. Desactivar esta opción.
 
-![](images/02-vetorcraft-Preferencias_Texto_Resaltar-fuentes-sustitutivas.png)
+![](images/02-vetorcraft-Preferencias_Texto_Resaltar-fuentes-sustitutivas.webp)
 
 Una vez desactivada, desaparecerá el fondo rosado de los textos que utilizan fuentes sustitutas.
 
@@ -78,7 +78,7 @@ Podemos utilizarla de la siguiente manera:
 
 - Examinar la lista de fuentes utilizadas en el documento:
 
-![](images/04-la-herramienta-señala-las-fuentes-faltantes.png)
+![](images/04-la-herramienta-señala-las-fuentes-faltantes.webp)
 
 - Identificar las fuentes que aparecen como faltantes o sustituidas.
 

@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo instalar una página web como aplicación en Linux con Google Chrome
 
-![](images/01-canva-instalar-pagina-como-app.png)
+![](images/01-canva-instalar-pagina-como-app.webp)
 
 ¿Sabías que puedes convertir prácticamente cualquier página web compatible en una aplicación independiente en Linux?
 

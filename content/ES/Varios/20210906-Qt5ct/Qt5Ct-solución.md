@@ -8,7 +8,7 @@ tags:
 ---
 # Qt5ct no configura mis aplicaciones Qt5 de KDE ejem el Administrador de Archivos Dolphin, Kdenlive, Kate, Ksnip, etc
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 **Actualizado 20260409:** 
 

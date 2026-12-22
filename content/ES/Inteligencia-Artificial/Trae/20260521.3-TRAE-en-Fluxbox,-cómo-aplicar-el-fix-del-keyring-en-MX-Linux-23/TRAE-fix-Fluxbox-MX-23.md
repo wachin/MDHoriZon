@@ -8,7 +8,7 @@ tags:
 ---
 # TRAE en Fluxbox: cómo aplicar el fix del keyring en MX Linux
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 [TRAE AI IDE](https://www.trae.ai/) es un editor de código con inteligencia artificial desarrollado por la compañía china ByteDance, conocida mundialmente por crear TikTok.
 

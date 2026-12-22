@@ -9,7 +9,7 @@ tags:
 
 # Cómo crear un token en GitLab con permisos similares a los de GitHub
 
-![](images/Token-Gitlab-como-Github.jpg)
+![](images/Token-Gitlab-como-Github.webp)
 
 Este tutorial te ayudará a entender cómo crear un **token de acceso personal en GitLab** con permisos equivalentes al permiso **repo** de GitHub, especialmente para trabajar con repositorios privados y públicos mediante Git (HTTPS).
 

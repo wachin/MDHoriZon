@@ -8,7 +8,7 @@ tags:
 ---
 # Con el Tema de iconos Orchis en MX Linux 23 XFCE se pueden redimensionar mejor las esquinas de las ventanas porque aparece más rapido
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Si algo tiene la comunidad de MX Linux es un gran apego a su estética por defecto. Es limpia, profesional y funciona a la perfección. Sin embargo, en **MX Linux 23**, sentía que me faltaba algo. No era el color, no eran los iconos... era la fluidez al hacer una de las acciones más básicas: **redimensionar una ventana**.
 

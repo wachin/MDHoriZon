@@ -8,7 +8,7 @@ tags:
 ---
 # Añadir el lanzador **Py-Loader** (Debian anteriores a 13)
 
-![](images/Portada.png)
+![](images/Portada.webp)
 
 ## Añadir el lanzador Py-Loader para Debian 12 para abrir programas python *.py con clic derecho en los Administradores de archivos
 

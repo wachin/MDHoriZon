@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo usar VNote el mejor editor de Markdown gratis, para mí, en Linux + klatexformula (fórmulas matemáticas y científicas) + Tutorial
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Para poderlo usar en Linux debes de usarlo como deb o como AppImage, vea los siguientes tutoriales:
 

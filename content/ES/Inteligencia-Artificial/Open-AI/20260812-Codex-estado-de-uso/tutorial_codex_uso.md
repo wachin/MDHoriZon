@@ -41,7 +41,7 @@ También puedes abrir el panel web de Codex:
 
 Allí verás algo similar a esta captura:
 
-![](images/estado_uso_codex.png)
+![](images/estado_uso_codex.webp)
 
 ## Explicación de los límites
 

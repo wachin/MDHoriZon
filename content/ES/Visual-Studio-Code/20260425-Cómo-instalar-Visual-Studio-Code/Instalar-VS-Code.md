@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo instalar Visual Studio Code en Linux (Debian, Ubuntu, MX Linux 23)
 
-![](images/Cómo-instalar-Visual-Studio-Code-en-Linux.jpg)
+![](images/Cómo-instalar-Visual-Studio-Code-en-Linux.webp)
 
 Este tutorial te enseña cómo instalar Visual Studio Code en distribuciones basadas en Debian como:
 

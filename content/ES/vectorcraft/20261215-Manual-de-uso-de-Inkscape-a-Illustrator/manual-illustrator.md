@@ -2,7 +2,7 @@
 
 Este manual amplía la guía anterior hasta el **nivel avanzado**, cubriendo de forma sistemática las herramientas, técnicas y flujos de trabajo de **Inkscape** y cómo resolverlos en **Adobe Illustrator** para la misma necesidad.
 
-![](images/licensed-image.jpeg)
+![](images/licensed-image.webp)
 ---
 
 ## 1. Mapa completo: Herramientas y funciones de Inkscape a Illustrator

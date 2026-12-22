@@ -8,7 +8,7 @@ tags:
 ---
 # Descubrí un editor SVG online [https://svgmaker.io/editor](https://svgmaker.io/editor) que me ayudó a reparar SVG dañados por IA
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Durante estos meses he estado usando bastante herramientas de inteligencia artificial para generar imágenes SVG, especialmente para:
 

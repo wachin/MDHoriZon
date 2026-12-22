@@ -7,7 +7,7 @@ tags:
 ---
 # Cómo controlar remotamente Linux Debian 12 desde un celular Android con TeamViewer sin intervención de otra persona
 
-![](images/imagen1.jpeg)
+![](images/imagen1.webp)
 
 [maketecheasier.com](https://www.maketecheasier.com/control-linux-computer-from-mobile-phone/)
 
@@ -46,7 +46,7 @@ Para crear la cuenta, debemos ingresar a la siguiente dirección:
 
 Activate your Remote Management License
 
-![](images/imagen2.jpeg)
+![](images/imagen2.webp)
 
 [teamviewer.com](https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-remote/remote-management/activate-your-remote-management-license/)
 
@@ -86,7 +86,7 @@ En la interfaz del programa:
 
 [Activate your Remote Worker(s)](https://images.openai.com/static-rsc-4/5jlLUdAhfXLUf7at0sgOvrWLv8DqTbkgHUXNEMa08aWeXajB9rJ60YfyKkcDQoEAmwx75cUuFvN3GIyAhj_Umg_coVV-d-JEUcF3YuFzmveYjtbaAr-6RGjf_H-8aDdTvGMkrIRJlp58D2y6HeUkB3YKWVtiiA2OsuF0yRAKIhI?purpose=inline)
 
-![imagen3.jpeg](images/imagen3.jpeg)
+![imagen3.jpeg](images/imagen3.webp)
 
 [teamviewer.com](https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-classic/licensing/license-activation/activate-your-remote-worker-s/)
 
@@ -100,7 +100,7 @@ En TeamViewer, debemos dirigirnos al menú superior:
 
 Extras → Opciones → Seguridad
 
-![imagen4.jpeg](images/imagen4.jpeg)
+![imagen4.jpeg](images/imagen4.webp)
 
 [community.teamviewer.com](https://community.teamviewer.com/English/discussion/114616/grant-easy-access-please-help)
 
@@ -120,7 +120,7 @@ Esta característica permite que la cuenta de TeamViewer autorizada pueda conect
 
 Al seleccionar esta opción, aparecerá una ventana similar a la siguiente:
 
-![imagen5.jpeg](images/imagen5.jpeg)
+![imagen5.jpeg](images/imagen5.webp)
 
 [community.teamviewer.com](https://community.teamviewer.com/Portuguese/kb/articles/108689-configure-o-acesso-nao-supervisionado)
 
@@ -151,7 +151,7 @@ Ahora debemos preparar el celular desde el que controlaremos el ordenador.
 
 How to Remote Control Android Phone from Your PC Easily
 
-![imagen6.jpeg](images/imagen6.jpeg)
+![imagen6.jpeg](images/imagen6.webp)
 
 TeamViewer Remote Control
 
@@ -168,7 +168,7 @@ Los pasos son:
 3. Entramos en la sección Devices.
 4. Buscamos nuestro ordenador dentro de My computers.
 
-![imagen7.jpeg](images/imagen7.jpeg)
+![imagen7.jpeg](images/imagen7.webp)
 
 ## 6. Conectarnos al ordenador Linux desde el celular
 
@@ -178,7 +178,7 @@ A continuación, pulsamos:
 
 Connect
 
-![imagen8.jpeg](images/imagen8.jpeg)
+![imagen8.jpeg](images/imagen8.webp)
 
 Si la configuración se ha realizado correctamente, TeamViewer establecerá la conexión directamente, sin solicitar una contraseña adicional y sin que nadie tenga que aceptar la solicitud desde el ordenador Linux.
 

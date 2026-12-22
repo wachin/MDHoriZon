@@ -8,7 +8,7 @@ tags:
 ---
 # MarkText editor de Markdown que en Linux va tan rápido como Obsidian (y que también vive en Android)
 
-![](images/Designer.png)
+![](images/Designer.webp)
 
 Encontré **MarkText**, y la sorpresa fue grande: en mi equipo va **tan fluido como Obsidian**. No noto diferencia. Y lo mejor vino después: hay un **fork para Android** que hace unas semanas probé durante varias horas seguidas, y funciona tan bien que ya es mi editor en el teléfono.
 

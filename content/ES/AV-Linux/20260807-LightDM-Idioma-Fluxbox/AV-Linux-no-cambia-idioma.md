@@ -8,7 +8,7 @@ tags:
 ---
 # LightDM no cambia el idioma de AV Linux MXe 25 al iniciar sesión en Fluxbox
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Si utilizas **AV Linux MX Edition 25**:
 

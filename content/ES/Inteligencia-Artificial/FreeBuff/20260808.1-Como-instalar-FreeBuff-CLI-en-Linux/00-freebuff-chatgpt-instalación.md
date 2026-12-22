@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo instalar Freebuff en MX Linux, Debian y derivados
 
-![](images/Portada.jpg
+![](images/Portada.webp
 
 Freebuff es un agente de inteligencia artificial para programación que funciona directamente desde la terminal. Permite abrir un proyecto de software, conversar con el agente y pedirle que analice o modifique el código.
 

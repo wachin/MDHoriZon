@@ -8,7 +8,7 @@ tags:
 ---
 # Visual Studio Code no arranca, no funciona con la extensión CodeGeeX en Fluxbox
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Los siguientes son los requisitos para este tutorial:
 

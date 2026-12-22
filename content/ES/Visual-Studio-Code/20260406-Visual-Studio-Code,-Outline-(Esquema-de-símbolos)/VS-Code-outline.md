@@ -7,7 +7,7 @@ tags:
 ---
 # Visual Studio Code “Outline” (Esquema de símbolos)
 
-![](images/images/Portada.jpg)
+![](images/images/Portada.webp)
 
 Para listar métodos, funciones, clases, etc en [Visual Studio Code](https://code.visualstudio.com/) esto se llama:
 

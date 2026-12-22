@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo instalar la última versión de Go (Golang) en MX Linux 23 (Debian 12)
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Una de las limitaciones de **MX Linux 23**, al estar basado en **Debian 12 Stable**, es que los paquetes incluidos en sus repositorios no siempre contienen las versiones más recientes de algunos lenguajes de programación.
 

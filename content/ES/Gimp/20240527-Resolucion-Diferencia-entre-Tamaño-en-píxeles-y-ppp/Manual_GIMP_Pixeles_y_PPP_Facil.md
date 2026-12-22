@@ -27,7 +27,7 @@ Por ejemplo, una imagen de **3000 px** de ancho puede imprimirse:
 
 En pantalla, en cambio, las imágenes siempre se ven **por píxeles**: el ppp no pinta nada.
 
-![La analogía de los LEGO: mismos px, distinto apretón](images/diagrama_lego.png)
+![La analogía de los LEGO: mismos px, distinto apretón](images/diagrama_lego.webp)
 
 ## Objetivo de la lectura
 
@@ -49,7 +49,7 @@ Al finalizar este tutorial el lector podrá:
 
 Un píxel es el **cuadrito más pequeño** de una imagen digital.
 
-![Ejemplo de píxeles](images/diagrama_pixeles.png)
+![Ejemplo de píxeles](images/diagrama_pixeles.webp)
 
 Si una imagen mide 10 × 10 píxeles, tiene 100 cuadritos.
 
@@ -78,7 +78,7 @@ Eso es lo mismo que decir **PPI** o **PPP**.
 
 ## 🖨 Misma imagen, distinta impresión
 
-![Concepto de impresión](images/diagrama_impresion.png)
+![Concepto de impresión](images/diagrama_impresion.webp)
 
 Si una imagen tiene 1000 píxeles:
 
@@ -87,7 +87,7 @@ Si una imagen tiene 1000 píxeles:
 
 Pero la imagen digital **NO cambió**.
 
-![El ejemplo de los 3000 px con las tres resoluciones típicas](images/diagrama_misma_imagen_distinta_impresion.png)
+![El ejemplo de los 3000 px con las tres resoluciones típicas](images/diagrama_misma_imagen_distinta_impresion.webp)
 
 ---
 
@@ -182,7 +182,7 @@ No usa la palabra DPI porque GIMP no controla la impresora: **solo guarda la inf
 
 ## El zoom engaña: acercar la vista no cambia la imagen
 
-![El zoom solo agranda los cuadritos en tu pantalla](images/diagrama_zoom_vs_calidad.png)
+![El zoom solo agranda los cuadritos en tu pantalla](images/diagrama_zoom_vs_calidad.webp)
 
 Si acercas la vista al 800 % y ves "cuadritos", la imagen **no se estropeó**: el zoom solo agranda los píxeles en tu pantalla. Los px del archivo, su peso y la calidad de impresión **no cambian**. Aléjate al 100 % y todo vuelve a verse nítido.
 
@@ -218,11 +218,11 @@ Cuando guardas un JPEG, GIMP guarda también la resolución como metadato (en Wi
 
 Cuando creas una imagen nueva (**Archivo → Nuevo**) GIMP te enseña dos grupos de números distintos:
 
-![Ventana: crear una nueva imagen](images/01-Ventana,-Crear-una-Nueva-Imagen.png)
+![Ventana: crear una nueva imagen](images/01-Ventana,-Crear-una-Nueva-Imagen.webp)
 
 ## 5.1 Anchura y Altura (el tamaño del lienzo)
 
-![Unidades de tamaño: clic en px](images/02-Crear-una-Nueva-Imagen_Tamaño-de-la-imagen_clic-en-px.png)
+![Unidades de tamaño: clic en px](images/02-Crear-una-Nueva-Imagen_Tamaño-de-la-imagen_clic-en-px.webp)
 
 Aparecen exactamente así en GIMP (as ajustar si tu versión difiere):
 
@@ -268,7 +268,7 @@ Te permiten definir el lienzo pensando en el resultado final:
 
 ## 5.2 Resolución X / Y (la densidad de impresión)
 
-![Unidades de resolución: clic en pixeles/in](images/03-Crear-una-Nueva-imagen_Opciones-Avanzadas_clic-en-pixeles-in.png)
+![Unidades de resolución: clic en pixeles/in](images/03-Crear-una-Nueva-imagen_Opciones-Avanzadas_clic-en-pixeles-in.webp)
 
 Aparecen exactamente así en GIMP:
 
@@ -304,13 +304,13 @@ Cuando creas una imagen nueva en GIMP, por defecto suele venir con **300 ppp**.
 
 Ruta: **Archivo → Nuevo** y luego abrir **Opciones avanzadas**:
 
-![Crear imagen nueva: opciones avanzadas](images/image4.png)
+![Crear imagen nueva: opciones avanzadas](images/image4.webp)
 
-![Resolución por defecto 300 ppp](images/image5.png)
+![Resolución por defecto 300 ppp](images/image5.webp)
 
 Luego puedes verificarlo en **Imagen → Propiedades de la imagen**:
 
-![Propiedades: 1920×1080 px y 300 ppp](images/image6.jpeg)
+![Propiedades: 1920×1080 px y 300 ppp](images/image6.webp)
 
 ## 5.4 El truco (no te compliques)
 
@@ -331,7 +331,7 @@ En **Imagen → Propiedades de la imagen**, GIMP muestra (entre otras cosas):
 
 ### Ejemplo real (200 × 200 px)
 
-![Propiedades: 200×200 px y 150 ppp](images/image2.jpeg)
+![Propiedades: 200×200 px y 150 ppp](images/image2.webp)
 
 En la captura se ve:
 
@@ -373,11 +373,11 @@ En GIMP hay dos cosas distintas:
 
 **Imagen → Escalar la imagen…**
 
-![Menú: Escalar la imagen](images/image21.jpeg)
+![Menú: Escalar la imagen](images/image21.webp)
 
 He colocado un comentario en la imagen: como dice el texto, si cambias la resolución, **no afecta** el tamaño en pantalla:
 
-![Cambiar resolución no cambia el tamaño](images/image22.jpeg)
+![Cambiar resolución no cambia el tamaño](images/image22.webp)
 
 **¿Y cómo se cambia el tamaño real (px)?**
 
@@ -388,7 +388,7 @@ En esa ventana:
 
 ### La ventana "Escalar la imagen", traducida
 
-![La ventana Escalar la imagen: arriba cambia la imagen, abajo solo el papel](images/diagrama_escalar_ventana.png)
+![La ventana Escalar la imagen: arriba cambia la imagen, abajo solo el papel](images/diagrama_escalar_ventana.webp)
 
 - **Arriba (Anchura/Altura):** cambias los px → la imagen **sí** cambia.
 - **Abajo (Resolución X/Y):** cambias el ppp → la imagen **no** cambia, solo el "tamaño de impresión".
@@ -410,25 +410,25 @@ En Linux, los temas de iconos guardan **varias versiones** del mismo icono en di
 
 Así el sistema puede elegir el tamaño correcto y verse nítido.
 
-![Carpetas de tamaños en un tema de iconos (Adwaita)](images/image23.png)
+![Carpetas de tamaños en un tema de iconos (Adwaita)](images/image23.webp)
 
-![El mismo icono a tamaño real en 16, 48 y 256 px](images/diagrama_iconos_linux.png)
+![El mismo icono a tamaño real en 16, 48 y 256 px](images/diagrama_iconos_linux.webp)
 
 ### Comparación: el mismo icono en 48×48 vs 256×256
 
 #### Icono 48×48
 
-![Archivo en carpeta 48×48](images/image14.png)
+![Archivo en carpeta 48×48](images/image14.webp)
 
-![Propiedades del icono 48×48](images/image15.jpeg)
+![Propiedades del icono 48×48](images/image15.webp)
 
 Aquí el icono es pequeño (48 × 48 px), por eso ocupa poco en pantalla.
 
 #### Icono 256×256
 
-![Archivo en carpeta 256×256](images/image19.png)
+![Archivo en carpeta 256×256](images/image19.webp)
 
-![Propiedades del icono 256×256](images/image20.jpeg)
+![Propiedades del icono 256×256](images/image20.webp)
 
 Aquí el icono tiene más píxeles (256 × 256), por eso se puede ver **más grande** y normalmente con **más detalle**.
 
@@ -440,7 +440,7 @@ Fíjate que en las capturas de 48×48 y 256×256 aparece el mismo valor de **pí
 
 # Capítulo 7 · ¿Vienes de Windows? Es lo mismo con otro nombre
 
-![Traducción de rutas: de Windows a GIMP](images/diagrama_ruta_windows_vs_gimp.png)
+![Traducción de rutas: de Windows a GIMP](images/diagrama_ruta_windows_vs_gimp.webp)
 
 No estás perdido. Windows ya te mostraba estos mismos números, solo que en otras ventanas y con otros nombres:
 
@@ -457,7 +457,7 @@ No estás perdido. Windows ya te mostraba estos mismos números, solo que en otr
 
 # Capítulo 8 · ¿Pantalla o papel? El traductor de números
 
-![Árbol de decisión: ¿pantalla o papel?](images/diagrama_decisor.png)
+![Árbol de decisión: ¿pantalla o papel?](images/diagrama_decisor.webp)
 
 Cuando GIMP te muestre un número raro, pregúntate **una sola cosa**:
 

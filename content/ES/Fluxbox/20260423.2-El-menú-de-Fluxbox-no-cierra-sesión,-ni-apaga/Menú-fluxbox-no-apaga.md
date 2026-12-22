@@ -96,7 +96,7 @@ wachin ALL = NOPASSWD: /usr/bin/systemctl
 
 así como muestra la siguiente imagen:
 
-![](images/01-NOPASSWD-a-usr_bin_systemctl.png)
+![](images/01-NOPASSWD-a-usr_bin_systemctl.webp)
 
 3. Guarda (`Ctrl+O`, `Enter`) y sal (`Ctrl+X`).
 

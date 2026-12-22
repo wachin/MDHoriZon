@@ -70,6 +70,7 @@ not part of this release.
   prerendered 404 page.
 - **Search and navigation (Phase 13)** — a search screen with highlighting, previous/next, tags as filters, reading position, recently read and bookmarks (all local to the browser).
 - **Bundle split (Phase 14)** — the Markdown library is out of the entry chunk: metadata-only manifest, one on-demand chunk per article, one lazy bodies chunk for search. Initial JS 2 262 → 1 072 KB (743 → 322 KB gzip); prerendered HTML still carries the full text; the offline notice no longer appears in the static HTML.
+- **Images as WebP (Phase 14)** — 137 raster images converted (49.6 MB → 10.7 MB); screenshots keep lossless WebP, photos quality 82/90; 88 Markdown references updated; SVG and existing WebP untouched.
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
 (offline library) are next; see `ROADMAP.md`.

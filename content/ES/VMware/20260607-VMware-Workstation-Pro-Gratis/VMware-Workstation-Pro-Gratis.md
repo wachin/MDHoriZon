@@ -8,7 +8,7 @@ tags:
 ---
 # VMware Workstation Pro gratis para Linux, Windows, desde access.broadcom.com
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Escuché en youtuve, en varias noticias, que vmware lo han hecho gratis para Linux, voy a instalarlo en Debian 12 (del cual está basado MX Linux 23, antiX 23 y otros)
 

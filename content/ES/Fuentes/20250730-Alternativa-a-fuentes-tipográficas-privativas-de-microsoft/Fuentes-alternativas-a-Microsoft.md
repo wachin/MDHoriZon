@@ -8,7 +8,7 @@ tags:
 ---
 ## Instalación de las fuentes libres desde repositorios Linux (Debian/MX Linux/Ubuntu, etc)
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 # Alternativa a fuentes tipográficas privativas de microsoft
 

@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo usar Minka (Repositorio Nacional de Software Público) igual que GitHub
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Si ya sabes usar **GitHub** para hacer:
 

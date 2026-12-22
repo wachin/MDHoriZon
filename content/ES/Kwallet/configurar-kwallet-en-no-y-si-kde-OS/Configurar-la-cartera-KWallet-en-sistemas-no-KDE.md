@@ -53,7 +53,7 @@ Poner en la terminal:
 
 aparecerá en la terminal. En la siguiente imagen yo he puesto mi nombre:
 
-![](images/image_002.png)   
+![](images/image_002.webp)   
 
 
 y le doy enter  
@@ -61,14 +61,14 @@ y le doy enter
 
 luego el correo:
 
-![](images/image_003.png)
+![](images/image_003.webp)
 
   
 
 
 le digo que vale:
 
-![](images/image_004.png)
+![](images/image_004.webp)
 
   
 
@@ -77,7 +77,7 @@ luego escribiendo la frase de la contraseña para proteger su nueva clave, hay q
 
 Lubuntu-587903920 
 
-![](images/image_005.png)
+![](images/image_005.webp)
 
   
   
@@ -87,7 +87,7 @@ pero esta ventana congela las demás ventanas (sólo podrá usar esa) así que a
 
 y aparecerá así:
 
-![](images/image_006.png)
+![](images/image_006.webp)
 
   
 

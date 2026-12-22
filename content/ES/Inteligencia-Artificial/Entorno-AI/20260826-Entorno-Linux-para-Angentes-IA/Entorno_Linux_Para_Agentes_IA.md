@@ -9,7 +9,7 @@ alternate: EN/Artificial-Intelligence/AI-Environment/20260826-artificial-intelli
 ---
 # Guía Completa: Paquetes para que un Agente IA Trabaje en Linux (Debian 13)
 
-![](images/Designer.jpg)
+![](images/Designer.webp)
 
 Guía definitiva para preparar un entorno Linux donde un agente de código de inteligencia artificial pueda investigar, analizar, compilar y documentar proyectos de software en Linux
 

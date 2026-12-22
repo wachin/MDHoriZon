@@ -8,7 +8,7 @@ tags:
 ---
 # Instalar diccionarios e idiomas en MX Linux 23 y antiX 23 para el idioma Español | Guía paso a paso
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Cuando instalamos **MX Linux** o **antiX**, es común que algunos programas no incluyan por defecto:
 

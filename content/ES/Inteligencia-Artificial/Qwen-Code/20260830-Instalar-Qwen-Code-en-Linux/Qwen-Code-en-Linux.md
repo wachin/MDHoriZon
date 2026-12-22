@@ -7,7 +7,7 @@ tags:
 
 # Instalar Qwen Code en Linux
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 El comando de instalación está en:
 

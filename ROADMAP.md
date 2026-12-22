@@ -829,7 +829,7 @@ Do not add these merely because they are common in note applications. Each featu
 - [x] Evaluate KaTeX loading cost.
 - [x] Avoid loading unused languages into highlight.js.
 - [x] Evaluate code splitting.
-- [ ] Optimize images.
+- [x] Optimize images.
 - [x] Avoid duplicate Markdown parsing.
 - [x] Avoid re-rendering unchanged articles.
 - [x] Measure large documents.

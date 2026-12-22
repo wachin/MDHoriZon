@@ -8,7 +8,7 @@ tags:
 ---
 # UbuntuStudio Pack de Fuentes
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Este tutorial es para sistemas operativos Linux basados en paquetería deb como Debian, MX Linux, Ubuntu, Mint, etc, etc, pero también se podría adaptar a los que usan la paquetería RPM 
 

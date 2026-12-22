@@ -8,7 +8,7 @@ tags:
 ---
 # Habilitar formato automático o autocompletado con Cliente LSP (python3-pylsp) en Kate ("Esquema de Símbolos" python y otros lenguajes) 
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 En el editor de texto **Kate** es posible habilitar funciones como el **formato automático** o el **autocompletado de código** al momento de escribir, similar a lo que ocurre en VS Code.
 

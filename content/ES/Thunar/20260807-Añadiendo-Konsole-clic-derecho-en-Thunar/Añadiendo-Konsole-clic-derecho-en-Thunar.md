@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo añadir «Abrir Konsole aquí» al menú de clic derecho de Thunar
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Thunar es el administrador de archivos del escritorio Xfce y dispone de una característica muy útil llamada **Acciones personalizadas** (*Custom Actions*), que permite añadir nuestros propios comandos al menú contextual que aparece al hacer clic derecho.
 

@@ -63,3 +63,16 @@ Two things had to change with it: related-article words now come from title, tag
 one agree; and `OfflineStatus` read `navigator.onLine` during the prerender — Node 21+ has a global
 `navigator` whose `onLine` is undefined, so every static page said "Offline — showing the saved copy"
 and the browser hydrated a mismatch. It is now `useSyncExternalStore` with an "online" server snapshot.
+
+## Images: WebP (22 December 2026, author's decision)
+
+The author asked to reduce the very large images and chose WebP for every raster image. `tools/images-to-webp.mjs`
+does it reproducibly: `.jpg/.jpeg` → WebP quality 82; `.png` → lossless WebP when it stays under 500 KB (UI
+screenshots keep their text pixel-perfect), otherwise WebP quality 90 (the photo-like covers); `.webp` and
+`.svg` untouched; a file is replaced only when the result is smaller; references in the Markdown follow the
+extension.
+
+**137 images converted, 49.6 MB → 10.7 MB (~78 % less)**, 88 references rewritten in 50 articles; 11 references
+were already broken (files never committed) and stay as they are. Content tests, the build and the 134
+prerendered pages pass. WebP needs Safari 14+ / iOS 14+ / a modern Android WebView — the baseline this project
+already targets; there is no JPEG fallback.

@@ -8,7 +8,7 @@ tags:
 ---
 # Los 3 Mejores Packs de Iconos Gratuitos para Aplicaciones PyQt6 en Linux, Windows y macOS
 
-![](images/Portada-iconos-gratis-pack-para-desarrollo.jpg)
+![](images/Portada-iconos-gratis-pack-para-desarrollo.webp)
 
 Cuando desarrollamos aplicaciones modernas en PyQt6, uno de los aspectos más importantes es la consistencia visual. Un buen conjunto de iconos puede hacer que nuestra aplicación se vea más profesional, más intuitiva y más agradable para el usuario.
 

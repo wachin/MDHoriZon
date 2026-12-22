@@ -6,7 +6,7 @@ tags:
 ---
 # Cómo cerrar la ventana de las herramientas de desarrollador en el Navegador Web Google Chrome, Chromium, Firefox y otros
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Estaba navegando en internet en Google Chrome en MX Linux 23, y algo toqué que no recuedo y se abrieron las herramientas de desarrollador (DevTools una ventana se desplegó a la derecha y no sabía cómo cerrarla)
 

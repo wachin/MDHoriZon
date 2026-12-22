@@ -14,7 +14,7 @@ tags:
 
 y cada vez que enciendo la laptop y lo abro aparece el mensaje:
  
-![](images/01-VNote-pide-kwallet.png)
+![](images/01-VNote-pide-kwallet.webp)
 
 aquí pongo el texto:
 
@@ -32,7 +32,7 @@ gpg --gen-key
 
 y se siguen los pasos que la terminal le va indicando, los cuales en la siguiente imagen los podrán ver:
 
-![](images/02-creando-GPG-key-desde-la-terminal.png)
+![](images/02-creando-GPG-key-desde-la-terminal.webp)
 
 y luego como tengo instalado el paquete:
 
@@ -44,7 +44,7 @@ entonces lo abro y borro la cartera kdewallet y esto se hace en:
 
 Archivo > Borrar cartera...
 
-![](images/03.borrando-cartera-en-kwalletmanager.png)
+![](images/03.borrando-cartera-en-kwalletmanager.webp)
 
 y luego doy clic en:
 
@@ -59,7 +59,7 @@ y hay un momento en que pide elegir uno de estos cifrados:
 - Clásico, archivo cifrado con blowfish
 - Usar cifrado GPG, para una mejor protección
 
-![](images/04-eligiendo-GPG.png)
+![](images/04-eligiendo-GPG.webp)
 
 yo elegí GPG y al seguir como ya está creada esa llave aparece por defecto elegida y di seguir y luego después de cerrar VNote y abrirlo otra vez ya no pide nada
 

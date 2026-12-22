@@ -11,7 +11,7 @@ Ellos tienen unos modelos gratis:
 
 [https://docs.z.ai/guides/overview/pricing](https://docs.z.ai/guides/overview/pricing)
 
-![](images/Z.AI-API-gratis.png)
+![](images/Z.AI-API-gratis.webp)
 
 Para crear una clave de API en **Zhipu AI (Z.AI)**, debes registrarte en su plataforma oficial y generar el token de acceso desde la sección de administración de claves
 

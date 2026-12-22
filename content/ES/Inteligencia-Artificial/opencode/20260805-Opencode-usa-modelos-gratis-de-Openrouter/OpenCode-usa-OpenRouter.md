@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo instalar OpenCode en Linux y Termux y usar modelos de IA gratis (para tareas pequeñas o medianas) con OpenRouter
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 OpenCode es un agente de programación de código abierto que funciona desde la terminal y permite utilizar modelos de inteligencia artificial para trabajar directamente sobre proyectos de software.
 

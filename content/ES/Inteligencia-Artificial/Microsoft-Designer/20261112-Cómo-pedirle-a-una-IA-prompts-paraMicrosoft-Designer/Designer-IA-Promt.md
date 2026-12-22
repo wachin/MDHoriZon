@@ -61,4 +61,4 @@ Genera tus imágenes gratis en: **[https://designer.microsoft.com/image-creator]
 
 ## El resultado que me dió
 
-![](images/Designer.jpg)
+![](images/Designer.webp)

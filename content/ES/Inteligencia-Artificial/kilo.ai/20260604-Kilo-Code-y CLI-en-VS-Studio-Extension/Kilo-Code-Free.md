@@ -8,7 +8,7 @@ tags:
 ---
 # Cómo usar Kilo Code gratis en Visual Studio Code y desde la terminal (Qwen Code Free y otras)
 
-![](images/Portada.jpg)
+![](images/Portada.webp)
 
 Kilo Code es un agente de Inteligencia Artificial para programación que podemos utilizar directamente desde **Visual Studio Code**, otros IDE y también desde la **terminal mediante Kilo CLI**.
 
