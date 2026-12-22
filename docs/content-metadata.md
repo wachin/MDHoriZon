@@ -1272,7 +1272,7 @@ tags:
 ---
 ```
 
-### `ES/Inteligencia-Artificial/xkiro/Cómo-usar-la-API-gratuita-de-xKiro-con-OpenCode/como-usar-xkiro.md`
+### `ES/Inteligencia-Artificial/xkiro/20260917-Cómo-usar-la-API-gratuita-de-xKiro-con-OpenCode/como-usar-xkiro.md`
 
 Title: Cómo usar la API gratuita de xKiro con OpenCode
 
@@ -1388,7 +1388,7 @@ tags:
 
 ## Kwallet
 
-### `ES/Kwallet/configurar-kwallet-en-no-y-si-kde-OS/Configurar-la-cartera-KWallet-en-sistemas-no-KDE.md`
+### `ES/Kwallet/20261211-configurar-kwallet-en-no-y-si-kde-OS/Configurar-la-cartera-KWallet-en-sistemas-no-KDE.md`
 
 Title: Cómo configurar la cartera KWallet y en Sistemas Operativos no KDE para usar KDE Apps como Viper Browser, etc, y también en KDE
 
