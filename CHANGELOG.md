@@ -64,6 +64,10 @@ not part of this release.
   manifest and icons, a service worker that precaches the shell, answers navigations with it and
   drops old caches on activate, and an offline notice in the header.
 - Icons for the installed app, generated from the project's favicon (`public/icons/`).
+- **Web publishing (Phase 12)** — every article is a static HTML page at its own URL, prerendered with
+  the same application components and hydrated in the browser: title, description, canonical link, Open
+  Graph tags, `lang`, `hreflang` from an optional `alternate` field, `sitemap.xml`, `robots.txt` and a
+  prerendered 404 page.
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
 (offline library) are next; see `ROADMAP.md`.

@@ -14,8 +14,8 @@ browser, mobile browsers, Android WebView and iOS WebView, with an optional, use
 library. It is not a CMS, and it is not an editor — that ambition was withdrawn
 ([ADR 0004](docs/architecture/0004-editor-out-of-scope.md)).
 
-Current state: **Phases 0–10 are complete, and Phase 11 (PWA) is complete except one task** that waits on the
-offline library — foundation, the Markdown rendering core, the security boundary, the
+Current state: **Phases 0–12 are complete** (Phase 11 leaves one task that waits on the offline library) —
+foundation, the Markdown rendering core, the security boundary, the
 golden test suite, code blocks and tables, mathematics with KaTeX, Mermaid diagrams, the reading experience
 (typography, theming, table of contents, heading navigator, reading progress), a document's own relative assets,
 the content model, and content loading. **The application now serves the real library** under `content/`
@@ -39,9 +39,12 @@ Content is **bundled at build time** (Phase 10, source A: `import.meta.glob` of 
 carries a deterministic `version`, and URLs are real slugged paths (`src/core/content/urls.ts`) resolved by a
 History-API router with a `404.html` fallback — fragments are forbidden, for the reason in
 [ADR 0011](docs/architecture/0011-publishing-for-search.md). The full reasoning is
-[ADR 0012](docs/architecture/0012-content-loading.md). The route table is the map Phase 12 will use to emit static
-HTML per article; until then the reader is client-rendered and `document.title` / the meta description follow the
-route.
+[ADR 0012](docs/architecture/0012-content-loading.md). Each article is **prerendered to its own HTML page** at build time
+(Phase 12, [ADR 0014](docs/architecture/0014-static-html-publishing.md)): `src/entry-server.tsx` renders the same
+application through `renderToString`, `scripts/prerender.mjs` writes one file per route plus `sitemap.xml`,
+`robots.txt` and the 404 page, and the browser hydrates it. `src/seo/head.ts` is the one description of a
+page's head for both the static file and client navigation; `hreflang` comes from the optional frontmatter
+`alternate` field.
 
 The **Progressive Web App** half (Phase 11, [ADR 0013](docs/architecture/0013-pwa-web-offline.md)) is generated at
 build time: `pwaPlugin` in `vite.config.ts` writes `manifest.webmanifest` and `sw.js` from `src/pwa/`, versioned by
@@ -220,13 +223,12 @@ A pull request must state **what** changed, **why** (with the roadmap phase/mile
 
 ## 11. Useful first tasks
 
-Checklist items still open include: static per-article HTML and the sitemap that let search engines index the
-library (Phase 12 — its plan is [ADR 0011](docs/architecture/0011-publishing-for-search.md)), the search and
-navigation interfaces (Phase 13), the bundle budget (Phase 14 — the bundled Markdown is 765 kB gzipped today),
-the accessibility pass (Phase 15), the offline content library (Phase 17, which also owns the PWA's "cache
-downloaded content" task), the sanitization element/attribute/URL lists that Phases 4–6 each narrowed (Phase 2 —
-its shape is [ADR 0003](docs/architecture/0003-sanitization-policy.md)), and end-to-end and WebView testing
-(Phase 16), which is where the device half of every feature lives.
+Checklist items still open include: the search and navigation interfaces (Phase 13), the bundle budget
+(Phase 14 — the prerendered pages carry 1.3 MB of Markdown in the entry script), the accessibility pass
+(Phase 15), the cross-platform validation matrix (Phase 16), the offline content library (Phase 17, which also
+owns the PWA's "cache downloaded content" task), the sanitization element/attribute/URL lists that Phases 4–6
+each narrowed (Phase 2 — its shape is [ADR 0003](docs/architecture/0003-sanitization-policy.md)), and the
+Search Console submission and custom-domain decision (both manual, noted in ADR 0014).
 Pick one from `ROADMAP.md` rather than inventing work.
 
 ## 12. When something is ambiguous

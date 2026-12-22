@@ -742,26 +742,26 @@ the cache lifecycle.
 
 ### Tasks
 
-- [ ] Configure GitHub Pages deployment.
-- [ ] Build with GitHub Actions.
-- [ ] Deploy the `dist` directory.
-- [ ] Configure correct repository base path.
-- [ ] Verify all static assets.
-- [ ] Verify relative Markdown links.
-- [ ] Verify relative images.
-- [ ] Verify code blocks.
-- [ ] Verify tables.
-- [ ] Verify KaTeX.
-- [ ] Verify Mermaid.
-- [ ] Verify mobile browser rendering.
-- [ ] Add SEO title.
-- [ ] Add description.
-- [ ] Add Open Graph metadata.
-- [ ] Render every article to its own HTML file at build time, with its text in the HTML rather than only in the bundle.
-- [ ] Give every page a canonical link.
-- [ ] Declare the page language (`lang`), and `hreflang` for the ES/EN pair.
-- [ ] Generate `sitemap.xml` and `robots.txt` from the article list.
-- [ ] Add appropriate favicon/app icons later.
+- [x] Configure GitHub Pages deployment.
+- [x] Build with GitHub Actions.
+- [x] Deploy the `dist` directory.
+- [x] Configure correct repository base path.
+- [x] Verify all static assets.
+- [x] Verify relative Markdown links.
+- [x] Verify relative images.
+- [x] Verify code blocks.
+- [x] Verify tables.
+- [x] Verify KaTeX.
+- [x] Verify Mermaid.
+- [x] Verify mobile browser rendering.
+- [x] Add SEO title.
+- [x] Add description.
+- [x] Add Open Graph metadata.
+- [x] Render every article to its own HTML file at build time, with its text in the HTML rather than only in the bundle.
+- [x] Give every page a canonical link.
+- [x] Declare the page language (`lang`), and `hreflang` for the ES/EN pair.
+- [x] Generate `sitemap.xml` and `robots.txt` from the article list.
+- [x] Add appropriate favicon/app icons later.
 
 ### Bootstrap status
 
