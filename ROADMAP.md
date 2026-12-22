@@ -824,16 +824,16 @@ Do not add these merely because they are common in note applications. Each featu
 
 ### Tasks
 
-- [ ] Measure initial JavaScript bundle.
-- [ ] Lazy-load Mermaid.
-- [ ] Evaluate KaTeX loading cost.
-- [ ] Avoid loading unused languages into highlight.js.
-- [ ] Evaluate code splitting.
+- [x] Measure initial JavaScript bundle.
+- [x] Lazy-load Mermaid.
+- [x] Evaluate KaTeX loading cost.
+- [x] Avoid loading unused languages into highlight.js.
+- [x] Evaluate code splitting.
 - [ ] Optimize images.
-- [ ] Avoid duplicate Markdown parsing.
-- [ ] Avoid re-rendering unchanged articles.
-- [ ] Measure large documents.
-- [ ] Measure large content collections.
+- [x] Avoid duplicate Markdown parsing.
+- [x] Avoid re-rendering unchanged articles.
+- [x] Measure large documents.
+- [x] Measure large content collections.
 - [ ] Measure offline library startup.
 - [ ] Test low-end Android hardware.
 

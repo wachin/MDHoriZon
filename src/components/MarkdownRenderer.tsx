@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { memo, useMemo } from 'react'
 import Markdown from 'react-markdown'
 import type { Components } from 'react-markdown'
 import {
@@ -49,7 +49,7 @@ export type MarkdownRendererProps = {
  * tree instead of being parsed into elements, so the document cannot create nodes at all. Allowing a
  * narrow subset later would be a new decision record, not a quiet change here.
  */
-export function MarkdownRenderer({
+export const MarkdownRenderer = memo(function MarkdownRenderer({
   children,
   className,
   documentUrl,
@@ -77,4 +77,4 @@ export function MarkdownRenderer({
       </Markdown>
     </div>
   )
-}
+})
