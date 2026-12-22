@@ -4,7 +4,7 @@ tags:
   - github
   - markdown
 ---
-# GitHub Discussions: la función que llevaba años sin ver (y cómo activarla en tu repositorio)
+# GitHub Discussions, la función que llevaba años sin ver (y cómo activarla en tu repositorio)
 
 Llevo bastante tiempo usando GitHub. Sé abrir un *issue*, sé revisar un *pull request*, sé mirar las *Actions* cuando algo se pone en rojo. Pero hace unos días descubrí que existe una pestaña llamada **Discussions** que nunca había usado, y que llevaba todo este tiempo ahí, a un clic de distancia.
 
