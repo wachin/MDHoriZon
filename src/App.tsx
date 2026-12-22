@@ -2,6 +2,7 @@ import { AppLink } from './components/AppLink'
 import { ArticleIndex } from './components/ArticleIndex'
 import { ArticleView } from './components/ArticleView'
 import { NotFound } from './components/NotFound'
+import { OfflineStatus } from './components/OfflineStatus'
 import { ReadingProgress } from './components/ReadingProgress'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { usePathname } from './components/router'
@@ -43,7 +44,10 @@ function App() {
         <div className="site-title">
           <AppLink href={base}>MDHoriZon</AppLink>
         </div>
-        <ThemeSwitcher />
+        <div className="header-actions">
+          <OfflineStatus />
+          <ThemeSwitcher />
+        </div>
       </header>
 
       {route.kind === 'index' && (

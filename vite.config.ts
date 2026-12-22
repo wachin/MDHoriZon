@@ -1,8 +1,16 @@
-import { copyFileSync, cpSync, existsSync } from 'node:fs'
+import {
+  copyFileSync,
+  cpSync,
+  existsSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { buildWebAppManifest } from './src/pwa/manifest.ts'
+import { buildServiceWorkerSource } from './src/pwa/service-worker-source.ts'
 
 // GitHub Pages serves this project from https://wachin.github.io/MDHoriZon/, so production
 // assets must be requested relative to that base path. It stays overridable through the
@@ -62,6 +70,111 @@ function publishContent(): Plugin {
   }
 }
 
+/**
+ * The Progressive Web App half of the build (Phase 11): the web app manifest, the service worker,
+ * and the `<link>`s that point a browser at them.
+ *
+ * Both files are generated here because both are facts of one build: the manifest has the deployment
+ * base in it, and the worker's cache name and precache list come from the hashed asset names. A version
+ * is a fingerprint of those names — any change to the shell changes it, the old caches are dropped on
+ * activate, and nothing stale outlives a deploy.
+ *
+ * The shell precached at install is the HTML, the entry script (which carries the library's text),
+ * the stylesheet, the icons, the cover and the manifest. The KaTeX and Mermaid chunks are cached at
+ * runtime the first time a page needs them, and content images the first time they are seen; caching
+ * the whole image library ahead of time is the offline content library's job (Phase 17).
+ */
+function pwaPlugin(): Plugin {
+  let root = process.cwd()
+  let outDir = 'dist'
+  let base = '/'
+
+  return {
+    name: 'mdhorizon-pwa',
+    apply: 'build',
+    configResolved(config) {
+      root = config.root
+      outDir = config.build.outDir
+      base = config.base.endsWith('/') ? config.base : `${config.base}/`
+    },
+    transformIndexHtml() {
+      return [
+        {
+          tag: 'link',
+          attrs: { rel: 'manifest', href: `${base}manifest.webmanifest` },
+          injectTo: 'head',
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'apple-touch-icon',
+            href: `${base}icons/apple-touch-icon.png`,
+          },
+          injectTo: 'head',
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'theme-color',
+            media: '(prefers-color-scheme: light)',
+            content: '#ffffff',
+          },
+          injectTo: 'head',
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'theme-color',
+            media: '(prefers-color-scheme: dark)',
+            content: '#16171d',
+          },
+          injectTo: 'head',
+        },
+      ]
+    },
+    closeBundle() {
+      const output = join(root, outDir)
+
+      writeFileSync(
+        join(output, 'manifest.webmanifest'),
+        `${JSON.stringify(buildWebAppManifest(base), null, 2)}\n`,
+      )
+
+      const entryAssets = readdirSync(join(output, 'assets'))
+        .filter((name) => /^index-.*\.(?:js|css)$/.test(name))
+        .map((name) => `assets/${name}`)
+      const iconAssets = readdirSync(join(output, 'icons')).map(
+        (name) => `icons/${name}`,
+      )
+
+      const precache = [
+        'index.html',
+        '404.html',
+        ...entryAssets,
+        'favicon.svg',
+        'icons.svg',
+        ...iconAssets,
+        'images/default-cover.webp',
+        'manifest.webmanifest',
+      ].sort()
+
+      let hash = 0x811c9dc5
+      for (const path of precache) {
+        for (let index = 0; index < path.length; index += 1) {
+          hash ^= path.charCodeAt(index)
+          hash = Math.imul(hash, 0x01000193) >>> 0
+        }
+      }
+      const version = hash.toString(16).padStart(8, '0')
+
+      writeFileSync(
+        join(output, 'sw.js'),
+        buildServiceWorkerSource({ version, base, precache }),
+      )
+    },
+  }
+}
+
 // `vitest/config` re-exports Vite's `defineConfig` with the `test` block typed, so the test
 // runner and the build share one configuration file instead of two that can drift apart.
 // https://vite.dev/config/ and https://vitest.dev/config/
@@ -69,7 +182,7 @@ export default defineConfig(({ mode }) => ({
   base:
     normalizeBase(process.env.VITE_BASE) ??
     (mode === 'production' ? githubPagesBase : '/'),
-  plugins: [react(), publishContent()],
+  plugins: [react(), publishContent(), pwaPlugin()],
   build: {
     // Without this Vite targets the newest widely available browsers and minifies CSS media queries
     // into the modern range form (`(width>=64rem)`). Older Android and iOS WebViews do not understand

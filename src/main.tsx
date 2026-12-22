@@ -9,6 +9,7 @@ import './styles/theme.css'
 import 'katex/dist/katex.min.css'
 import './index.css'
 import App from './App.tsx'
+import { registerServiceWorker } from './pwa/register'
 
 // Before the first render: the theme is an attribute on `<html>`, so resolving it inside a component
 // would paint the wrong one for a frame.
@@ -19,3 +20,6 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+// After the first render: registering earlier would compete with the assets this page is loading.
+registerServiceWorker()
