@@ -1,5 +1,4 @@
 import type { Article } from './article'
-import { visibleMarkdown } from './media'
 
 export type RelatedOptions = {
   /** How many to return at most. Fewer is normal: nothing is padded to fill the row. */
@@ -63,7 +62,10 @@ function tokensOf(text: string): string[] {
 
 const wordCache = new WeakMap<Article, Set<string>>()
 
-/** The words that stand for an article: its title, its tags, and how it opens. */
+/** The words that stand for an article: its title, its tags and its description.
+ *
+ * Phase 14 removed the opening paragraph from here: the client has metadata only until a body is
+ * loaded, and the related row must be the same on the server-rendered page and after hydration. */
 function wordsOf(article: Article): Set<string> {
   const cached = wordCache.get(article)
 
@@ -72,25 +74,12 @@ function wordsOf(article: Article): Set<string> {
   const words = new Set([
     ...tokensOf(article.title),
     ...article.tags.flatMap((tag) => tokensOf(tag.replace(/-/g, ' '))),
-    ...tokensOf(firstParagraph(article.body)),
+    ...tokensOf(article.description ?? ''),
   ])
 
   wordCache.set(article, words)
 
   return words
-}
-
-/** The first paragraph of prose, which is what a reader would call the summary. */
-function firstParagraph(body: string): string {
-  for (const block of visibleMarkdown(body).split(/\n[ \t]*\n/)) {
-    const trimmed = block.trim()
-
-    if (trimmed === '' || trimmed.startsWith('#')) continue
-    if (/^[![|<`]/.test(trimmed)) continue
-    if (trimmed.length >= 40) return trimmed
-  }
-
-  return ''
 }
 
 /** Two languages can be compared when at least one is unknown; two known, different ones cannot. */

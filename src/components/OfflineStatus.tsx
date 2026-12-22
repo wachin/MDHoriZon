@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 /**
  * Says so when the device has no connection.
@@ -11,22 +11,25 @@ import { useEffect, useState } from 'react'
  * better than a fetch timer does, and `navigator.onLine` is only wrong about a captive portal, which
  * is a degree of wrongness a reading page can live with.
  */
+function subscribeToConnection(notify: () => void): () => void {
+  window.addEventListener('online', notify)
+  window.addEventListener('offline', notify)
+
+  return () => {
+    window.removeEventListener('online', notify)
+    window.removeEventListener('offline', notify)
+  }
+}
+
 export function OfflineStatus() {
-  const [online, setOnline] = useState(() =>
-    typeof navigator === 'undefined' ? true : navigator.onLine,
+  // The server snapshot is "online": during the prerender and during hydration the notice is absent,
+  // so the static HTML and the first client render agree. (Node 21+ has a global `navigator` whose
+  // `onLine` is undefined — reading it during the render made every prerendered page say "Offline".)
+  const online = useSyncExternalStore(
+    subscribeToConnection,
+    () => navigator.onLine,
+    () => true,
   )
-
-  useEffect(() => {
-    const update = (): void => setOnline(navigator.onLine)
-
-    window.addEventListener('online', update)
-    window.addEventListener('offline', update)
-
-    return () => {
-      window.removeEventListener('online', update)
-      window.removeEventListener('offline', update)
-    }
-  }, [])
 
   if (online) return null
 

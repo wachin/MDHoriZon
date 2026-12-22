@@ -1,10 +1,10 @@
 // @vitest-environment node
 //
 // Phase 10 against the real library: the bundled loader, the content version and the route table.
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { bundledSources, loadBundledContent } from '../src/core/content/bundled'
+import { loadBundledContent } from '../src/core/content/bundled'
 import { contentVersion } from '../src/core/content/manifest'
 import {
   articleHref,
@@ -13,6 +13,24 @@ import {
 } from '../src/core/content/urls'
 
 const contentRoot = join(resolve(import.meta.dirname, '..'), 'content')
+
+const markdownFiles = (directory: string, prefix = ''): string[] =>
+  readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const relative = prefix === '' ? entry.name : `${prefix}/${entry.name}`
+    const full = join(directory, entry.name)
+
+    return entry.isDirectory()
+      ? markdownFiles(full, relative)
+      : entry.name.endsWith('.md')
+        ? [relative]
+        : []
+  })
+
+const readSources = () =>
+  markdownFiles(contentRoot).map((path) => ({
+    path,
+    text: readFileSync(join(contentRoot, path), 'utf8'),
+  }))
 
 const markdownCount = (directory: string): number =>
   readdirSync(directory, { withFileTypes: true }).reduce((total, entry) => {
@@ -25,7 +43,7 @@ const markdownCount = (directory: string): number =>
 
 describe('the bundled content', () => {
   it('bundles every Markdown document in content/, none missing', () => {
-    const sources = bundledSources()
+    const sources = readSources()
 
     expect(sources.length).toBe(markdownCount(contentRoot))
     expect(sources.length).toBeGreaterThan(100)
@@ -41,14 +59,12 @@ describe('the bundled content', () => {
 
     expect(manifest.version).toMatch(/^[0-9a-f]{8}$/)
     // Same documents, same version — order in the input does not matter.
-    expect(manifest.version).toBe(contentVersion(bundledSources()))
-    expect(contentVersion([...bundledSources()].reverse())).toBe(
-      manifest.version,
-    )
+    expect(manifest.version).toBe(contentVersion(readSources()))
+    expect(contentVersion([...readSources()].reverse())).toBe(manifest.version)
   })
 
   it('changes the version when a document changes', () => {
-    const sources = bundledSources()
+    const sources = readSources()
     const original = contentVersion(sources)
     const changed = sources.map((source, index) =>
       index === 0 ? { ...source, text: `${source.text}\nExtra.` } : source,

@@ -3,6 +3,7 @@ import type { Article } from '../core/content/article'
 import { latestArticles, relatedArticles } from '../core/content/related'
 import type { ContentRoutes } from '../core/content/urls'
 import { articleHref, coverUrl, documentUrlOf } from '../core/content/urls'
+import { loadArticleBody } from '../core/content/bundled'
 import { readHeadings } from '../core/navigation/headings'
 import type { ArticleHeading } from '../core/navigation/headings'
 import { HeadingNavigator } from './HeadingNavigator'
@@ -45,6 +46,23 @@ export function ArticleView({
 }: ArticleViewProps) {
   const element = useRef<HTMLElement>(null)
   const [headings, setHeadings] = useState<ArticleHeading[]>([])
+  const [bodyVersion, setBodyVersion] = useState(0)
+
+  // Phase 14: the body is not in the client manifest; the chunk arrives when the article is opened
+  // (in dev and tests it is already there, so this is a no-op).
+  useEffect(() => {
+    if (article.body !== '') return
+
+    let cancelled = false
+
+    void loadArticleBody(article).then(() => {
+      if (!cancelled) setBodyVersion((value) => value + 1)
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [article.id, article])
 
   useEffect(() => {
     setHeadings(readHeadings(element.current))
@@ -53,7 +71,7 @@ export function ArticleView({
     // Where the reader stopped last time, in this browser only.
     const saved = positionOf(article.id)
     if (saved > 0) document.documentElement.scrollTop = saved
-  }, [article.id])
+  }, [article.id, bodyVersion])
 
   // Remember the position while reading; the scroll is passive and the write is throttled to a timer.
   useEffect(() => {

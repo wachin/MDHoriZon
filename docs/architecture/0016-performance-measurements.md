@@ -38,3 +38,28 @@ one `memo()` and no behaviour change.
    with the author's decision.
 3. **Offline library startup** and **low-end Android hardware** cannot be measured yet: the offline library is
    Phase 17 and no device is attached to this work. Their tasks stay open rather than ticked on a guess.
+
+## Result — the split (same day)
+
+`import.meta.glob` no longer runs eagerly. A Vite plugin (`contentManifestPlugin` in `vite.config.ts`)
+serves `virtual:content-manifest`: **metadata only** in the client build, full articles in the SSR build
+and in dev/tests. Bodies are one chunk per document, loaded when an article opens (`loadArticleBody`),
+plus one lazy `virtual:content-bodies` chunk for body search, fetched only when the search box is used.
+`main.tsx` loads the current article's body before hydration, so the hydrated tree matches the static
+HTML; `ArticleView` loads the body on client-side navigation.
+
+|                          | before                 | after                      |
+| ------------------------ | ---------------------- | -------------------------- |
+| Initial JS               | 2 262 KB · 743 KB gzip | **1 072 KB · 322 KB gzip** |
+| Initial CSS              | 54 KB · 12 KB gzip     | 54 KB · 12 KB gzip         |
+| Bodies chunk (on demand) | —                      | 1 308 KB · 451 KB gzip     |
+
+Headless Chromium on the built site: article page renders (8 668 chars of body), a different article
+opened by client-side navigation shows its own body (11 668 chars), search returns 11 results, **zero
+runtime errors**.
+
+Two things had to change with it: related-article words now come from title, tags and description
+(metadata the client has) instead of the opening paragraph, so the server-rendered row and the hydrated
+one agree; and `OfflineStatus` read `navigator.onLine` during the prerender — Node 21+ has a global
+`navigator` whose `onLine` is undefined, so every static page said "Offline — showing the saved copy"
+and the browser hydrated a mismatch. It is now `useSyncExternalStore` with an "online" server snapshot.

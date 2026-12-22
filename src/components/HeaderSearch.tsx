@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Article } from '../core/content/article'
 import { highlightText, snippetAround } from '../core/content/highlight'
+import { loadAllBodies } from '../core/content/bundled'
 import { searchArticles } from '../core/content/search'
 import type { ContentRoutes } from '../core/content/urls'
 import { articleHref } from '../core/content/urls'
@@ -24,7 +25,18 @@ export type HeaderSearchProps = {
 export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
+  const [, setBodiesVersion] = useState(0)
   const root = useRef<HTMLDivElement>(null)
+
+  // The body text is a separate, lazily-loaded chunk: fetch it once when the reader starts a search,
+  // then the results gain body matches on the next render. Dev/tests already have every body.
+  const ensureBodies = (): void => {
+    if (!articles.some((article) => article.body === '')) return
+
+    void loadAllBodies(articles).then(() =>
+      setBodiesVersion((value) => value + 1),
+    )
+  }
 
   const results = useMemo(
     () => searchArticles(articles, query, { limit: 6 }),
@@ -81,8 +93,12 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
           onChange={(event) => {
             setQuery(event.target.value)
             setOpen(true)
+            ensureBodies()
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            setOpen(true)
+            ensureBodies()
+          }}
           placeholder="Search on MDHoriZon…"
           aria-label="Search on MDHoriZon"
           aria-expanded={open}

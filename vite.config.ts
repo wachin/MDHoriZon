@@ -3,6 +3,7 @@ import {
   cpSync,
   existsSync,
   readdirSync,
+  readFileSync,
   writeFileSync,
 } from 'node:fs'
 import { join } from 'node:path'
@@ -11,6 +12,8 @@ import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { buildWebAppManifest } from './src/pwa/manifest.ts'
 import { buildServiceWorkerSource } from './src/pwa/service-worker-source.ts'
+import { buildManifest } from './src/core/content/manifest.ts'
+import type { ContentSource } from './src/core/content/article.ts'
 
 // GitHub Pages serves this project from https://wachin.github.io/MDHoriZon/, so production
 // assets must be requested relative to that base path. It stays overridable through the
@@ -44,6 +47,73 @@ function normalizeBase(value: string | undefined): string | undefined {
  *   instead of the application. A copy of `index.html` at `404.html` is the standard Pages fallback:
  *   the shell loads, reads the pathname and routes itself (ADR 0011: real paths, never fragments).
  */
+
+/**
+ * The content as a virtual module: metadata in the client build, full articles in the SSR build and
+ * in dev/tests. Bodies stay out of the client entry and are fetched per article (`bundled.ts`), so a
+ * page ships the app plus the metadata, not the 1.3 MB Markdown library (Phase 14, ADR 0016).
+ */
+function contentManifestPlugin(): Plugin {
+  const manifestId = 'virtual:content-manifest'
+  const bodiesId = 'virtual:content-bodies'
+  let full = false
+
+  const sources = (): ContentSource[] => {
+    const walk = (directory: string, prefix: string): ContentSource[] =>
+      readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+        const relative = prefix === '' ? entry.name : `${prefix}/${entry.name}`
+        const full = join(directory, entry.name)
+
+        if (entry.isDirectory()) return walk(full, relative)
+        return entry.name.endsWith('.md')
+          ? [{ path: relative, text: readFileSync(full, 'utf8') }]
+          : []
+      })
+
+    return walk(join(process.cwd(), 'content'), '').sort((left, right) =>
+      left.path.localeCompare(right.path),
+    )
+  }
+
+  return {
+    name: 'mdhorizon-content-manifest',
+    configResolved(config) {
+      full = Boolean(config.build.ssr) || config.command === 'serve'
+    },
+    resolveId(source) {
+      if (source === manifestId) return `\0${manifestId}`
+      if (source === bodiesId) return `\0${bodiesId}`
+      return null
+    },
+    load(source) {
+      if (source === `\0${manifestId}`) {
+        const manifest = buildManifest(sources())
+
+        return `export default ${JSON.stringify(
+          full
+            ? manifest
+            : {
+                ...manifest,
+                articles: manifest.articles.map((article) => ({
+                  ...article,
+                  body: '',
+                })),
+              },
+        )}`
+      }
+
+      if (source === `\0${bodiesId}`) {
+        const bodies: Record<string, string> = {}
+        for (const document of sources()) bodies[document.path] = document.text
+
+        return `export const bodies = ${JSON.stringify(bodies)}`
+      }
+
+      return null
+    },
+  }
+}
+
 function publishContent(): Plugin {
   let root = process.cwd()
   let outDir = 'dist'
@@ -192,7 +262,7 @@ export default defineConfig(({ mode }) => ({
   base:
     normalizeBase(process.env.VITE_BASE) ??
     (mode === 'production' ? githubPagesBase : '/'),
-  plugins: [react(), publishContent(), pwaPlugin()],
+  plugins: [react(), contentManifestPlugin(), publishContent(), pwaPlugin()],
   build: {
     // Without this Vite targets the newest widely available browsers and minifies CSS media queries
     // into the modern range form (`(width>=64rem)`). Older Android and iOS WebViews do not understand

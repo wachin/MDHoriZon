@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import type { Article } from '../core/content/article'
+import { loadAllBodies } from '../core/content/bundled'
 import { highlightText, snippetAround } from '../core/content/highlight'
 import { searchArticles } from '../core/content/search'
 import type { ContentRoutes } from '../core/content/urls'
@@ -20,6 +22,22 @@ export type SearchViewProps = {
 export function SearchView({ articles, routes, base }: SearchViewProps) {
   const search = useSearch()
   const query = new URLSearchParams(search).get('q') ?? ''
+  const [, setBodiesVersion] = useState(0)
+
+  // The full result list searches body text: bring the bodies chunk in when this screen opens.
+  useEffect(() => {
+    if (!articles.some((article) => article.body === '')) return
+
+    let cancelled = false
+
+    void loadAllBodies(articles).then(() => {
+      if (!cancelled) setBodiesVersion((value) => value + 1)
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [articles])
 
   const results = searchArticles(articles, query, { limit: 30 })
   const words = query.trim().split(/\s+/).filter(Boolean)
