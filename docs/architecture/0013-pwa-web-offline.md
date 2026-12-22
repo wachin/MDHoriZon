@@ -33,10 +33,11 @@ which are separate files the browser fetches lazily.
 3. **What is precached at install is the shell**: `index.html`, `404.html`, the entry script and stylesheet,
    the icons, `favicon.svg`, `icons.svg`, the fallback cover and the manifest. The KaTeX and Mermaid chunks are
    cached at runtime the first time a page needs them, and content images the first time they are seen.
-4. **Navigations answer with the cached shell** (falling back to the network when it is not cached yet). That
-   is what makes an article reachable offline, and it also turns GitHub Pages' 404-status fallback into a real
-   shell response while offline — routing is the application's job and the shell is the same document for
-   every address. **Except a navigation that names a file**: a last segment with an extension (`sitemap.xml`,
+4. **Navigations are network-first, with the cached shell as the offline fallback.** The first version was
+   cache-first, which meant an open tab kept serving the previous deploy's CSS and scripts until the worker
+   updated — a panel fix looked like it had not shipped. Online, a navigation now gets the fresh page (the
+   prerendered HTML, Phase 12); offline, it gets the cached shell and the application routes itself. That
+   keeps an article reachable offline. **Except a navigation that names a file**: a last segment with an extension (`sitemap.xml`,
    `robots.txt`, the verification file) goes to the network. The first version answered those with the shell
    too, so opening the sitemap in a browser that had loaded the site showed "Page not found" instead of the
    XML — Googlebot never runs the worker, which is why the live test passed while a reader's browser did not.

@@ -92,11 +92,13 @@ self.addEventListener('fetch', (event) => {
 })
 
 async function answerNavigation(request) {
-  const cached = await caches.match(SHELL_URL)
-  if (cached) return cached
+  // Network first: a deploy must be visible on the next reload, not when the worker happens to
+  // update. The cached shell is the fallback that keeps reading possible offline.
   try {
     return await fetch(request)
   } catch (error) {
+    const cached = await caches.match(SHELL_URL)
+    if (cached) return cached
     return new Response('Offline and the application has not been cached yet.', {
       status: 503,
       headers: { 'content-type': 'text/plain; charset=utf-8' },
