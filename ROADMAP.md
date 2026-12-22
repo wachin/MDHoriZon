@@ -720,16 +720,16 @@ The web version should eventually support offline reading too, where practical.
 
 ### Tasks
 
-- [ ] Evaluate PWA requirements.
-- [ ] Add service worker.
-- [ ] Cache application shell.
+- [x] Evaluate PWA requirements.
+- [x] Add service worker.
+- [x] Cache application shell.
 - [ ] Cache downloaded content.
-- [ ] Define cache versioning.
-- [ ] Define cache invalidation.
-- [ ] Avoid stale content becoming silently permanent.
-- [ ] Provide offline/online status when useful.
-- [ ] Test reload while offline.
-- [ ] Test navigation while offline.
+- [x] Define cache versioning.
+- [x] Define cache invalidation.
+- [x] Avoid stale content becoming silently permanent.
+- [x] Provide offline/online status when useful.
+- [x] Test reload while offline.
+- [x] Test navigation while offline.
 
 The PWA offline mechanism and mobile offline library may share concepts, but they should not be artificially forced into the same storage implementation.
 

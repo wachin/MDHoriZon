@@ -14,7 +14,8 @@ browser, mobile browsers, Android WebView and iOS WebView, with an optional, use
 library. It is not a CMS, and it is not an editor — that ambition was withdrawn
 ([ADR 0004](docs/architecture/0004-editor-out-of-scope.md)).
 
-Current state: **Phases 0–10 are complete** — foundation, the Markdown rendering core, the security boundary, the
+Current state: **Phases 0–10 are complete, and Phase 11 (PWA) is complete except one task** that waits on the
+offline library — foundation, the Markdown rendering core, the security boundary, the
 golden test suite, code blocks and tables, mathematics with KaTeX, Mermaid diagrams, the reading experience
 (typography, theming, table of contents, heading navigator, reading progress), a document's own relative assets,
 the content model, and content loading. **The application now serves the real library** under `content/`
@@ -41,6 +42,11 @@ History-API router with a `404.html` fallback — fragments are forbidden, for t
 [ADR 0012](docs/architecture/0012-content-loading.md). The route table is the map Phase 12 will use to emit static
 HTML per article; until then the reader is client-rendered and `document.title` / the meta description follow the
 route.
+
+The **Progressive Web App** half (Phase 11, [ADR 0013](docs/architecture/0013-pwa-web-offline.md)) is generated at
+build time: `pwaPlugin` in `vite.config.ts` writes `manifest.webmanifest` and `sw.js` from `src/pwa/`, versioned by
+the build's asset fingerprint, and `src/pwa/register.ts` registers it in production only. The worker precaches the
+shell and answers navigations with it, so reading works offline; caching downloaded content waits on Phase 17.
 
 A document's relative paths are resolved at render time against the `documentUrl` the caller supplies and are never
 rewritten into the document ([ADR 0008](docs/architecture/0008-assets-and-the-content-package.md)); the URL policy
@@ -128,19 +134,19 @@ Never report work as complete based only on "it looked right in the browser".
 
 ## 6. Files to treat with care
 
-| Path                                       | Rule                                                                                                                                                                                                                                                              |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ROADMAP.md`                               | The specification. Do not restructure or reformat it. Updating task checkboxes is fine, in its own commit.                                                                                                                                                        |
-| `tests/fixtures/Golden-Test-Document.md`   | The rendering contract. **Never simplify it** because a feature is unimplemented — add sections and let unsupported ones become explicit targets. Excluded from Prettier on purpose.                                                                              |
-| `tests/fixtures/images/example.png`        | Keep the filename and the relative path used by the fixture.                                                                                                                                                                                                      |
-| `tests/fixtures/images/does-not-exist.png` | **Must never exist.** It is a deliberate negative test for graceful image failure.                                                                                                                                                                                |
-| `tests/fixtures/images/`                   | The images sit **beside** the document that uses them, in an `images/` folder — the shape real content will have. Keep it that way; see its `README.md`.                                                                                                          |
-| `tests/articles/example.md`                | The target of the cross-directory relative link. Keep it short and keep both of its relative paths working.                                                                                                                                                       |
-| `package-lock.json`                        | Generated. Never hand-edit it; change dependencies through npm.                                                                                                                                                                                                   |
-| `.gitignore`                               | Hand-curated (Capacitor, Android/iOS, keystores, secrets). Never overwrite it with a template default.                                                                                                                                                            |
-| `public/images/default-cover.webp`         | The cover used by entries with no image of their own (47 at the time of writing). Deleting it leaves those entries with a broken image.                                                                                                                           |
-| `.prettierignore`                          | Keeps the spec documents byte-stable. Do not remove `ROADMAP.md` or `tests/fixtures/` from it.                                                                                                                                                                    |
-| `vite.config.ts`                           | `base` is `/MDHoriZon/` in production and overridable with `VITE_BASE`. Do not hard-code a different base. `publishContent` copies the non-Markdown files under `content/` to `dist/content/` and writes `404.html` as the Pages fallback for real article paths. |
+| Path                                       | Rule                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ROADMAP.md`                               | The specification. Do not restructure or reformat it. Updating task checkboxes is fine, in its own commit.                                                                                                                                                                                                                                      |
+| `tests/fixtures/Golden-Test-Document.md`   | The rendering contract. **Never simplify it** because a feature is unimplemented — add sections and let unsupported ones become explicit targets. Excluded from Prettier on purpose.                                                                                                                                                            |
+| `tests/fixtures/images/example.png`        | Keep the filename and the relative path used by the fixture.                                                                                                                                                                                                                                                                                    |
+| `tests/fixtures/images/does-not-exist.png` | **Must never exist.** It is a deliberate negative test for graceful image failure.                                                                                                                                                                                                                                                              |
+| `tests/fixtures/images/`                   | The images sit **beside** the document that uses them, in an `images/` folder — the shape real content will have. Keep it that way; see its `README.md`.                                                                                                                                                                                        |
+| `tests/articles/example.md`                | The target of the cross-directory relative link. Keep it short and keep both of its relative paths working.                                                                                                                                                                                                                                     |
+| `package-lock.json`                        | Generated. Never hand-edit it; change dependencies through npm.                                                                                                                                                                                                                                                                                 |
+| `.gitignore`                               | Hand-curated (Capacitor, Android/iOS, keystores, secrets). Never overwrite it with a template default.                                                                                                                                                                                                                                          |
+| `public/images/default-cover.webp`         | The cover used by entries with no image of their own (47 at the time of writing). Deleting it leaves those entries with a broken image.                                                                                                                                                                                                         |
+| `.prettierignore`                          | Keeps the spec documents byte-stable. Do not remove `ROADMAP.md` or `tests/fixtures/` from it.                                                                                                                                                                                                                                                  |
+| `vite.config.ts`                           | `base` is `/MDHoriZon/` in production and overridable with `VITE_BASE`. Do not hard-code a different base. `publishContent` copies the non-Markdown files under `content/` to `dist/content/` and writes `404.html` as the Pages fallback for real article paths; `pwaPlugin` emits `manifest.webmanifest`, `sw.js` and the manifest `<link>`s. |
 
 ## 7. Dangerous operations — forbidden
 
@@ -214,12 +220,13 @@ A pull request must state **what** changed, **why** (with the roadmap phase/mile
 
 ## 11. Useful first tasks
 
-Checklist items still open include: the offline content library (Phase 17), the search and navigation interfaces
-(Phase 13), static per-article HTML and the sitemap that let search engines index the library (Phase 12 — its plan
-is [ADR 0011](docs/architecture/0011-publishing-for-search.md)), the bundle budget (Phase 14 — the bundled Markdown
-is 765 kB gzipped today), the sanitization element/attribute/URL lists that Phases 4–6 each narrowed (Phase 2 — its
-shape is [ADR 0003](docs/architecture/0003-sanitization-policy.md)), and end-to-end and WebView testing (Phase 16),
-which is where the device half of every feature lives.
+Checklist items still open include: static per-article HTML and the sitemap that let search engines index the
+library (Phase 12 — its plan is [ADR 0011](docs/architecture/0011-publishing-for-search.md)), the search and
+navigation interfaces (Phase 13), the bundle budget (Phase 14 — the bundled Markdown is 765 kB gzipped today),
+the accessibility pass (Phase 15), the offline content library (Phase 17, which also owns the PWA's "cache
+downloaded content" task), the sanitization element/attribute/URL lists that Phases 4–6 each narrowed (Phase 2 —
+its shape is [ADR 0003](docs/architecture/0003-sanitization-policy.md)), and end-to-end and WebView testing
+(Phase 16), which is where the device half of every feature lives.
 Pick one from `ROADMAP.md` rather than inventing work.
 
 ## 12. When something is ambiguous

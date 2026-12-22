@@ -60,6 +60,10 @@ not part of this release.
   every path works on GitHub Pages.
 - A content `version` in the manifest (deterministic fingerprint of the documents) for caches and the
   offline library to come.
+- **Progressive Web App (Phase 11)** — the site is installable and reads offline: generated web app
+  manifest and icons, a service worker that precaches the shell, answers navigations with it and
+  drops old caches on activate, and an offline notice in the header.
+- Icons for the installed app, generated from the project's favicon (`public/icons/`).
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
 (offline library) are next; see `ROADMAP.md`.
