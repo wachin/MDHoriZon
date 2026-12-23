@@ -48,6 +48,7 @@ describe('App', { timeout: 30_000 }, () => {
 
   it('links each index card to that article’s URL', () => {
     render(<App />)
+    fireEvent.click(document.querySelector('.index-more')!)
 
     const link = screen
       .getAllByRole('link')
@@ -77,6 +78,7 @@ describe('App', { timeout: 30_000 }, () => {
 
   it('navigates from the index to an article without reloading the page', () => {
     render(<App />)
+    fireEvent.click(document.querySelector('.index-more')!)
 
     fireEvent.click(
       screen.getByRole('link', { name: /Qué es una AppImage y cómo usarla/ }),
