@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - apt
+alternate: EN/git/20261102-Measure-Code-Created-by-AI-Agents-Terminal-Tools/git-tools-AI-measure
 ---
 
 ---

@@ -3,6 +3,7 @@ description: "Para instalar hermes en Linux, macOS, Windows:"
 tags:
   - linux
   - macos
+alternate: EN/Artificial-Intelligence/Hermes/20261105-hermes-cli-usage-tutorial/hermes-cli-tuto
 ---
 # Hermes CLI: tutorial de uso
 

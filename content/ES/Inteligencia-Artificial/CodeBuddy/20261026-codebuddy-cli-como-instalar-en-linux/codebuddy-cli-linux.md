@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/Artificial-Intelligence/CodeBuddy/20261026-codebuddy-cli-how-to-install-on-linux/codebuddy-cli-linux
 ---
 # Cómo instalar Node.js 24 en Ubuntu, Debian y derivados, y cómo dejar a CodeBuddy CLI trabajando sin interrupciones
 

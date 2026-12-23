@@ -4,6 +4,7 @@ tags:
   - debian
   - linux
   - android
+alternate: EN/TeamViewer/20261106-Control-Linux-Remotely-from-Android-with-TeamViewer/Control-PC-with-TeamViewer
 ---
 # Cómo controlar remotamente Linux Debian 12 desde un celular Android con TeamViewer sin intervención de otra persona
 
