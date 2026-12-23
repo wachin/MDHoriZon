@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - av-linux
   - linux
+alternate: EN/KDE/20261125-qt6ct-Does-Not-Work-with-Dark-Theme-in-AV-Linux-MXe/qt6ct-Does-Not-Work-in-Debian-13
 ---
 # En AV Linux MXe, con el tema oscuro, qt6ct no funciona
 

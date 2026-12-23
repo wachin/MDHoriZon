@@ -3,6 +3,7 @@ description: "Si utilizas Fluxbox en monitores con resoluciones como 1360x768 o 
 tags:
   - linux
   - fluxbox
+alternate: EN/Fluxbox/20261114-Reduce-Font-Size-on-1360x768-Screens/Xresources-Fluxbox
 ---
 # Cómo reducir el tamaño de las fuentes en Fluxbox (ideal para pantallas 1360x768)
 

@@ -5,6 +5,7 @@ tags:
   - python
   - pip
   - rust
+alternate: EN/Development/20261121-Why-Some-GitHub-Repositories-Have-a-src-Folder/Repositories-with-src
 ---
 # ¿Por qué algunos repositorios de GitHub tienen una carpeta `src`?
 

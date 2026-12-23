@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/Artificial-Intelligence/REA/20261107-Install-REA-and-APK-Tool-for-Linux/REA-APK-Linux
 ---
 Aquí tienes el tutorial redactado especialmente para tu blog. Está estructurado paso a paso, utilizando **exclusivamente** los comandos y soluciones que te funcionaron en nuestra sesión, y explicando el *por qué* de cada paso para que los lectores lo entiendan fácilmente.
 

@@ -5,6 +5,7 @@ tags:
   - deepseek
   - chatgpt
   - claude
+alternate: EN/Artificial-Intelligence/Microsoft-Designer/20261112-Ask-an-AI-for-Microsoft-Designer-Prompts/Designer-AI-Prompts
 ---
 # Cómo pedirle a una IA que cree prompts para Microsoft Designer Image Creator (sin que se corten)
 
