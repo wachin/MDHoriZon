@@ -15,7 +15,7 @@ alternate: EN/KWallet/20261211-Configure-KWallet-in-Non-KDE-and-KDE-Systems/Conf
 
 Le puse el título a esta entrada basado en dos circunstancias que me han sucedido:
 
-**1er circunstancia.-** Había instalado [Debian 11 KDE](https://facilitarelsoftwarelibre.blogspot.com/2023/09/donde-descargar-debian-11-bullseye.html.html) y me apareció en un momento (no recuerdo qué programa quise abrir) una ventana pidiendome una contraseña del Servicio de cartera de KDE, y les cuento que hace varios años atrás cuando instalé Kubuntu para ver como era, me apareció esa ventana pero no sabía que hacer con ello (y como no encontré ningún tutorial a la mano en el Sistema Operativo mismo, ni pude encontrar en internet, lo desinstalé e instaré otro Linux), pero ahora si se que hay que hacer:
+**1er circunstancia.-** Había instalado [Debian 11 KDE](https://facilitarelsoftwarelibre.blogspot.com/2023/09/donde-descargar-debian-11-bullseye.html) y me apareció en un momento (no recuerdo qué programa quise abrir) una ventana pidiéndome una contraseña del Servicio de cartera de KDE, y les cuento que hace varios años atrás cuando instalé Kubuntu para ver como era, me apareció esa ventana pero no sabía que hacer con ello (y como no encontré ningún tutorial a la mano en el Sistema Operativo mismo, ni pude encontrar en internet, lo desinstalé e instalé otro Linux), pero ahora sí sé que hay que hacer:
 
 **2da. circunstancia.-** Instalé un Sistema Operativo no KDE, llamado MX Linux 21 (<https://sourceforge.net/projects/mx-linux/files/Old/MX-21.3/Xfce/>) la versión XFCE e instalé a Viper Browser (sudo apt install viper-browser), y al abrirlo me apareció el Servicio de cartera de KDE:
 
@@ -29,9 +29,9 @@ y bueno esta es la:
 
 **Solución para la segunda circunstancia,** entonces tenemos que yo he abierto Viper Browser y apareció ese mensaje que dice:
 
-La aplicación "**Viper-Broser** " ha solicidado crear una nueva carpeta con el nombre "**kdewallet** ". Esto se usa para almacenar información importante de un modo seguro. Escoja el nuevo tipo de cartera abajo, o pulse "Cancelar" si desea denegar la petición de la aplicación.
+La aplicación "**Viper-Browser** " ha solicitado crear una nueva carpeta con el nombre "**kdewallet** ". Esto se usa para almacenar información importante de un modo seguro. Escoja el nuevo tipo de cartera abajo, o pulse "Cancelar" si desea denegar la petición de la aplicación.
 
-**Nota** : En caso de que no está instalado kdewallet instalelo con:
+**Nota** : En caso de que no esté instalado kdewallet, instálelo con:
     
     
     sudo apt install kwalletmanager
@@ -74,7 +74,7 @@ le digo que vale:
   
 
 
-luego escribiendo la frase de la contraseña para proteger su nueva clave, hay que escrbir una contraseña, **creela con letras mayusculas y minuscula, numeros (y algún caracter dificil)** , ejemplo yo la he creado algo así:
+luego escribiendo la frase de la contraseña para proteger su nueva clave, hay que escribir una contraseña, **créela con letras mayúsculas y minúsculas, números (y algún carácter difícil)** , ejemplo yo la he creado algo así:
 
 Lubuntu-587903920 
 

@@ -29,7 +29,7 @@ and well, this is the:
 
 **Solution for the second circumstance,** so we have that I opened Viper Browser and that message appeared saying:
 
-The application "**Viper-Broser**" has requested to create a new wallet named "**kdewallet**". This is used to store important information securely. Choose the new wallet type below, or press "Cancel" if you want to deny the application's request.
+The application "**Viper-Browser**" has requested to create a new wallet named "**kdewallet**". This is used to store important information securely. Choose the new wallet type below, or press "Cancel" if you want to deny the application's request.
 
 **Note**: In case kdewallet is not installed, install it with:
     

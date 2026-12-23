@@ -75,7 +75,7 @@ Podemos utilizarla de la siguiente manera:
 - Entrar en el menú **Texto**.
 - Seleccionar **Buscar Fuente**
 
-![](vectorcraft-falta-de-fuentes-orig_assets/03-Texto-Buscar-fuente.png)
+![](images/03-Texto-Buscar-fuente.webp)
 
 - Examinar la lista de fuentes utilizadas en el documento:
 
