@@ -130,8 +130,7 @@ de todas las horas
 
 y la estoy editando en LibreOffice:
 
-![](vx_images/01%20LibreOffice%20con%20la%20canción%20que%20quiero%20formatear.png)
-
+![](images/01-LibreOffice-con-la-canción-que-quiero-formatear.webp)
 
 Este es un macro para formatear el texto de la siguiente manera:
 
@@ -205,22 +204,18 @@ En LibreOffice 7.4 en las siguientes opciones:
 
 `Herraemientas > Organizar macros > BASIC`
 
-
-
-
-![](vx_images/03%20Herramientas%20-%20Macros%20-%20Organizar%20macros%20-%20BASIC.png)
+![](images/03-Herramientas---Macros---Organizar-macros---BASIC.webp)
 
 y dar clic en `Nuevo` y aparecerá la siguiente ventana y le pones nombre:
 
 ```text
 FormatearCancion
 ```
-
-![](vx_images/03.2%20Poner%20nombre%20FormatearCancion.png)
+![](images/03.2-Poner-nombre-FormatearCancion.webp)
 
 y aparece la siguiente instancia de LibreOffice Basic:
 
-![](vx_images/04.2%20Mis%20macros%20y%20dialogos.standard%20LibreOffice%20Basic.png)
+![](images/04.2-Mis-macros-y-dialogos.standard-LibreOffice-Basic.webp)
 
 allí aparece este contenido: 
 
@@ -273,15 +268,16 @@ FormatearCancion
 ```
 Ejecutar
 ```
-![](vx_images/05%20Ejecutar%20la%20Macro.png)
+
+![](images/05-Ejecutar-la-Macro.webp)
 
 pero si no aparece así, puede aparecer así:
 
-![](vx_images/05.2%20Ejecutar%20la%20Macro.png)
+![](images/05.2-Ejecutar-la-Macro.webp)
 
 Y debería formatear automáticamente el archivo de la canción, quedando así:
 
-![](vx_images/06%20Ejecución%20correcta,%20documento%20de%20LibreOffice%20formateado.png)
+![](images/06-Ejecución-correcta,-documento-de-LibreOffice-formateado.webp)
 
 Después se puede añadir un botón desde:
 
