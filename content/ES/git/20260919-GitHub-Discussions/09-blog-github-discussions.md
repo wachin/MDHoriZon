@@ -36,7 +36,7 @@ Esa distinción parece académica hasta que tu lista de issues se llena de pregu
 Esta es la tabla que me habría ahorrado tiempo:
 
 | Herramienta | Para qué sirve | El error típico |
-|---|---|---|
+| --- | --- | --- |
 | **Issues** | Trabajo accionable: bugs, tareas, propuestas concretas con criterio de cierre | Usarlos como foro de preguntas y convertirlos en un cementerio |
 | **Discussions** | Conversación abierta: preguntas, ideas, mostrar trabajo, anuncios, encuestas | Usarlas como lista de tareas y perder de vista qué hay que hacer |
 | **Wiki** | Documentación estable, escrita para durar | Escribir documentación que envejece sin dueño |
@@ -138,7 +138,7 @@ Dentro del editor de cada categoría está el campo **Discussion format**, con t
 | **Question or answer** | Permite **marcar una respuesta como correcta**. El hilo aparece resuelto. | Preguntas y soporte |
 | **Announcement** | Solo los mantenedores pueden **crear** discusiones; el resto comenta. | Anuncios y avisos |
 
-![Gestión de categorías de Discussions, con la categoría Q&A mostrando "Answers enabled"](crypto-trading-lab-discussions-categories.png)
+![Gestión de categorías de Discussions, con la categoría Q&A mostrando "Answers enabled"](images/crypto-trading-lab-discussions-categories.webp)
 
 *En la pantalla de categorías se ve de un vistazo: Q&A muestra "Answers enabled" en verde, y Announcements lleva un candado porque solo los mantenedores publican.*
 
@@ -161,7 +161,7 @@ Es decir, la opción que buscaba no existía porque el problema que pretendía r
 
 Otro detalle que despista: en la lista de discusiones aparece un recuadro llamado **"Most helpful"** que dice *"marca el comentario de alguien como respuesta si te ayudó"*. Es un consejo genérico de GitHub; sale ahí aunque tu categoría no permita marcar respuestas. No significa que tengas algo mal configurado.
 
-![Listado de Discussions con el post de bienvenida en la categoría Announcements](crypto-trading-lab.png)
+![Listado de Discussions con el post de bienvenida en la categoría Announcements](images/crypto-trading-lab.webp)
 
 *Así se ve un Discussions recién activado: una categoría Announcements, un post de bienvenida anclable y cero ruido. Estado ideal para empezar.*
 
