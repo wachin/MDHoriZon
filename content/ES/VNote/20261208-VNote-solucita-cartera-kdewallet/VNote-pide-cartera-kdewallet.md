@@ -5,6 +5,7 @@ tags:
   - apt
   - github
   - gpg
+alternate: EN/VNote/20261208-VNote-Asks-for-kdewallet-Wallet/VNote-Asks-for-kdewallet-Wallet
 ---
  # VNote pide cada vez que se lo abre en Linux la cartera kdewallet
  

@@ -1,3 +1,6 @@
+---
+alternate: EN/Vectorcraft/20261215-Inkscape-to-Illustrator-Manual/Inkscape-to-Illustrator-Manual
+---
 # Manual maestro: De Inkscape a Adobe Illustrator (Básico, Intermedio y Avanzado)
 
 Este manual amplía la guía anterior hasta el **nivel avanzado**, cubriendo de forma sistemática las herramientas, técnicas y flujos de trabajo de **Inkscape** y cómo resolverlos en **Adobe Illustrator** para la misma necesidad.

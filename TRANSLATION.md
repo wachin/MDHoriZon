@@ -1,0 +1,120 @@
+# Translation tracker (ES → EN)
+
+This file records the Spanish-to-English translation of `content/ES/` into `content/EN/`.
+
+## Folder glossary
+
+Use these names consistently for program folders under `content/EN/`. Do not rename folders that already exist in `content/EN/`.
+
+| ES folder               | EN folder               |
+| ----------------------- | ----------------------- |
+| Android                 | Android                 |
+| Android-Studio          | Android-Studio          |
+| AppImage                | AppImage                |
+| Audacity                | Audacity                |
+| AV-Linux                | AV-Linux                |
+| deb                     | deb                     |
+| Desarrollo              | Development             |
+| FFmulticonverter        | FFmulticonverter        |
+| Firefox                 | Firefox                 |
+| Fluxbox                 | Fluxbox                 |
+| Fuentes                 | Fonts                   |
+| Gimp                    | GIMP                    |
+| git                     | git                     |
+| GitLab                  | GitLab                  |
+| Go                      | Go                      |
+| Google                  | Google                  |
+| Google Chrome           | Google-Chrome           |
+| Iconos                  | Icons                   |
+| Inkscape                | Inkscape                |
+| Inteligencia-Artificial | Artificial-Intelligence |
+| JACK                    | JACK                    |
+| JDwonloader             | JDownloader             |
+| Kate                    | Kate                    |
+| KDE                     | KDE                     |
+| Ksnip                   | Ksnip                   |
+| Kwallet                 | KWallet                 |
+| LibreOffice             | LibreOffice             |
+| Linux-junto-a-Windows   | Linux-next-to-Windows   |
+| LSP-Server              | LSP-Server              |
+| macOS                   | macOS                   |
+| Markdown                | Markdown                |
+| MarkText                | MarkText                |
+| Mermaid                 | Mermaid                 |
+| nano                    | nano                    |
+| node                    | node                    |
+| PDF                     | PDF                     |
+| PeaZip                  | PeaZip                  |
+| Python                  | Python                  |
+| Qt-Creator              | Qt-Creator              |
+| Salsa-Debian            | Salsa-Debian            |
+| TeamViewer              | TeamViewer              |
+| Teclado                 | Keyboard                |
+| Tema-de-iconos          | Icon-Theme              |
+| Thunar                  | Thunar                  |
+| Timidity                | Timidity                |
+| Touchpad                | Touchpad                |
+| USB                     | USB                     |
+| Varios                  | Miscellaneous           |
+| vectorcraft             | Vectorcraft             |
+| VirtualBox              | VirtualBox              |
+| Visual-Studio-Code      | Visual-Studio-Code      |
+| VMware                  | VMware                  |
+| VNote                   | VNote                   |
+| Warp                    | Warp                    |
+| WPS-Office              | WPS-Office              |
+
+## Technical glossary
+
+| Spanish                      | English               |
+| ---------------------------- | --------------------- |
+| agente IA / agente de código | AI agent / code agent |
+| archivo                      | file                  |
+| atajo                        | shortcut              |
+| bote de pintura interactiva  | Live Paint Bucket     |
+| buscatrazos                  | Pathfinder            |
+| cartera                      | wallet                |
+| contorno / trazado           | outline / path        |
+| cuentagotas                  | Eyedropper            |
+| degradado                    | gradient              |
+| entorno                      | environment           |
+| fuente tipográfica           | font / typeface       |
+| guías inteligentes           | Smart Guides          |
+| lanzar / abrir               | launch / open         |
+| llave GPG                    | GPG key               |
+| máscara de recorte           | clipping mask         |
+| malla                        | mesh                  |
+| mesa de trabajo              | artboard              |
+| muestras                     | swatches              |
+| nodo                         | node                  |
+| panel Apariencia             | Appearance panel      |
+| pasos especificados          | Specified Steps       |
+| pluma                        | Pen                   |
+| relleno                      | fill                  |
+| resaltado                    | highlighting          |
+| selección directa            | Direct Selection      |
+| símbolo                      | symbol                |
+| trazo                        | stroke                |
+| trayecto                     | path                  |
+| variables de entorno         | environment variables |
+
+## Progress table
+
+Status values: `done` (translated and verified), `pending`, `draft` (skipped).
+
+| ES path                                                                                                                                              | EN path                                                                                                                  | Status | Notes                                                                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/ES/JACK/20201005-Instalar-JACK-y-usar-Kernel-RT/Instalar-JACK.md`                                                                           | `content/EN/JACK/20201005-Instalar-JACK-y-usar-Kernel-RT/install-JACK.md`                                                | done   | Pre-existing translation.                                                                                                                                                                                                                                                              |
+| `content/ES/Inteligencia-Artificial/Entorno-AI/20260826-Entorno-Linux-para-Angentes-IA/Entorno_Linux_Para_Agentes_IA.md`                             | `content/EN/Artificial-Intelligence/AI-Environment/20260826-artificial-intelligence-environment/AI-Environment.md`       | done   | Pre-existing translation.                                                                                                                                                                                                                                                              |
+| `content/ES/vectorcraft/20261215-Manual-de-uso-de-Inkscape-a-Illustrator/manual-illustrator.md`                                                      | `content/EN/Vectorcraft/20261215-Inkscape-to-Illustrator-Manual/Inkscape-to-Illustrator-Manual.md`                       | done   | Batch 1. Illustrator UI labels translated to English; "Objetos dinámicos" → "Dynamic Objects", "Por ladrillo" → "Brick by Row", "Por hexágono" → "Hex by Row" are the best matches but were not verified against the app.                                                              |
+| `content/ES/vectorcraft/20261211-Resaltado-rosado-texto-al-abrir-SVG-Vectorcraft-x-falta-de-fuentes-originales/vectorcraft-falta-de-fuentes-orig.md` | `content/EN/Vectorcraft/20261211-Pink-Highlight-When-Opening-SVG-Vectorcraft-Missing-Fonts/Vectorcraft-Missing-Fonts.md` | done   | Batch 1. ES references `vectorcraft-falta-de-fuentes-orig_assets/03-Texto-Buscar-fuente.png`, which does not exist; the actual file is `images/03-Texto-Buscar-fuente.webp`. ES was not changed; EN points to the existing image. Some screenshots may contain Spanish interface text. |
+| `content/ES/Kwallet/20261211-configurar-kwallet-en-no-y-si-kde-OS/Configurar-la-cartera-KWallet-en-sistemas-no-KDE.md`                               | `content/EN/KWallet/20261211-Configure-KWallet-in-Non-KDE-and-KDE-Systems/Configure-KWallet-in-Non-KDE-Systems.md`       | done   | Batch 1. ES contains typos ("Viper-Broser", "solicidado") and a doubled `.html.html` in the Debian 11 KDE link; left unchanged and not corrected. Quoted UI messages were translated from the Spanish text; the original English wording may differ. Screenshots contain Spanish text. |
+| `content/ES/VNote/20261208-VNote-solucita-cartera-kdewallet/VNote-pide-cartera-kdewallet.md`                                                         | `content/EN/VNote/20261208-VNote-Asks-for-kdewallet-Wallet/VNote-Asks-for-kdewallet-Wallet.md`                           | done   | Batch 1. Quoted UI messages were translated from the Spanish text; the original English wording may differ. Screenshots contain Spanish text.                                                                                                                                          |
+| `content/ES/LibreOffice/20261130-lanzar-LibreOffice-Draw-en-inglés-desde-la-terminal/libreoffice-en-inglés-comando.md`                               | `content/EN/LibreOffice/20261130-Launch-LibreOffice-Draw-in-English-from-Terminal/LibreOffice-Draw-in-English.md`        | done   | Batch 1. No issues found.                                                                                                                                                                                                                                                              |
+| `content/ES/PDF/20260916-Convertir-.md-a-.PDF-con-Weasyprint/resources/prueba-cajas-codigo.md`                                                       | —                                                                                                                        | draft  | Skipped (`draft: true`).                                                                                                                                                                                                                                                               |
+
+## Batch notes
+
+- Batch 1 (2026-12-23): translated the 5 newest pending entries. Remaining pending entries: 123 (excluding 1 draft and 7 translated entries).
+- Spanish screenshots were copied unchanged into the EN folders (they still show Spanish interface text); they were not edited.
+- No `content/ES/` file was changed except to add `alternate`.

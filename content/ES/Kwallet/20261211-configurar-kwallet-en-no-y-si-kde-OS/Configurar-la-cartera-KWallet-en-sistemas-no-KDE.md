@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - kde
+alternate: EN/KWallet/20261211-Configure-KWallet-in-Non-KDE-and-KDE-Systems/Configure-KWallet-in-Non-KDE-Systems
 ---
 # Cómo configurar la cartera KWallet y en Sistemas Operativos no KDE para usar KDE Apps como Viper Browser, etc, y también en KDE
 

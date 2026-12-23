@@ -4,6 +4,7 @@ tags:
   - ubuntu
   - linux
   - macos
+alternate: EN/Vectorcraft/20261211-Pink-Highlight-When-Opening-SVG-Vectorcraft-Missing-Fonts/Vectorcraft-Missing-Fonts
 ---
 # Cómo solucionar el resaltado rosado del texto al abrir archivos SVG en Vectorcraft por falta de fuentes tipográficas
 
