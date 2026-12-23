@@ -5,6 +5,7 @@ tags:
   - debian
   - ubuntu
   - linux
+alternate: EN/Warp/20261008-Install-Warp-on-Linux/Warp-Linux
 ---
 # Cómo instalar Warp Terminal en Linux desde el paquete `.deb` y dejarlo listo para usar
 

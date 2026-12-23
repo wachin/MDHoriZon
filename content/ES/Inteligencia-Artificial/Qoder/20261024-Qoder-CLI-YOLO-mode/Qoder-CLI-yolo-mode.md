@@ -4,6 +4,7 @@ tags:
   - linux
   - git
   - macos
+alternate: EN/Artificial-Intelligence/Qoder/20261024-Qoder-CLI-YOLO-Mode/Qoder-CLI-yolo-mode
 ---
 # Qoder CLI en Linux: cómo activar YOLO Mode y trabajar sin confirmaciones constantes
 

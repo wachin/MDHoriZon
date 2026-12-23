@@ -4,6 +4,7 @@ tags:
   - git
   - github
   - pdf
+alternate: EN/git/20261009-How-to-Create-and-Switch-Branches-in-Git/Create-Switch-Branch
 ---
 # Tutorial: Cómo crear y cambiar de rama con Git
 

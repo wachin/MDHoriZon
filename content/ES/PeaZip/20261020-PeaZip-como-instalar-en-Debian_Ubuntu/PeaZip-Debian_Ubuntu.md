@@ -5,6 +5,7 @@ tags:
   - debian
   - ubuntu
   - linux
+alternate: EN/PeaZip/20261020-PeaZip-How-to-Install-on-Debian_Ubuntu/PeaZip-Debian_Ubuntu
 ---
 # PeaZip en Linux: cómo descargar la versión correcta (y por qué los enlaces directos caducan)
 

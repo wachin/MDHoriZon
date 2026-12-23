@@ -4,6 +4,7 @@ tags:
   - python
   - github
   - gemini
+alternate: EN/Artificial-Intelligence/Google/20261006-Free-Google-API/API-Google
 ---
 ## Tutorial: Cómo crear una API Key gratuita (limitada) de Gemini con Google AI Studio
 

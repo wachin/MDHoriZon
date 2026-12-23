@@ -85,8 +85,6 @@ En la interfaz del programa:
 4. Introducimos la contraseña.
 5. Iniciamos sesión.
 
-[Activate your Remote Worker(s)](https://images.openai.com/static-rsc-4/5jlLUdAhfXLUf7at0sgOvrWLv8DqTbkgHUXNEMa08aWeXajB9rJ60YfyKkcDQoEAmwx75cUuFvN3GIyAhj_Umg_coVV-d-JEUcF3YuFzmveYjtbaAr-6RGjf_H-8aDdTvGMkrIRJlp58D2y6HeUkB3YKWVtiiA2OsuF0yRAKIhI?purpose=inline)
-
 ![imagen3.jpeg](images/imagen3.webp)
 
 [teamviewer.com](https://www.teamviewer.com/en/global/support/knowledge-base/teamviewer-classic/licensing/license-activation/activate-your-remote-worker-s/)
