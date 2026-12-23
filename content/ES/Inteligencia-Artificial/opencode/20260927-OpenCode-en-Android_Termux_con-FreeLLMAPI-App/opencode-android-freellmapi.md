@@ -5,6 +5,7 @@ tags:
   - npm
   - git
   - github
+alternate: EN/Artificial-Intelligence/opencode/20260927-OpenCode-on-Android_Termux_with-FreeLLMAPI-App/opencode-android-freellmapi
 ---
 # Cómo configurar OpenCode en Android/Termux con FreeLLMAPI App
 

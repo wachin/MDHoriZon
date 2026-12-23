@@ -5,6 +5,7 @@ tags:
   - linux
   - deb
   - github
+alternate: EN/Google-Chrome/20260924-How-to-Install-a-Web-Page-as-an-App-on-Linux/web-a-app
 ---
 # Cómo instalar una página web como aplicación en Linux con Google Chrome
 

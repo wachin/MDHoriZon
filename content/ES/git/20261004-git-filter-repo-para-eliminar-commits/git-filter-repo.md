@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - apt
   - python
+alternate: EN/git/20261004-git-filter-repo-to-remove-commits/git-filter-repo
 ---
 # Cómo limpiar archivos grandes del historial de Git con `git-filter-repo`
 

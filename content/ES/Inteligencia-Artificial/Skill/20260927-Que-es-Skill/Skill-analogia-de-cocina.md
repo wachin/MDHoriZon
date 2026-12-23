@@ -5,6 +5,7 @@ tags:
   - rust
   - token
   - pdf
+alternate: EN/Artificial-Intelligence/Skill/20260927-What-is-a-Skill/Skill-kitchen-analogy
 ---
 
 # Qué es un Skill, explicación con analogía de cocina
