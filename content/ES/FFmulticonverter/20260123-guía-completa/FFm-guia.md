@@ -8,6 +8,8 @@ tags:
 ---
 # Bienvenidos a este tutorial para instalar el convertidor de archivos que es mi preferido
 
+![](images/Portada.webp)
+
 ## Probado en:
 
 * MX Linux 19, 21, 32

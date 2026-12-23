@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo usar la API gratuita de xKiro con OpenCode
 
+![](images/Portada.webp)
+
 [xKiro](https://xkiro.com/) ofrece una API compatible con OpenAI que podemos utilizar en herramientas de programación como OpenCode.
 
 Esto resulta especialmente interesante si queremos experimentar con diferentes modelos de IA gratuitos desde OpenCode sin depender de un único proveedor.

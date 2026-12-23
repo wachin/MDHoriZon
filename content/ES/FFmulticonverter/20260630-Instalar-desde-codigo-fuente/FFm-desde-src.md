@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo instalar FFmulticonverter desde código fuente
 
+![](images/Portada.webp)
+
 Este tutorial es si alguien lo desea instalar desde código fuente puesto que así se puede instalar en una variedad más amplia de Linux, pero si lo quiere instalar desde paquete deb vea esta [entrada](https://facilitarelsoftwarelibre.blogspot.com/2020/10/como-instalar-ffmulticonverter-18-en-mx.html).
 
 FFmulticonverter permite convertir audios y videos a muchos formatos diferentes, e imágenes y documentos además de poderlo hacer con varios archivos pues se los puede cargar en una lista. Lo siguiente es para hacer funcionar FFmulticonverter 1.8 en Sistemas Operativos Linux

@@ -9,6 +9,8 @@ tags:
 
 # Manual para convertir PDF a Markdown en MX Linux 23 (Debian 12)
 
+![](images/Portada.webp)
+
 Usando los paquetes instalados (`pandoc`, `poppler-utils`, `python3-pypdf2`), puedes convertir un PDF a Markdown manualmente. La conversión extrae el texto del PDF y lo guarda como archivo Markdown (que es texto plano con posibles elementos de formato básico). Nota: Los PDFs con imágenes o layouts complejos no se convertirán perfectamente; solo se extrae el texto.
 
 #### Opción 1: Usando `pdftotext` (recomendado para simplicidad)

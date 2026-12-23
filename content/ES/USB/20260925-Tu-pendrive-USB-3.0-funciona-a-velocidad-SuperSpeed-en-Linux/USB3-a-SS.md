@@ -5,6 +5,8 @@ tags:
 ---
 # ¿Tu pendrive USB 3.0 realmente funciona a velocidad SuperSpeed en Linux? Cómo comprobarlo desde la terminal
 
+![](images/Portada.webp)
+
 Llevo en el mundo de GNU/Linux desde el año 2007 y, a pesar del tiempo y la experiencia, la tecnología siempre encuentra formas de darnos sorpresas sobre detalles que solemos dar por sentados.
 
 Hace poco conecté un pendrive USB 3.0 a un puerto USB 3.0 SS (SuperSpeed) de mi equipo y me surgió una duda razonable: **¿Realmente el sistema está negociando la velocidad a USB 3.0 o se quedó limitado a USB 2.0? Y más importante, ¿la velocidad real de lectura y escritura refleja lo que promete la etiqueta?**

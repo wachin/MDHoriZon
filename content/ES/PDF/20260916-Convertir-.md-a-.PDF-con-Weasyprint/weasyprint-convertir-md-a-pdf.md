@@ -8,6 +8,8 @@ tags:
 ---
 # Convertir Markdown a PDF con Pandoc y WeasyPrint en Linux y Termux
 
+![](images/Portada.webp)
+
 ## Introducción
 
 Este tutorial explica cómo convertir archivos Markdown (`.md`) en documentos PDF directamente desde la terminal, tanto en un **Linux de escritorio (probado en una distribución basada en Debian 13)** como en un **teléfono Android con Termux**.

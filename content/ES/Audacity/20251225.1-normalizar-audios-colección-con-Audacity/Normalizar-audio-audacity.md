@@ -5,6 +5,8 @@ tags:
 ---
 # 🎧 Cómo normalizar una colección de audios MP3 usando Audacity (método profesional)
 
+![](images/Portada.webp)
+
 Este tutorial te enseña cómo **igualar el volumen de muchos archivos de audio** (por ejemplo alabanzas, prédicas o música) sin perder calidad y sin distorsión.
 
 El objetivo es que todos los audios tengan **la misma percepción de volumen**, aunque hayan sido grabados en épocas y condiciones diferentes.

@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo subir archivos grandes a un repositorio Git usando Git LFS
 
+![](images/Portada.webp)
+
 Cuando trabajamos con Git, tarde o temprano podemos encontrarnos con archivos demasiado grandes para subirlos cómodamente a un repositorio remoto como GitHub.
 
 Por ejemplo, un proyecto puede necesitar almacenar:

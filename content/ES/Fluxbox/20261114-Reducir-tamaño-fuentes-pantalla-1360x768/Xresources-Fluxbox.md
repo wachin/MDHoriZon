@@ -6,6 +6,8 @@ tags:
 ---
 # Cómo reducir el tamaño de las fuentes en Fluxbox (ideal para pantallas 1360x768)
 
+![](images/Portada.webp)
+
 Si utilizas **Fluxbox** en monitores con resoluciones como **1360x768** o **1366x768**, es muy común notar que tanto los menús del gestor de ventanas como las letras de las aplicaciones se ven ligeramente grandes, restando espacio útil en pantalla.
 
 A diferencia de entornos de escritorio completos, Fluxbox no incluye un panel gráfico para escalar la interfaz. Sin embargo, podemos ajustar el tamaño global de todas las tipografías de forma limpia y permanente modificando el valor de **DPI** en el servidor gráfico X11 mediante el archivo `~/.Xresources`.

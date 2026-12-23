@@ -6,6 +6,8 @@ tags:
 ---
 # Hermes CLI: tutorial de uso
 
+![](images/Portada.webp)
+
 Para instalar hermes en Linux, macOS, Windows:
 
 https://hermes-agent.nousresearch.com/docs/getting-started/installation

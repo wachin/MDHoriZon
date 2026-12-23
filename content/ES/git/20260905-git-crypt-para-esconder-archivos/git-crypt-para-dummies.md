@@ -8,6 +8,8 @@ tags:
 ---
 # Git-Crypt para Dummies: Cómo Proteger Tus Archivos Sensibles en GitHub
 
+![](images/Portada.webp)
+
 > **Enemigo número 1:** Hackers que clonan repositorios privados.
 > **Tu arma secreta:** git-crypt (¡gratis y de código abierto!)
 

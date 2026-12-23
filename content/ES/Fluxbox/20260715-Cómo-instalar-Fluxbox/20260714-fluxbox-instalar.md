@@ -8,6 +8,8 @@ tags:
 ---
 # Tutorial: instalar y configurar Fluxbox en MX Linux 23 y MX Linux 25 usando los archivos reales del paquete
 
+![](images/Portada.webp)
+
 Fecha: 2026-07-14
 
 ## Objetivo y Requisitos

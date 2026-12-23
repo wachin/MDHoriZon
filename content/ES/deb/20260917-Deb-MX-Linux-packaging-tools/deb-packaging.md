@@ -7,6 +7,8 @@ tags:
 
 # Paquetes de desarrollo para paquetes deb en MX Linux
 
+![](images/Portada.webp)
+
 En MX Linux viene una herramdienta llamada `MX Install`, allí buscando la palabra:
 
 ```

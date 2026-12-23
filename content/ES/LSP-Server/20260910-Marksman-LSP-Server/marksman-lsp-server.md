@@ -8,6 +8,8 @@ tags:
 ---
 # Instalar Marksman LSP (binario precompilado, sin .NET SDK)
 
+![](images/Portada.webp)
+
 Marksman es un servidor LSP para Markdown con soporte de wiki-links, ideal para
 Zettelkasten y note-taking. Sus releases incluyen binarios autónomos (self-contained)
 que **no requieren** tener instalado .NET SDK ni runtime.

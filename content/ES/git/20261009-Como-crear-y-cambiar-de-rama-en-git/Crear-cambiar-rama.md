@@ -7,6 +7,8 @@ tags:
 ---
 # Tutorial: Cómo crear y cambiar de rama con Git
 
+![](images/Portada.webp)
+
 Este tutorial utiliza únicamente los comandos que hemos usado para guardar el logro de rendimiento de PDFAR en una rama de Git y publicarla en GitHub.
 
 ## 1. Comprobar la rama actual

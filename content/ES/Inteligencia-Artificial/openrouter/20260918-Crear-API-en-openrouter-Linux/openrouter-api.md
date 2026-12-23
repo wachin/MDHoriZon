@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo crear y usar tu API key de OpenRouter en Linux
 
+![](images/Portada.webp)
+
 Si te gusta vivir en la terminal, ya conoces el problema: cada agente de IA CLI (Claude Code, Aider, Codex CLI, OpenCode, Cline...) quiere su propia API key, su propio proveedor y su propio método de pago. Tu tarjeta termina repartida entre tres nubes y tus credenciales desperdigadas por media docena de archivos de configuración.
 
 **OpenRouter** resuelve esto con una idea simple: un único endpoint compatible con la API de OpenAI que da acceso a más de 300 modelos (GPT, Claude, Gemini, DeepSeek, MiniMax, Llama...) de más de 70 proveedores. Una sola key, una sola factura, y cambiar de modelo es editar una cadena de texto.

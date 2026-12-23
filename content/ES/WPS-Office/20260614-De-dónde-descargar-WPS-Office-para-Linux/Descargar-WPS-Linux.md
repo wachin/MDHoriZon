@@ -6,6 +6,8 @@ tags:
 ---
 # De dónde descargar WPS Office para Linux
 
+![](images/Portada.webp)
+
 En algún momento antes del 2024 estaba disponible WPS Office en la siguiente dirección de ubuntukylin:
 
 https://archive.ubuntukylin.com/software/pool/partner/

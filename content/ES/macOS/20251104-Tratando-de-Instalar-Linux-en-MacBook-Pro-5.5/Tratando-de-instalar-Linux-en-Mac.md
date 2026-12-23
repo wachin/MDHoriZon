@@ -8,6 +8,8 @@ tags:
 ---
 # Tratando de instalar Linux en un MacBook Pro 5.5
 
+![](images/Portada.webp)
+
 Estoy probando algunos Linux en una laptop: 
 
 ---

@@ -5,6 +5,8 @@ tags:
 ---
 # Cómo crear una silueta sólida sin huecos en Inkscape (solución definitiva)
 
+![](images/Portada.webp)
+
 Cuando trabajamos con logotipos o vectores complejos en Inkscape, a veces nos encontrarnos con este problema:
 
 👉 El diseño tiene **huecos internos** (como letras, brillos o recortes)

@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo instalar Warp Terminal en Linux desde el paquete `.deb` y dejarlo listo para usar
 
+![](images/Portada.webp)
+
 Si estás buscando un terminal moderno para Linux que combine la potencia de la línea de comandos con funciones de inteligencia artificial, **Warp** es una opción que vale la pena probar. En esta entrada te explico paso a paso cómo instalarlo desde el paquete `.deb` oficial, cómo iniciar sesión y cómo ajustar la interfaz para que no se vea gigante (un problema muy común en Linux, sobre todo en entornos X11).
 
 > **Nota:** Este tutorial está pensado para distribuciones basadas en Debian/Ubuntu y derivados, que son las que usan paquetes `.deb`. Si usas otra distro, consulta la sección de descargas de Warp para ver los formatos disponibles.

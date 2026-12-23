@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo pasar los commit desde github.com a salsa.debian.org
 
+![](images/Portada.webp)
+
 Tengo el siguiente problema, hace casi un año creé en salsa.debian.org el proyecto:
 
 https://salsa.debian.org/wachin/xinput-plus

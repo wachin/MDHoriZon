@@ -8,6 +8,8 @@ tags:
 ---
 # PeaZip en Linux: cómo descargar la versión correcta (y por qué los enlaces directos caducan)
 
+![](images/Portada.webp)
+
 PeaZip es un archivero libre y multiplataforma que destaca por su soporte para más de 200 formatos de archivo, su enfoque en la seguridad y su disponibilidad para Windows, macOS y Linux. Si eres usuario de Linux y has llegado hasta aquí buscando el archivo **AppImage** o el paquete **Portable Qt6**, es importante que entiendas un detalle clave: **los enlaces de descarga directa que apuntan a una versión concreta dejarán de funcionar cuando se publique la siguiente versión**.
 
 En esta entrada te explico qué enlaces son “temporales”, qué alternativas tienes disponibles y cómo asegurarte de descargar siempre la última versión desde las fuentes oficiales.

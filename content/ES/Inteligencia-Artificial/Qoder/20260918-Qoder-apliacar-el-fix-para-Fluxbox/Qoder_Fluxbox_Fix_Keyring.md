@@ -8,6 +8,8 @@ tags:
 ---
 # Qoder en Fluxbox: cómo aplicar el fix del keyring en MX Linux 23 XFCE (Debian 12)
 
+![](images/Portada.webp)
+
 Instalé Qoder IDE en MX Linux 23 (basado en Debian 12) y abre, pero como este está basado en VS Code: así como Cursor y Kiro, en estos últimos tuve que aplicar un fix:
 
 **Cursor no arranca, no funciona en Fluxbox en MX Linux 23 XFCE (Debian 12) - An OS keyring couldn't be identified for storing the encryption related data in your current desktop environment**  

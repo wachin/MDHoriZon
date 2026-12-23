@@ -7,6 +7,8 @@ tags:
 ---
 # Qoder CLI en Linux: cómo activar YOLO Mode y trabajar sin confirmaciones constantes
 
+![](images/Portada.webp)
+
 ## Introducción
 
 Quienes desarrollamos software con agentes de inteligencia artificial desde la terminal de Linux sabemos que las confirmaciones de permisos pueden interrumpir el flujo de trabajo. Cada vez que el agente necesita ejecutar un comando, modificar archivos o realizar determinadas operaciones, puede detenerse y solicitar autorización.

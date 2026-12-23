@@ -8,6 +8,8 @@ tags:
 ---
 Tutorial: Cómo instalar NVIDIA NGC CLI en Linux Debian, Ubuntu, AV Linux y MX Linux
 
+![](images/Portada.webp)
+
 Instalación comprobada en AV Linux MXe
  NGC CLI 4.36.6
 

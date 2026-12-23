@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo compilar MarkText para Android y enviar el APK a tu celular
 
+![](images/Portada.webp)
+
 Guía práctica, probada en **MX Linux 25 / Debian 13**, con **Android Studio instalado en `/opt/android-studio`** y un celular Android conectado por USB.
 
 Al final tendrás el APK instalado en el teléfono, con la función de **imágenes locales** (las que están en una carpeta `images/` junto a tu `.md`) funcionando.

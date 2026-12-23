@@ -5,6 +5,8 @@ tags:
 ---
 # Añadir reconocimiento al blog
 
+![](images/Portada.webp)
+
 Tengo un blog en blogger
 
 

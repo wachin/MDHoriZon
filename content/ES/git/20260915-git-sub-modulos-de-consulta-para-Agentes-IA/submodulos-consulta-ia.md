@@ -8,6 +8,8 @@ tags:
 ---
 # git sub-módulos de solo consulta para Agente de IA
 
+![](images/Portada.webp)
+
 Cuando estás desarrollando un programa asistido por un agente de IA (como
 Claude Code, Copilot, Cursor, opencode u otros), y además mantienes en el
 mismo repositorio una carpeta con **sub-módulos de GitHub que son únicamente

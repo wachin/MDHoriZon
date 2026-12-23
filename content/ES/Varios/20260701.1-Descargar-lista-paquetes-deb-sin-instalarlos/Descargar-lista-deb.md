@@ -6,6 +6,8 @@ tags:
 ---
 # Descargar lista de paquetes deb sin instalarlos
 
+![](images/Portada.webp)
+
 for pkg in $(apt-rdepends \
 cm-super-x11 "fonts-adf-*" \
 fonts-alee fonts-ancient-scripts fonts-atarismall \

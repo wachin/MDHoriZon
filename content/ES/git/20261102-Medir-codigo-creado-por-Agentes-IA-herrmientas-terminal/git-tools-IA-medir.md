@@ -11,6 +11,8 @@ tags:
 
 # Aauditar y medir el código creado por un Agente de IA en tu repositorio Git
 
+![](images/Portada.webp)
+
 Cuando utilizas un asistente de código o agente de IA trabajando de forma local en tu repositorio Git, es muy común que el proceso se detenga de golpe —por ejemplo, al agotarse los tokens de la API o la cuota de la sesión—, dejándote con un volumen de modificaciones masivo en tu directorio de trabajo.
 
 Para mantener el control estricto de tu proyecto, verificar la autoría y saber exactamente cuánto código se generó o modificó sin tener que revisar archivo por archivo de forma manual, disponemos de herramientas nativas muy potentes y de interfaces de terminal ligeras (TUI) totalmente integradas en distribuciones como Debian y MX Linux.

@@ -8,6 +8,8 @@ tags:
 ---
 # Git en Windows muestra advertencias sobre CRLF y LF: qué significa y cómo solucionarlo
 
+![](images/Portada.webp)
+
 ### ❓ El problema
 
 Estaba trabajando en mi repositorio de GitHub desde Windows 10 y, al intentar agregar archivos, Git me mostraba este mensaje:

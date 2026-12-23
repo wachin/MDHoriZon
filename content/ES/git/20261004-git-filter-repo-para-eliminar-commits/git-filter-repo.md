@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo limpiar archivos grandes del historial de Git con `git-filter-repo`
 
+![](images/Portada.webp)
+
 ## El problema
 
 Subiste accidentalmente `node_modules/`, binarios pesados, archivos de video, datasets o cualquier archivo grande a tu repositorio Git. Ahora:

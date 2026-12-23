@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo instalar Context7 y Exa MCP en Linux para usarlo con OpenCode
 
+![](images/Portada.webp)
+
 
 
 Si utilizas un agente de inteligencia artificial para programar, probablemente ya has visto el término **MCP** (Model Context Protocol). Al principio puede parecer otro concepto más relacionado con IA, pero en realidad es bastante sencillo:

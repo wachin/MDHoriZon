@@ -14,6 +14,8 @@ Puedes copiar y pegar este texto directamente en tu editor de Markdown para el b
 
 # Cómo instalar REA (Reverse Engineer Anything) y JADX para analizar APKs en Linux
 
+![](images/Portada.webp)
+
 **REA** (Reverse Engineer Anything) es una potente herramienta de ingeniería inversa que se integra con asistentes de IA (como DeepSeek Harness o Claude) para analizar todo tipo de archivos. Si tu objetivo es auditar o investigar una aplicación de Android (APK), REA necesita un motor especializado llamado **JADX**.
 
 En este tutorial, veremos cómo instalar REA en Linux y cómo configurar manualmente el motor JADX para que la IA pueda decompilar y analizar aplicaciones de Android paso a paso.

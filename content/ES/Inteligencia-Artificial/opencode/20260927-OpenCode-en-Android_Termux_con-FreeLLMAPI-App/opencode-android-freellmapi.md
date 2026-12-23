@@ -8,6 +8,8 @@ tags:
 ---
 # Cómo configurar OpenCode en Android/Termux con FreeLLMAPI App
 
+![](images/Portada.webp)
+
 Es posible convertir un teléfono Android en un pequeño entorno de desarrollo con inteligencia artificial utilizando **Termux**, **OpenCode** y **FreeLLMAPI App**.
 
 Una de las ventajas de esta combinación es que OpenCode puede trabajar directamente desde el teléfono, mientras que FreeLLMAPI App funciona como un servidor API compatible con OpenAI dentro de la red Wi-Fi. De esta manera, OpenCode puede enviar sus solicitudes a FreeLLMAPI, y FreeLLMAPI se encarga de enrutar las peticiones hacia los modelos disponibles.

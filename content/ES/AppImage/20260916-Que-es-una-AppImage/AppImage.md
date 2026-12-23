@@ -8,6 +8,8 @@ tags:
 ---
 # Qué es una AppImage y cómo usarla
 
+![](images/Portada.webp)
+
 **En una frase:** una AppImage es un programa de Linux metido en **un solo archivo**. No se instala: se ejecuta.
 
 Y para ejecutarla **no hace falta la terminal**: basta con marcarla como ejecutable desde el gestor de archivos y
