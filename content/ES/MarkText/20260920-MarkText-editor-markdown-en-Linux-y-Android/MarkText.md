@@ -5,6 +5,7 @@ tags:
   - debian
   - ubuntu
   - linux
+alternate: EN/MarkText/20260920-MarkText-Markdown-editor-on-Linux-and-Android/MarkText
 ---
 # MarkText editor de Markdown que en Linux va tan rápido como Obsidian (y que también vive en Android)
 

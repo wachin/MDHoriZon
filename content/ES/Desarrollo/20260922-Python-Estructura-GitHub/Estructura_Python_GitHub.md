@@ -5,6 +5,7 @@ tags:
   - python
   - github
   - pdf
+alternate: EN/Development/20260922-Python-Project-Structure-for-GitHub/Structure-Python-GitHub
 ---
 # Cómo estructurar un proyecto Python para GitHub sin perderte
 

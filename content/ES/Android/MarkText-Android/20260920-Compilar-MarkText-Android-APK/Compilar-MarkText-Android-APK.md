@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - nodejs
+alternate: EN/Android/MarkText-Android/20260920-Build-MarkText-Android-APK/Build-MarkText-Android-APK
 ---
 # Cómo compilar MarkText para Android y enviar el APK a tu celular
 
