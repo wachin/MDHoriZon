@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - thunar
+alternate: EN/FFmulticonverter/20260123-complete-guide/FFm-guide
 ---
 # Bienvenidos a este tutorial para instalar el convertidor de archivos que es mi preferido
 
