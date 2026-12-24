@@ -5,6 +5,7 @@ tags:
   - qt
   - python
   - nodejs
+alternate: EN/Artificial-Intelligence/Open-AI/20260520.1-How-to-Install-Codex-CLI-on-MX-Linux-23/Codex-CLI-MX-23-v2
 ---
 # Instalar Codex CLI en Linux (Guía actualizada 2026)
 

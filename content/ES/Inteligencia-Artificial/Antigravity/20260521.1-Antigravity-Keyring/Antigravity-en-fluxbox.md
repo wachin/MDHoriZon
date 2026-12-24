@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - kde
+alternate: EN/Artificial-Intelligence/Antigravity/20260521.1-Antigravity-Keyring/Antigravity-in-Fluxbox
 ---
 # Antigravity en Fluxbox: cómo aplicar el fix del keyring en MX Linux  
 

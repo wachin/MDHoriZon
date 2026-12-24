@@ -5,6 +5,7 @@ tags:
   - inkscape
   - youtube
   - blogger
+alternate: EN/Artificial-Intelligence/Graphic-Design/20260506.2-Damage-to-Vectors-by-AI/Damage-to-Vectors-by-AI
 ---
 # Descubrí un editor SVG online [https://svgmaker.io/editor](https://svgmaker.io/editor) que me ayudó a reparar SVG dañados por IA
 

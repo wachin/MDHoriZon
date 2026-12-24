@@ -5,6 +5,7 @@ tags:
   - kde
   - qt
   - fluxbox
+alternate: EN/Ksnip/20260513.2-Ksnip-How-to-Enable-Bookmarks-in-Open-Dialog-on-non-KDE/Ksnip-GTK-dialog-enabled
 ---
 ## Ksnip, cómo habilitar marcadores y búsqueda de archivos en el diálogo “Abrir”en escritorios no KDE ( XFCE, Fluxbox, etc)
 
