@@ -108,7 +108,7 @@ or:
 utilities-terminal
 ```
 
-![AVvXsEhNQ7_qw3kgaMe3lzwW4_i3kZkabuWCq3-MkDxJZlE8nwnNL0ouHB31lkqP6eR0Vde2T1ZSJSQdDqe47KMigv_y3Ah05MHz12M2h6k7hh6kg79BZDwIO7hD6P1zBJdcpQ6rSAB2okVOnYqU5Mxzc6B1UKKov_a0Y1yxLqR50u6QONr9UUCN6rn0c8CsXts=s1600-rw](Añadiendo%20Konsole%20clic%20derecho%20en%20Thunar_assets/DseJnw)
+![AVvXsEhNQ7_qw3kgaMe3lzwW4_i3kZkabuWCq3-MkDxJZlE8nwnNL0ouHB31lkqP6eR0Vde2T1ZSJSQdDqe47KMigv_y3Ah05MHz12M2h6k7hh6kg79BZDwIO7hD6P1zBJdcpQ6rSAB2okVOnYqU5Mxzc6B1UKKov_a0Y1yxLqR50u6QONr9UUCN6rn0c8CsXts=s1600-rw](images/Editar-la-accion.webp)
 
 
 ---
@@ -131,7 +131,7 @@ And we enable the option corresponding to:
 
 Then we save the action, click **OK**
 
-![AVvXsEjuDhWzGErMSjLQWtCXYI9YY-xxc63drbcmCacJKb_6d2f74N3A3j0MFCBINlDqerg8OKS3YQX1KEHRuOfT9SQDRoEb72s7YK_KntAuwtxXi4EI2lGOn6gxaFXeZ3Xq6MW9S4YTC9wlZZ8BO5WfKX71HhY476yNhY1enMjTK0yDb59d7E6pcML2cxjzdyo=s1600-rw](Añadiendo%20Konsole%20clic%20derecho%20en%20Thunar_assets/okoMqj)
+![AVvXsEjuDhWzGErMSjLQWtCXYI9YY-xxc63drbcmCacJKb_6d2f74N3A3j0MFCBINlDqerg8OKS3YQX1KEHRuOfT9SQDRoEb72s7YK_KntAuwtxXi4EI2lGOn6gxaFXeZ3Xq6MW9S4YTC9wlZZ8BO5WfKX71HhY476yNhY1enMjTK0yDb59d7E6pcML2cxjzdyo=s1600-rw](images/Condiciones-de-apariencia.webp)
 
 ---
 
