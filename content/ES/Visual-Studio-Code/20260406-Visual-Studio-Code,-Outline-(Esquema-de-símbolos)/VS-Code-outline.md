@@ -4,6 +4,7 @@ tags:
   - linux
   - python
   - html
+alternate: EN/Visual-Studio-Code/20260406-Visual-Studio-Code-Outline-Symbol-Outline/VS-Code-outline
 ---
 # Visual Studio Code “Outline” (Esquema de símbolos)
 

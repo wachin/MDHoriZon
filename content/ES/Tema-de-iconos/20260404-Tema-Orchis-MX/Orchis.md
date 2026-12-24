@@ -5,6 +5,7 @@ tags:
   - linux
   - xfce
   - apt
+alternate: EN/Icon-Theme/20260404-Orchis-Theme-MX/Orchis
 ---
 # Con el Tema de iconos Orchis en MX Linux 23 XFCE se pueden redimensionar mejor las esquinas de las ventanas porque aparece más rapido
 

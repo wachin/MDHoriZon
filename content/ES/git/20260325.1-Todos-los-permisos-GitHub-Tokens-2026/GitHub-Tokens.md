@@ -5,6 +5,7 @@ tags:
   - github
   - ssh
   - gpg
+alternate: EN/git/20260325.1-All-GitHub-Tokens-Permissions-2026/GitHub-Tokens
 ---
 
 # Todos los permisos de GitHub Token (Classic) - 2026

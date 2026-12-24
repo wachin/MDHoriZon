@@ -5,6 +5,7 @@ tags:
   - kde
   - fluxbox
   - gnome
+alternate: EN/Artificial-Intelligence/CodeGeeX/20260414.1-CodeGeeX-Extension-for-Visual-Studio-Code/CodeGeeX
 ---
 # Cómo instalar CodeGeeX en Visual Studio Code (Windows, Linux, MAC)
 
