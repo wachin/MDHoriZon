@@ -5,6 +5,7 @@ tags:
   - linux
   - pyqt
   - python
+alternate: EN/git/20260917.2-How-to-Add-Badges-to-Your-GitHub-Profile/Add-Badges-to-GitHub
 ---
 # Cómo agregar badges (insignias) a tu perfil de GitHub
 

@@ -5,6 +5,7 @@ tags:
   - npm
   - github
   - openai
+alternate: EN/Artificial-Intelligence/xkiro/20260917-How-to-Use-xKiro-Free-API-with-OpenCode/use-xkiro-api
 ---
 # Cómo usar la API gratuita de xKiro con OpenCode
 

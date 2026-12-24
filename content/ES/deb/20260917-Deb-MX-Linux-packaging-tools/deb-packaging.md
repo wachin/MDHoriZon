@@ -3,6 +3,7 @@ description: "En MX Linux viene una herramdienta llamada , allí buscando la pal
 tags:
   - mx-linux
   - linux
+alternate: EN/deb/20260917-Deb-MX-Linux-packaging-tools/deb-packaging
 ---
 
 # Paquetes de desarrollo para paquetes deb en MX Linux

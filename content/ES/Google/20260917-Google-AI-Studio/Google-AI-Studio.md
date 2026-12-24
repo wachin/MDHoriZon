@@ -5,6 +5,7 @@ tags:
   - css
   - javascript
   - youtube
+alternate: EN/Google/20260917-Google-AI-Studio/Google-AI-Studio
 ---
 # Google AI Studio: qué es, cómo funciona y por qué actualmente puede pedir un plan de pago
 
