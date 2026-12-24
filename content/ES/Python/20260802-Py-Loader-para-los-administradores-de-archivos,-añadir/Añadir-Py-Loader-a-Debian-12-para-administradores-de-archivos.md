@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - pyqt
+alternate: EN/Python/20260802-Py-Loader-for-File-Managers/Add-Py-Loader-to-Debian-12-for-File-Managers
 ---
 # Añadir el lanzador **Py-Loader** (Debian anteriores a 13)
 

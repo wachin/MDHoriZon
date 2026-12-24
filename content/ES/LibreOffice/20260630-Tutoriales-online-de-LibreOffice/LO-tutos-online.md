@@ -2,6 +2,7 @@
 description: "Los tutoriales de LibreOffice de The Document Foundation están en la siguiente dirección:"
 tags:
   - libreoffice
+alternate: EN/LibreOffice/20260630-Online-LibreOffice-Tutorials/LO-online-tutorials
 ---
 # Tutoriales online de LibreOffice
 

@@ -3,6 +3,7 @@ description: "for pkg in $(apt-rdepends cm-super-x11 \"fonts-adf-\" fonts-alee f
 tags:
   - ubuntu
   - apt
+alternate: EN/Miscellaneous/20260701.1-Download-Deb-Package-List-Without-Installing-Them/Download-deb-list
 ---
 # Descargar lista de paquetes deb sin instalarlos
 

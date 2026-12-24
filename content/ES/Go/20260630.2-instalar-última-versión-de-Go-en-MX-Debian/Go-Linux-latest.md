@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - apt
+alternate: EN/Go/20260630.2-Install-Latest-Go-Version-on-MX-Debian/Go-Linux-latest
 ---
 # Cómo instalar la última versión de Go (Golang) en MX Linux 23 (Debian 12)
 
