@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - apt
+alternate: EN/Markdown/20260425-Convert-PDF-to-Markdown-on-Linux/PDF-to-MD
 ---
 
 # Manual para convertir PDF a Markdown en MX Linux 23 (Debian 12)

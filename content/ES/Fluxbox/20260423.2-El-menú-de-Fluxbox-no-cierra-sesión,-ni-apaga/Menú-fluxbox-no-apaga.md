@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/Fluxbox/20260423.2-Fluxbox-Menu-Does-Not-Log-Out-or-Shut-Down/Fluxbox-menu-no-shutdown
 ---
 # Configuración de Apagado en Fluxbox para MX Linux 23 XFCE (SysVinit vs Systemd)
 

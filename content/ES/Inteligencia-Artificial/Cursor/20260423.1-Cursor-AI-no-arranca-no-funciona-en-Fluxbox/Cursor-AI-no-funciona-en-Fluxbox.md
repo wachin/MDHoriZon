@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - fluxbox
+alternate: EN/Artificial-Intelligence/Cursor/20260423.1-Cursor-AI-Does-Not-Start-Does-Not-Work-in-Fluxbox/Cursor-AI-not-working-in-Fluxbox
 ---
 # Cursor no arranca, no funciona en Fluxbox en MX Linux 23 XFCE
 

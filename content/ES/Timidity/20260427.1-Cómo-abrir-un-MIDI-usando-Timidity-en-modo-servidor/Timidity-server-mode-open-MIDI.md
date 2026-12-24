@@ -5,6 +5,7 @@ tags:
   - kernel
   - apt
   - github
+alternate: EN/Timidity/20260427.1-How-to-Open-a-MIDI-Using-Timidity-in-Server-Mode/Timidity-server-mode-open-MIDI
 ---
 # Usando Timidity en el modo servidor para abrir y escuchar un MIDI
 
