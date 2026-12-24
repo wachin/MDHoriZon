@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/Qt-Creator/20250116-How-to-Install-Qt-Creator-9-on-Debian-12-64-and-32-bit/Install-Qt-Creator-Linux
 ---
 # Como instalar Qt Creator 9 en Debian 12 de 64 y 32 bit
 
