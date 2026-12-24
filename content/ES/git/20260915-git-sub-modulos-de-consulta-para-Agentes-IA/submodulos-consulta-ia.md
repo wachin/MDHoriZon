@@ -5,6 +5,7 @@ tags:
   - qt
   - pyqt
   - thunar
+alternate: EN/git/20260915-git-read-only-submodules-for-AI-Agents/submodules-for-ai-agents
 ---
 # git sub-módulos de solo consulta para Agente de IA
 

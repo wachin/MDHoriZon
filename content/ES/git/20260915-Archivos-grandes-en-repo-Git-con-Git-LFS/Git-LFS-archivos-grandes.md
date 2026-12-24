@@ -5,6 +5,7 @@ tags:
   - github
   - pdf
   - css
+alternate: EN/git/20260915-Large-Files-in-Git-Repo-with-Git-LFS/Git-LFS-large-files
 ---
 # Cómo subir archivos grandes a un repositorio Git usando Git LFS
 

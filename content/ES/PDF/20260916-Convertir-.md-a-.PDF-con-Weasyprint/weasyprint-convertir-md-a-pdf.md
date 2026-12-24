@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - linux
   - apt
+alternate: EN/PDF/20260916-Convert-Markdown-to-PDF-with-WeasyPrint/Convert-Markdown-to-PDF-WeasyPrint
 ---
 # Convertir Markdown a PDF con Pandoc y WeasyPrint en Linux y Termux
 

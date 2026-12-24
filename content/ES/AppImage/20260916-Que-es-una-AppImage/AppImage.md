@@ -5,6 +5,7 @@ tags:
   - debian
   - ubuntu
   - linux
+alternate: EN/AppImage/20260916-What-is-an-AppImage/AppImage
 ---
 # Qué es una AppImage y cómo usarla
 
