@@ -5,6 +5,7 @@ tags:
   - python
   - github
   - markdown
+alternate: EN/LSP-Server/20260910-Marksman-LSP-Server/marksman-lsp-server
 ---
 # Instalar Marksman LSP (binario precompilado, sin .NET SDK)
 

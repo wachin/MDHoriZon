@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/Fonts/20260909-Install-UbuntuStudio-Font-Pack/UbuntuStudio-Font-Pack
 ---
 # UbuntuStudio Pack de Fuentes
 

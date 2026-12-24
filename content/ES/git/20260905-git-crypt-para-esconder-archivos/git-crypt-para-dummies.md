@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - linux
   - apt
+alternate: EN/git/20260905-git-crypt-to-hide-files/git-crypt-for-dummies
 ---
 # Git-Crypt para Dummies: Cómo Proteger Tus Archivos Sensibles en GitHub
 

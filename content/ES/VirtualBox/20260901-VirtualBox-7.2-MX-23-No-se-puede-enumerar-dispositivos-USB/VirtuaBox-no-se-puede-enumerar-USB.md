@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/VirtualBox/20260901-VirtualBox-7.2-MX-23-Cannot-Enumerate-USB-Devices/VirtualBox-cannot-enumerate-USB
 ---
 
 
