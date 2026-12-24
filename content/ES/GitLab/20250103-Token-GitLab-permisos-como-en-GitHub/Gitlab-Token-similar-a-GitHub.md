@@ -5,6 +5,7 @@ tags:
   - github
   - gitlab
   - token
+alternate: EN/GitLab/20250103-GitLab-Token-Permissions-Like-GitHub/GitLab-Token-Similar-to-GitHub
 ---
 
 # Cómo crear un token en GitLab con permisos similares a los de GitHub
