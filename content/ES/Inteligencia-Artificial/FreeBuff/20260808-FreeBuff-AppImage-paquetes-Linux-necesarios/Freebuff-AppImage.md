@@ -5,6 +5,7 @@ tags:
   - debian
   - ubuntu
   - linux
+alternate: EN/Artificial-Intelligence/FreeBuff/20260808-FreeBuff-AppImage-Required-Linux-Packages/Freebuff-AppImage
 ---
 # Freebuff AppImage paquetes esenciales de Linux para que funcione 
 

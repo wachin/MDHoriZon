@@ -5,6 +5,7 @@ tags:
   - linux
   - konsole
   - apt
+alternate: EN/AV-Linux/20260806-Konsole-Strange-Characters-in-AV-Linux-MXe/Konsole-Issues-in-AV-Linux-MXe
 ---
 # Solución: Konsole muestra «not directly running in terminology» y caracteres extraños en AV Linux MXe
 

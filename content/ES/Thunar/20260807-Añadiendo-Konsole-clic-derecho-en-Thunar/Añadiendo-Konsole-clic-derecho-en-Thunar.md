@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/Thunar/20260807-Adding-Konsole-Right-Click-in-Thunar/Adding-Konsole-Right-Click-in-Thunar
 ---
 # Cómo añadir «Abrir Konsole aquí» al menú de clic derecho de Thunar
 

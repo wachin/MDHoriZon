@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - av-linux
   - linux
+alternate: EN/AV-Linux/20260807-LightDM-Language-Fluxbox/AV-Linux-Does-Not-Change-Language
 ---
 # LightDM no cambia el idioma de AV Linux MXe 25 al iniciar sesión en Fluxbox
 

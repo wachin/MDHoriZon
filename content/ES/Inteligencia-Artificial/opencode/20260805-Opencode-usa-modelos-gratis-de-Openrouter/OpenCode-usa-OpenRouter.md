@@ -5,6 +5,7 @@ tags:
   - apt
   - deb
   - nodejs
+alternate: EN/Artificial-Intelligence/opencode/20260805-OpenCode-Uses-Free-OpenRouter-Models/OpenCode-Uses-OpenRouter
 ---
 # Cómo instalar OpenCode en Linux y Termux y usar modelos de IA gratis (para tareas pequeñas o medianas) con OpenRouter
 
