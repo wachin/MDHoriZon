@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - fluxbox
+alternate: EN/macOS/20251104-Trying-to-Install-Linux-on-MacBook-Pro-5.5/Trying-to-install-Linux-on-Mac
 ---
 # Tratando de instalar Linux en un MacBook Pro 5.5
 

@@ -3,6 +3,7 @@ description: "Si vienes de Windows, estás acostumbrado a programas como Bloc de
 tags:
   - linux
   - macos
+alternate: EN/nano/20250807-How-to-Use-Nano-on-Linux/How-to-use-Nano-on-Linux,-improved
 ---
 # Cómo usar Nano en Linux (Pensado para usuarios de Windows)
 

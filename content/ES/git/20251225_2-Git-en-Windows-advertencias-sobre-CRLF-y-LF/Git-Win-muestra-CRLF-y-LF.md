@@ -5,6 +5,7 @@ tags:
   - python
   - git
   - github
+alternate: EN/git/20251225_2-Git-on-Windows-warnings-about-CRLF-and-LF/Git-Win-shows-CRLF-and-LF
 ---
 # Git en Windows muestra advertencias sobre CRLF y LF: qué significa y cómo solucionarlo
 

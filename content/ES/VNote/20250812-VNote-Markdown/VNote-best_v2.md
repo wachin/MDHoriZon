@@ -5,6 +5,7 @@ tags:
   - debian
   - ubuntu
   - mx-linux
+alternate: EN/VNote/20250812-VNote-Markdown/VNote-best_v2
 ---
 # Cómo usar VNote el mejor editor de Markdown gratis, para mí, en Linux + klatexformula (fórmulas matemáticas y científicas) + Tutorial
 
