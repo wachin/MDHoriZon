@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - fluxbox
+alternate: EN/Artificial-Intelligence/Kiro/20260429.2-Kiro-Keyring/Apply-fixes-to-Kiro
 ---
 # Kiro en Fluxbox: cómo aplicar el fix del keyring en MX Linux 23 XFCE (Debian 12)
 

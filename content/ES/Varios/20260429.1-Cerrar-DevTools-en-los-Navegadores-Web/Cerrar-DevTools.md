@@ -3,6 +3,7 @@ description: "Estaba navegando en internet en Google Chrome en MX Linux 23, y al
 tags:
   - mx-linux
   - linux
+alternate: EN/Miscellaneous/20260429.1-Close-DevTools-in-Web-Browsers/Close-DevTools
 ---
 # Cómo cerrar la ventana de las herramientas de desarrollador en el Navegador Web Google Chrome, Chromium, Firefox y otros
 

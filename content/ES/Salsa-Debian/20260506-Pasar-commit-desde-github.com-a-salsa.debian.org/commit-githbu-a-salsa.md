@@ -5,6 +5,7 @@ tags:
   - kde
   - apt
   - git
+alternate: EN/Salsa-Debian/20260506-Move-commits-from-github.com-to-salsa.debian.org/commit-github-to-salsa
 ---
 # Cómo pasar los commit desde github.com a salsa.debian.org
 
