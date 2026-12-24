@@ -3,6 +3,7 @@ description: "Llevo bastante tiempo usando GitHub. Sé abrir un issue, sé revis
 tags:
   - github
   - markdown
+alternate: EN/git/20260919-GitHub-Discussions/GitHub-Discussions
 ---
 # GitHub Discussions, la función que llevaba años sin ver (y cómo activarla en tu repositorio)
 

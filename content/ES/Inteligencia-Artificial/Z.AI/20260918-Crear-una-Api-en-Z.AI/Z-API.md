@@ -4,6 +4,7 @@ tags:
   - linux
   - github
   - token
+alternate: EN/Artificial-Intelligence/Z.AI/20260918-Create-an-API-in-Z.AI/Z-API
 ---
 # Como crear una api en zhipu z ai
 

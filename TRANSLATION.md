@@ -18,6 +18,7 @@ Use these names consistently for program folders under `content/EN/`. Do not ren
 | FFmulticonverter        | FFmulticonverter        |
 | Firefox                 | Firefox                 |
 | Fluxbox                 | Fluxbox                 |
+| FreeLMMAPI              | FreeLLMAPI              |
 | Fuentes                 | Fonts                   |
 | Gimp                    | GIMP                    |
 | git                     | git                     |
@@ -40,12 +41,15 @@ Use these names consistently for program folders under `content/EN/`. Do not ren
 | macOS                   | macOS                   |
 | Markdown                | Markdown                |
 | MarkText                | MarkText                |
+| MCP                     | MCP                     |
 | Mermaid                 | Mermaid                 |
 | nano                    | nano                    |
 | node                    | node                    |
+| openrouter              | openrouter              |
 | PDF                     | PDF                     |
 | PeaZip                  | PeaZip                  |
 | Python                  | Python                  |
+| Qoder                   | Qoder                   |
 | Qt-Creator              | Qt-Creator              |
 | Salsa-Debian            | Salsa-Debian            |
 | TeamViewer              | TeamViewer              |
@@ -63,6 +67,7 @@ Use these names consistently for program folders under `content/EN/`. Do not ren
 | VNote                   | VNote                   |
 | Warp                    | Warp                    |
 | WPS-Office              | WPS-Office              |
+| Z.AI                    | Z.AI                    |
 
 ## Technical glossary
 
@@ -136,6 +141,11 @@ Status values: `done` (translated and verified), `pending`, `draft` (skipped).
 | `content/ES/node/20260920-Instalar-node-en-Linux/Instalar-node-en-Linux.md`                                                                          | `content/EN/node/20260920-Install-node-on-Linux/Install-node-on-Linux.md`                                                            | done   | Batch 6. Commands, outputs, paths, and URLs kept unchanged, including the remote Blogger image URL. The ES text is missing a period after `sudo apt install nodejs`; kept as-is.                                                                                                                                                                                                                           |
 | `content/ES/MarkText/20260920-MarkText-editor-markdown-en-Linux-y-Android/MarkText.md`                                                               | `content/EN/MarkText/20260920-MarkText-Markdown-editor-on-Linux-and-Android/MarkText.md`                                             | done   | Batch 6. MarkText menu labels translated to English names ("File → Open Folder", "Preferences → Theme", "Preferences → Keybindings"); the `~/Descargas` path in commands kept unchanged. No issues found.                                                                                                                                                                                                  |
 | `content/ES/Android/MarkText-Android/20260920-Compilar-MarkText-Android-APK/Compilar-MarkText-Android-APK.md`                                        | `content/EN/Android/MarkText-Android/20260920-Build-MarkText-Android-APK/Build-MarkText-Android-APK.md`                              | done   | Batch 6. Android/Gradle UI labels translated to English names ("Settings → About phone → Build number", "Developer options", "USB debugging", "Allow", "Use this folder", etc.); quoted dialogs were translated from the Spanish text, so the original English wording may differ. The shell message shown in ES as `Permiso denegado` is translated as "Permission denied"; Spanish paths kept unchanged. |
+| `content/ES/git/20260919-GitHub-Discussions/09-blog-github-discussions.md`                                                                           | `content/EN/git/20260919-GitHub-Discussions/GitHub-Discussions.md`                                                                   | done   | Batch 7. Markdown welcome template translated; GitHub UI labels kept as in the ES original. The "Publishing sheet" references `.png` filenames while the folder contains `.webp` files; left unchanged.                                                                                                                                                                                                    |
+| `content/ES/Inteligencia-Artificial/openrouter/20260918-Crear-API-en-openrouter-Linux/openrouter-api.md`                                             | `content/EN/Artificial-Intelligence/openrouter/20260918-Create-OpenRouter-API-on-Linux/OpenRouter-API.md`                            | done   | Batch 7. Commands, JSON, and placeholders kept unchanged, including the Spanish question inside the `curl` JSON and `mi-portatil-cli` / `sk-or-v1-tu-clave-aqui`; code comments translated.                                                                                                                                                                                                                |
+| `content/ES/Inteligencia-Artificial/Z.AI/20260918-Crear-una-Api-en-Z.AI/Z-API.md`                                                                    | `content/EN/Artificial-Intelligence/Z.AI/20260918-Create-an-API-in-Z.AI/Z-API.md`                                                    | done   | Batch 7. Commands and the Spanish `echo` messages inside the shell `if` kept unchanged; `TU_API_KEY_AQUI` kept unchanged.                                                                                                                                                                                                                                                                                  |
+| `content/ES/Inteligencia-Artificial/Qoder/20260918-Qoder-apliacar-el-fix-para-Fluxbox/Qoder_Fluxbox_Fix_Keyring.md`                                  | `content/EN/Artificial-Intelligence/Qoder/20260918-Qoder-Apply-the-Fix-for-Fluxbox/Qoder-Fluxbox-Keyring-Fix.md`                     | done   | Batch 7. Commands, `.desktop` file, and paths kept unchanged; code comments translated. The Fluxbox menu label "Qoder Corregido" translated as "Qoder Fixed". ES folder typo "apliacar" translated as "Apply".                                                                                                                                                                                             |
+| `content/ES/Inteligencia-Artificial/FreeLMMAPI/20260918-FreeLLMAPI/FreeLLMAPI.md`                                                                    | `content/EN/Artificial-Intelligence/FreeLLMAPI/20260918-FreeLLMAPI/FreeLLMAPI.md`                                                    | done   | Batch 7. Commands, paths, and placeholders (`TU_CLAVE_API_DE_FREELLMAPI`, `~/mi-proyecto`) kept unchanged; code comments translated. The ES program folder typo `FreeLMMAPI` is mapped to `FreeLLMAPI` in EN; the link title for the pricing reference was translated.                                                                                                                                     |
 | `content/ES/PDF/20260916-Convertir-.md-a-.PDF-con-Weasyprint/resources/prueba-cajas-codigo.md`                                                       | —                                                                                                                                    | draft  | Skipped (`draft: true`).                                                                                                                                                                                                                                                                                                                                                                                   |
 
 ## Batch notes
@@ -146,5 +156,6 @@ Status values: `done` (translated and verified), `pending`, `draft` (skipped).
 - Batch 4 (2026-12-23): translated the next 5 newest pending entries. Remaining pending entries: 108 (excluding 1 draft and 22 translated entries).
 - Batch 5 (2026-12-23): translated the next 5 newest pending entries. Remaining pending entries: 103 (excluding 1 draft and 27 translated entries).
 - Batch 6 (2026-12-23): translated the next 5 newest pending entries. Remaining pending entries: 98 (excluding 1 draft and 32 translated entries).
+- Batch 7 (2026-12-23): translated the next 5 newest pending entries. Remaining pending entries: 93 (excluding 1 draft and 37 translated entries).
 - Spanish screenshots were copied unchanged into the EN folders (they still show Spanish interface text); they were not edited.
 - No `content/ES/` file was changed except to add `alternate`, except for the explicit corrections of 2026-12-23 in the Vectorcraft and KWallet entries listed above.

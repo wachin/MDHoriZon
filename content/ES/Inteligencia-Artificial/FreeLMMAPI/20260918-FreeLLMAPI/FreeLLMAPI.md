@@ -5,6 +5,7 @@ tags:
   - linux
   - github
   - token
+alternate: EN/Artificial-Intelligence/FreeLLMAPI/20260918-FreeLLMAPI/FreeLLMAPI
 ---
 # Cómo usar FreeLLMAPI gratis con OpenCode en Linux
 

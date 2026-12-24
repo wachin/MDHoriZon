@@ -5,6 +5,7 @@ tags:
   - systemd
   - git
   - github
+alternate: EN/Artificial-Intelligence/openrouter/20260918-Create-OpenRouter-API-on-Linux/OpenRouter-API
 ---
 # Cómo crear y usar tu API key de OpenRouter en Linux
 

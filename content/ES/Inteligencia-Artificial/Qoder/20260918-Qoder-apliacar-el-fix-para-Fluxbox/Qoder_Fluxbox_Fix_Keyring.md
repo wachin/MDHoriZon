@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - fluxbox
+alternate: EN/Artificial-Intelligence/Qoder/20260918-Qoder-Apply-the-Fix-for-Fluxbox/Qoder-Fluxbox-Keyring-Fix
 ---
 # Qoder en Fluxbox: cómo aplicar el fix del keyring en MX Linux 23 XFCE (Debian 12)
 
