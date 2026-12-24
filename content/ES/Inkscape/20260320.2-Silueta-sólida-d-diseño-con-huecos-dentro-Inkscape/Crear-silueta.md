@@ -2,6 +2,7 @@
 description: "Cuando trabajamos con logotipos o vectores complejos en Inkscape, a veces nos encontrarnos con este problema:"
 tags:
   - inkscape
+alternate: EN/Inkscape/20260320.2-Solid-Silhouette-Without-Holes-in-Inkscape/Create-silhouette
 ---
 # Cómo crear una silueta sólida sin huecos en Inkscape (solución definitiva)
 

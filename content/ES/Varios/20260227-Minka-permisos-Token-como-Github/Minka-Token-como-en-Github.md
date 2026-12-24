@@ -5,6 +5,7 @@ tags:
   - github
   - gitlab
   - token
+alternate: EN/Miscellaneous/20260227-Minka-Token-Permissions-Like-GitHub/Minka-Token-like-GitHub
 ---
 # Cómo usar Minka (Repositorio Nacional de Software Público) igual que GitHub
 

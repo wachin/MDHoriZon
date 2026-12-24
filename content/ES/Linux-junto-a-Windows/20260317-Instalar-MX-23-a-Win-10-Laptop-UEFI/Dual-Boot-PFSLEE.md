@@ -5,6 +5,7 @@ tags:
   - linux
   - grub
   - github
+alternate: EN/Linux-next-to-Windows/20260317-Install-MX-23-Alongside-Win-10-Laptop-UEFI/Dual-Boot-PFSLEE
 ---
 
 # 🐧 Instalar MX Linux 23 junto a Windows 10 (Dual Boot) UEFI | Guía completa paso a paso
