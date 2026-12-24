@@ -2,6 +2,7 @@
 description: "Aquí tengo una canción (muy conocida) con acordes:"
 tags:
   - libreoffice
+alternate: EN/LibreOffice/20260423-Writer-Macro-to-Format-Chord-Song-Text-Colored-Titles/Writer-Macro-Format-Chord-Song-Text
 ---
 
 # LibreOffice Writer Macro para formatear texto de canciones con acordes con corchetes, títulos a color

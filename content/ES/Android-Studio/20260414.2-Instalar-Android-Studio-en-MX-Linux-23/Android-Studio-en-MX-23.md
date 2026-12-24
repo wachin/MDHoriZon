@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - av-linux
+alternate: EN/Android-Studio/20260414.2-Install-Android-Studio-on-MX-Linux-23/Android-Studio-on-MX-23
 ---
 # Cómo instalar Android Studio en MX Linux - Guía paso a paso
 

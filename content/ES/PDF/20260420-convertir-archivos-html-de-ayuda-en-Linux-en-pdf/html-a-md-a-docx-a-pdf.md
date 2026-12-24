@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - linux
   - qt
+alternate: EN/PDF/20260420-Convert-HTML-Help-Files-on-Linux-to-PDF/html-to-md-to-docx-to-pdf
 ---
 
 # Convertir ayuda de programas HTML a MD y luego a DOCX y a PDF

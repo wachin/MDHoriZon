@@ -5,6 +5,7 @@ tags:
   - pyqt
   - python
   - github
+alternate: EN/Artificial-Intelligence/Open-AI/20260422.3-Install-Codex-in-VS-Code-on-Win-Linux-MAC/CODEX-in-VS-Code
 ---
 # Guía Completa: Cómo instalar y usar Codex de OpenAI (Windows, Linux y macOS)
 
