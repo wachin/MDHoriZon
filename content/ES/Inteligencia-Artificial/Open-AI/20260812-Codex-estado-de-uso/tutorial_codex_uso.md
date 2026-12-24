@@ -3,6 +3,7 @@ description: "A veces Codex CLI muestra un aviso como este:"
 tags:
   - pyqt
   - chatgpt
+alternate: EN/Artificial-Intelligence/Open-AI/20260812-Codex-Usage-Status/codex-usage-tutorial
 ---
 # Cómo revisar el consumo de Codex CLI en ChatGPT Plus
 

@@ -2,6 +2,7 @@
 description: "Me sucedió que llegó un momento en el que ya no podía añadir ningún archivo a un chat de ChatGPT para hacer preguntas."
 tags:
   - chatgpt
+alternate: EN/Artificial-Intelligence/Open-AI/20260825-How-to-Delete-Files-from-the-ChatGPT-Library/Delete-Files-Correctly
 ---
 # Cómo borrar los archivos de la biblioteca de ChatGPT cuando se llena
 

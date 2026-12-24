@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - apt
+alternate: EN/Artificial-Intelligence/FreeBuff/20260808.1-How-to-Install-FreeBuff-CLI-on-Linux/00-freebuff-chatgpt-installation
 ---
 # Cómo instalar Freebuff en MX Linux, Debian y derivados
 
