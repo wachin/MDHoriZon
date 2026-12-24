@@ -5,6 +5,7 @@ tags:
   - debian
   - linux
   - qt
+alternate: EN/Icons/20260622.1-Best-Free-Icon-Packs-for-PyQt6-Apps/icons-for-dev-apps
 ---
 # Los 3 Mejores Packs de Iconos Gratuitos para Aplicaciones PyQt6 en Linux, Windows y macOS
 

@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/FFmulticonverter/20260630-Install-from-Source-Code/FFm-from-source
 ---
 # Cómo instalar FFmulticonverter desde código fuente
 

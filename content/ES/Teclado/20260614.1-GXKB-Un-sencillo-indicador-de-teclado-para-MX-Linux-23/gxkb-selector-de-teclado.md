@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - fluxbox
+alternate: EN/Keyboard/20260614.1-GXKB-Simple-Keyboard-Indicator-for-MX-Linux-23/gxkb-keyboard-selector
 ---
 # GXKB: Un sencillo indicador de teclado para MX Linux 23
 

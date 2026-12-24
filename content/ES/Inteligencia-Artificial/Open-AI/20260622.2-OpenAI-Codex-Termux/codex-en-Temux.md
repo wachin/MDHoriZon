@@ -5,6 +5,7 @@ tags:
   - nodejs
   - npm
   - git
+alternate: EN/Artificial-Intelligence/Open-AI/20260622.2-OpenAI-Codex-Termux/codex-in-Termux
 ---
 # Cómo instalar OpenAI Codex en Termux (Android) con soporte MCP Filesystem
 

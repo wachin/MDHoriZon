@@ -5,6 +5,7 @@ tags:
   - pyqt
   - python
   - git
+alternate: EN/git/20260623.1-Git-Submodule/Add-a-git-submodule
 ---
 # Cómo añadir un repositorio Git como submódulo dentro de otro proyecto
 
