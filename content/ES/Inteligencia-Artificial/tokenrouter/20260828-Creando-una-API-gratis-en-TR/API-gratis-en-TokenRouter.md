@@ -5,6 +5,7 @@ tags:
   - pyqt
   - apt
   - github
+alternate: EN/Artificial-Intelligence/tokenrouter/20260828-Create-a-Free-API-in-TR/Free-API-in-TokenRouter
 ---
 # Cómo usar la API gratuita de TokenRouter en Qwen Code para Linux
 

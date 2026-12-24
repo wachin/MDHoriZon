@@ -5,6 +5,7 @@ tags:
   - qt
   - pyqt
   - nodejs
+alternate: EN/Artificial-Intelligence/MCP/20260901-Install-Context7-MCP-on-Linux-for-Qwen-Code/Context7-MCP-QwenCode
 ---
 # Cómo instalar Context7 MCP en Linux para usarlo con Qwen Code
 

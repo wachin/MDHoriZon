@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - linux
   - kernel
+alternate: EN/Artificial-Intelligence/DeepSeek/20260831-DeepSeek-Harness/DeepSeek-Harness-Linux-Free-Paid-API
 ---
 # Manual: Instalar DeepSeek Harness en Linux (Debian/Ubuntu) y configurar modelos gratis y de pago
 
