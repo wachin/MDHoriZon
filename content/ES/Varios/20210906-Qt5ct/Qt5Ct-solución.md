@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/Miscellaneous/20210906-Qt5ct/Qt5Ct-solution
 ---
 # Qt5ct no configura mis aplicaciones Qt5 de KDE ejem el Administrador de Archivos Dolphin, Kdenlive, Kate, Ksnip, etc
 

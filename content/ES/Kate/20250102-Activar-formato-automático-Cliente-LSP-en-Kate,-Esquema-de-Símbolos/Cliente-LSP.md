@@ -5,6 +5,7 @@ tags:
   - kde
   - apt
   - python
+alternate: EN/Kate/20250102-Enable-Automatic-Formatting-or-Autocomplete-with-LSP-Client-python3-pylsp-in-Kate/LSP-Client
 ---
 # Habilitar formato automático o autocompletado con Cliente LSP (python3-pylsp) en Kate ("Esquema de Símbolos" python y otros lenguajes) 
 

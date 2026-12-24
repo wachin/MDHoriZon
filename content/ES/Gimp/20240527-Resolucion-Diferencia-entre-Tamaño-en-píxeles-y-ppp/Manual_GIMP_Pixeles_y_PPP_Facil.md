@@ -4,6 +4,7 @@ tags:
   - linux
   - gimp
   - youtube
+alternate: EN/GIMP/20240527-Resolution-Difference-Between-Pixel-Size-and-ppp/Manual_GIMP_Pixels_and_PPP_Easy
 ---
 # 📘 Guía Didáctica: Píxeles vs Resolución (PPP/PPI) en GIMP
 

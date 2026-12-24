@@ -5,6 +5,7 @@ tags:
   - git
   - github
   - token
+alternate: EN/git/20201227-Make-Git-Not-Ask-for-the-Token/Git-no-ask-Token
 ---
 
 # Hacer que git no pregunte por el token Classic en el almacenamiento de credenciales

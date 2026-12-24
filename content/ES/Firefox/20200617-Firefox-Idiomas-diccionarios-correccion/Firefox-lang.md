@@ -5,6 +5,7 @@ tags:
   - linux
   - apt
   - html
+alternate: EN/Firefox/20200617-Firefox-Languages-Dictionaries-Spellcheck/Firefox-lang
 ---
 
 # Firefox, Firefox-ESR Idiomas interfaz & correctores ortográficos - antiX, MX Linux
