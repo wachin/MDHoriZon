@@ -2,6 +2,7 @@
 description: "Necesitaba crear una imagen de 128 x 128 px en gimp con transparencia, estos son los pasos"
 tags:
   - gimp
+alternate: EN/GIMP/20260225-How-to-Create-a-Transparent-Image/Transparent-image
 ---
 
 # Cómo crear una imagen con transparencia en Gimp
