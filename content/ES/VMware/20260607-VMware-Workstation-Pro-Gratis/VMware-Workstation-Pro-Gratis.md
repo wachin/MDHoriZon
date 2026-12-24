@@ -5,6 +5,7 @@ tags:
   - mx-linux
   - linux
   - kernel
+alternate: EN/VMware/20260607-VMware-Workstation-Pro-Free/VMware-Workstation-Pro-Free
 ---
 # VMware Workstation Pro gratis para Linux, Windows, desde access.broadcom.com
 

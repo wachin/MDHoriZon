@@ -5,6 +5,7 @@ tags:
   - linux
   - fluxbox
   - gnome
+alternate: EN/Artificial-Intelligence/Trae/20260521.3-TRAE-in-Fluxbox-How-to-Apply-the-Keyring-Fix-on-MX-Linux-23/TRAE-Fluxbox-Fix-MX-23
 ---
 # TRAE en Fluxbox: cómo aplicar el fix del keyring en MX Linux
 

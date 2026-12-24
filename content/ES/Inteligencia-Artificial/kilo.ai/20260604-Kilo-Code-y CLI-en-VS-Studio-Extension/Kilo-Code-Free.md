@@ -5,6 +5,7 @@ tags:
   - pyqt
   - nodejs
   - npm
+alternate: EN/Artificial-Intelligence/kilo.ai/20260604-Kilo-Code-and-CLI-in-VS-Code-Extension/Kilo-Code-Free
 ---
 # Cómo usar Kilo Code gratis en Visual Studio Code y desde la terminal (Qwen Code Free y otras)
 

@@ -3,6 +3,7 @@ description: "Si trabajas con canciones cristianas, cancioneros, archivos de aco
 tags:
   - libreoffice
   - html
+alternate: EN/LibreOffice/20260612-Writer-Convert-Section-Titles-from-Uppercase-to-Brackets/Uppercase-to-Brackets
 ---
 
 # Macro para LibreOffice Writer que convierte automáticamente los títulos de secciones en canciones con acordes
