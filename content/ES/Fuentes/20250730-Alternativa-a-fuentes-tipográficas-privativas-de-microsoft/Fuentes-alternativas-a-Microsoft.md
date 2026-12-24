@@ -5,6 +5,7 @@ tags:
   - ubuntu
   - mx-linux
   - linux
+alternate: EN/Fonts/20250730-Alternative-to-Microsoft-Proprietary-Fonts/Alternative-fonts-to-Microsoft
 ---
 ## Instalación de las fuentes libres desde repositorios Linux (Debian/MX Linux/Ubuntu, etc)
 
