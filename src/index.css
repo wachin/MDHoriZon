@@ -966,3 +966,36 @@ mark {
   color: var(--border-color);
   font-weight: 400;
 }
+
+/* Phase 25: the article's tags in the right-hand panel on wide screens, under the article when
+   there is no right column. Below 84 rem the third column does not exist. */
+.tag-sidebar {
+  display: none;
+}
+
+.article-tags {
+  margin-block-start: 1.5rem;
+}
+
+.tag-sidebar-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 84rem) {
+  .article-tags {
+    display: none;
+  }
+
+  .tag-sidebar {
+    display: block;
+    position: sticky;
+    inset-block-start: 1rem;
+    justify-self: end;
+    inline-size: 15rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}

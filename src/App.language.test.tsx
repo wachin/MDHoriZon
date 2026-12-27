@@ -97,6 +97,32 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     expect(switchLinks().EN).toBe('/en/')
   })
 
+  it('an article shows its tags, linking to the tag search of its language', () => {
+    go('/es/appimage/20260916-que-es-una-appimage/appimage/')
+
+    const tags = [...document.querySelectorAll('.tag-sidebar .tag-chip')]
+
+    expect(tags.length).toBeGreaterThan(0)
+    expect(
+      tags.every((tag) =>
+        (tag.getAttribute('href') ?? '').startsWith('/es/search/'),
+      ),
+    ).toBe(true)
+  })
+
+  it('the English article shows its tags linking to the English search', () => {
+    go('/en/appimage/20260916-what-is-an-appimage/appimage/')
+
+    const tags = [...document.querySelectorAll('.tag-sidebar .tag-chip')]
+
+    expect(tags.length).toBeGreaterThan(0)
+    expect(
+      tags.every((tag) =>
+        (tag.getAttribute('href') ?? '').startsWith('/en/search/'),
+      ),
+    ).toBe(true)
+  })
+
   it('the site name links to the active home and the selector marks the active language', () => {
     go('/en/')
 
