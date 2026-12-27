@@ -891,11 +891,11 @@ mark {
   min-block-size: 6rem;
 }
 
-/* Small screens: 3 per row; medium: 4 and 5; large monitors as many as fit (the sidebar takes its
-   17 rem first). */
+/* Small screens: 3 per row; medium: 4; from the sidebar breakpoint on, as many 13 rem cards as fit:
+   4 at 1360 px, 6 at 1920, more on a larger monitor. */
 .index-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 48rem) {
@@ -904,15 +904,9 @@ mark {
   }
 }
 
-@media (min-width: 56rem) {
-  .index-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
 @media (min-width: 64rem) {
   .index-grid {
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   }
 }
 
