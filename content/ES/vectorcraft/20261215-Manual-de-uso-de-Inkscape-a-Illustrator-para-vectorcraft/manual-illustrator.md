@@ -1,14 +1,14 @@
 ---
-description: "Este manual amplía la guía anterior hasta el **nivel avanzado**, cubriendo de forma sistemática las herramientas, técnicas y flujos de trabajo de **Inkscape** y cómo resolverlos en **Adobe Illustrator** para la misma necesidad."
+description: "Este manual cubre de forma sistemática las herramientas, técnicas y flujos de trabajo de **Inkscape** y cómo resolverlos en **Adobe Illustrator** para la misma necesidad para así poderlas usar en VectorCraft."
 tags:
-  - ubuntu
-  - linux
-  - macos
+  - illustrator
+  - inkscape
+  - vectorcraft
 alternate: EN/Vectorcraft/20261215-Inkscape-to-Illustrator-Manual-To-Vectorcraft/Inkscape-to-Illustrator-Manual
 ---
-# Manual maestro: De Inkscape a Adobe Illustrator (Básico, Intermedio y Avanzado)
+# Manual maestro: De Inkscape a Adobe Illustrator (Básico, Intermedio y Avanzado) para aprender VectorCraft
 
-Este manual amplía la guía anterior hasta el **nivel avanzado**, cubriendo de forma sistemática las herramientas, técnicas y flujos de trabajo de **Inkscape** y cómo resolverlos en **Adobe Illustrator** para la misma necesidad.
+Este manual cubre de forma sistemática las herramientas, técnicas y flujos de trabajo de **Inkscape** y cómo resolverlos en **Adobe Illustrator** para la misma necesidad para así poderlas usar en VectorCraft.
 
 ![](images/licensed-image.webp)
 ---
