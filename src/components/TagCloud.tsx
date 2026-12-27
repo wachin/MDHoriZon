@@ -40,7 +40,7 @@ export function TagCloud({
             className="tag-chip"
             href={`${languageSearchPath(language, base)}?q=${encodeURIComponent(tag)}`}
           >
-            {tag} <span className="index-group-count">{tagged.length}</span>
+            {tag} <span className="index-group-count">({tagged.length})</span>
           </AppLink>
         ))}
       </p>

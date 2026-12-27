@@ -25,7 +25,7 @@ describe('the tag cloud', () => {
       '/MDHoriZon/en/search/?q=linux',
       '/MDHoriZon/en/search/?q=gimp',
     ])
-    expect(chips[0].textContent).toContain('2')
+    expect(chips[0].textContent).toContain('(2)')
   })
 
   it('uses the active language', () => {
