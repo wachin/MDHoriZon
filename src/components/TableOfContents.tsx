@@ -1,4 +1,5 @@
 import { buildHeadingTree } from '../core/navigation/headings'
+import { useText } from '../i18n/context'
 import type { ArticleHeading, HeadingTree } from '../core/navigation/headings'
 
 export type TableOfContentsProps = {
@@ -17,13 +18,15 @@ export type TableOfContentsProps = {
  * JavaScript scrolling is involved, which is also why it keeps working in an older WebView.
  */
 export function TableOfContents({ headings }: TableOfContentsProps) {
+  const t = useText()
+
   // A "contents" list of one entry is noise, and of none is a broken control.
   if (headings.length < 2) return null
 
   return (
-    <nav className="markdown-toc" aria-label="Table of contents">
+    <nav className="markdown-toc" aria-label={t('tableOfContents')}>
       <details>
-        <summary>Contents</summary>
+        <summary>{t('contents')}</summary>
         <HeadingList nodes={buildHeadingTree(headings)} />
       </details>
     </nav>

@@ -39,9 +39,9 @@ describe('App', { timeout: 30_000 }, () => {
     render(<App />)
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Articles' }),
+      screen.getByRole('heading', { level: 1, name: 'Artículos' }),
     ).toBeDefined()
-    expect(screen.getByText(/newest first/)).toBeDefined()
+    expect(screen.getByText(/más recientes primero/)).toBeDefined()
     expect(document.querySelectorAll('.index-card')).toHaveLength(50)
     expect(screen.getAllByRole('link').length).toBeGreaterThan(50)
   })
@@ -89,7 +89,7 @@ describe('App', { timeout: 30_000 }, () => {
       screen.getByRole('heading', { level: 1, name: /Qué es una AppImage/ }),
     ).toBeDefined()
     expect(
-      screen.queryByRole('heading', { level: 1, name: 'Articles' }),
+      screen.queryByRole('heading', { level: 1, name: 'Artículos' }),
     ).toBeNull()
   })
 
@@ -97,7 +97,7 @@ describe('App', { timeout: 30_000 }, () => {
     window.history.replaceState(null, '', APPIMAGE)
     render(<App />)
 
-    const nav = await screen.findByRole('navigation', { name: 'Headings' })
+    const nav = await screen.findByRole('navigation', { name: 'Encabezados' })
 
     expect(nav.querySelectorAll('a').length).toBeGreaterThan(2)
   })
@@ -106,7 +106,7 @@ describe('App', { timeout: 30_000 }, () => {
     render(<App />)
 
     expect(
-      screen.getByRole('button', { name: /switch to (?:dark|light) theme/i }),
+      screen.getByRole('button', { name: /cambiar a tema (?:oscuro|claro)/i }),
     ).toBeDefined()
   })
 
@@ -115,14 +115,14 @@ describe('App', { timeout: 30_000 }, () => {
     render(<App />)
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Page not found' }),
+      screen.getByRole('heading', { level: 1, name: 'Página no encontrada' }),
     ).toBeDefined()
 
-    fireEvent.click(screen.getByRole('link', { name: 'Back to the index' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Volver al índice' }))
 
-    expect(window.location.pathname).toBe('/')
+    expect(window.location.pathname).toBe('/es/')
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Articles' }),
+      screen.getByRole('heading', { level: 1, name: 'Artículos' }),
     ).toBeDefined()
   })
 
@@ -133,14 +133,14 @@ describe('App', { timeout: 30_000 }, () => {
     go('/')
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Articles' }),
+      screen.getByRole('heading', { level: 1, name: 'Artículos' }),
     ).toBeDefined()
   })
 
   it('offers a skip link and keeps the site header outside the main landmark', () => {
     render(<App />)
 
-    const skip = screen.getByRole('link', { name: 'Skip to content' })
+    const skip = screen.getByRole('link', { name: 'Saltar al contenido' })
     expect(skip.getAttribute('href')).toBe('#main-content')
 
     const main = screen.getByRole('main')

@@ -74,6 +74,7 @@ not part of this release.
 - **Accessibility (Phase 15)** — skip link and landmarks, global focus ring, reduced-motion support, an `h1` on every page; audited with the browser's accessibility tree (no interactive control without a name) and tests.
 - **Cross-platform matrix (Phase 16, web columns)** — `scripts/validate-matrix.mjs` runs the built site in headless Chromium and validates Desktop Web, Mobile Web and Offline (Markdown, GFM, tables, wide tables, code, copy button, images, themes, navigation, security, no overflow). Android/iOS wait for Phases 18–20.
 - **Home page (Phase 23)** — newest first, 50-entry responsive mosaic with "See more…", right sidebar with an AdSense unit (slot configured by `VITE_ADSENSE_SLOT`) and a tag cloud (45 tags then "See more…").
+- **Language separation (Phase 24)** — `/es/` and `/en/` homes and article sets, language from the URL, es/en interface dictionary and dates, ES | EN selector (to the translation via `alternate`, else the other home), search and every list filtered by active language; `/` stays Spanish with canonical `/es/`, root out of the sitemap.
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
 (offline library) are next; see `ROADMAP.md`.

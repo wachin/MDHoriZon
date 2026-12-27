@@ -13,6 +13,8 @@ import { RelatedArticles } from './RelatedArticles'
 import { ArticlePager } from './ArticlePager'
 import { relatedCards } from './relatedCards'
 import { useReadingState } from './useReadingState'
+import { useLanguage, useText } from '../i18n/context'
+import { formatDate } from '../i18n/date'
 import {
   positionOf,
   rememberPosition,
@@ -45,6 +47,8 @@ export function ArticleView({
   routes,
   base,
 }: ArticleViewProps) {
+  const language = useLanguage()
+  const t = useText()
   const element = useRef<HTMLElement>(null)
   const [headings, setHeadings] = useState<ArticleHeading[]>([])
   const [bodyVersion, setBodyVersion] = useState(0)
@@ -107,7 +111,7 @@ export function ArticleView({
     },
   )
 
-  const meta = [article.program, article.date]
+  const meta = [article.program, formatDate(article.date, language)]
     .filter((part): part is string => part !== undefined && part !== '')
     .join(' · ')
 
@@ -134,7 +138,7 @@ export function ArticleView({
               aria-pressed={bookmarked}
               onClick={() => toggleBookmark(article.id)}
             >
-              {bookmarked ? '★ Saved' : '☆ Save'}
+              {bookmarked ? t('saved') : t('save')}
             </button>
           </header>
         )}
@@ -150,9 +154,9 @@ export function ArticleView({
 
         <RelatedArticles
           cards={related}
-          heading={
-            neighbours.length > 0 ? 'Related articles' : 'Latest articles'
-          }
+          heading={t(
+            neighbours.length > 0 ? 'relatedArticles' : 'latestArticles',
+          )}
         />
 
         <ArticlePager

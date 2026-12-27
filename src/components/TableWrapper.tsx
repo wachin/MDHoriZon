@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react'
+import { useText } from '../i18n/context'
 import type { ExtraProps } from 'react-markdown'
 
 type TableProps = ComponentPropsWithoutRef<'table'> & ExtraProps
@@ -11,11 +12,13 @@ type CellProps = ComponentPropsWithoutRef<'th'> & ExtraProps
  * keyboard: a mouse wheel or a trackpad gesture must not be the only way to reach the last column.
  */
 export function TableWrapper({ node: _node, children, ...props }: TableProps) {
+  const t = useText()
+
   return (
     <div
       className="markdown-table-scroll"
       role="region"
-      aria-label="Table, scrollable horizontally"
+      aria-label={t('tableRegion')}
       tabIndex={0}
     >
       <table {...props}>{children}</table>

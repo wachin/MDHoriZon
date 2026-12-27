@@ -23,17 +23,25 @@ const attr = (
 ) => tags.find((tag) => tag.attrs[name] === value)
 
 describe('the page head', () => {
-  it('describes the index: canonical, Open Graph and the language alternates', () => {
-    const head = indexHead(origins)
+  it('describes a language home: canonical, Open Graph and the language alternates', () => {
+    const es = indexHead(origins, 'es')
 
-    expect(head.canonical).toBe('https://example.test/MDHoriZon/')
-    expect(attr(head.tags, 'rel', 'canonical')?.attrs.href).toBe(head.canonical)
-    expect(attr(head.tags, 'property', 'og:type')?.attrs.content).toBe(
-      'website',
+    expect(es.canonical).toBe('https://example.test/MDHoriZon/es/')
+    expect(es.lang).toBe('es')
+    expect(attr(es.tags, 'rel', 'canonical')?.attrs.href).toBe(es.canonical)
+    expect(attr(es.tags, 'property', 'og:type')?.attrs.content).toBe('website')
+    expect(attr(es.tags, 'hreflang', 'en')?.attrs.href).toBe(
+      'https://example.test/MDHoriZon/en/',
     )
-    expect(attr(head.tags, 'hreflang', 'x-default')?.attrs.href).toBe(
-      head.canonical,
+    expect(attr(es.tags, 'hreflang', 'x-default')?.attrs.href).toBe(
+      es.canonical,
     )
+
+    const en = indexHead(origins, 'en')
+
+    expect(en.canonical).toBe('https://example.test/MDHoriZon/en/')
+    expect(en.lang).toBe('en')
+    expect(en.title).not.toBe(es.title)
   })
 
   it('describes an article: its title, language, description, canonical and og:image', () => {
@@ -120,9 +128,13 @@ describe('the sitemap and robots.txt', () => {
       [article],
       origins,
       (entry) => articleHead(entry, origins, routes).canonical,
+      ['/MDHoriZon/es/', '/MDHoriZon/en/'],
     )
 
-    expect(sitemap).toContain('https://example.test/MDHoriZon/')
+    expect(sitemap).toContain('<loc>https://example.test/MDHoriZon/es/</loc>')
+    expect(sitemap).toContain('<loc>https://example.test/MDHoriZon/en/</loc>')
+    // The deployment root is the same page as /es/ and is not a page of its own.
+    expect(sitemap).not.toContain('<loc>https://example.test/MDHoriZon/</loc>')
     expect(sitemap).toContain('2026-09-16')
   })
 

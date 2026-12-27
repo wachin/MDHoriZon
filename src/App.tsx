@@ -1,32 +1,60 @@
+import { useEffect } from 'react'
 import { AppLink } from './components/AppLink'
 import { ArticleIndex } from './components/ArticleIndex'
 import { ArticleView } from './components/ArticleView'
+import { HeaderSearch } from './components/HeaderSearch'
+import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { NotFound } from './components/NotFound'
 import { OfflineStatus } from './components/OfflineStatus'
 import { ReadingProgress } from './components/ReadingProgress'
-import { HeaderSearch } from './components/HeaderSearch'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { usePathname } from './components/router'
 import { SearchView } from './components/SearchView'
-import { useEffect } from 'react'
 import type { Article } from './core/content/article'
 import { loadBundledContent } from './core/content/bundled'
-import { buildRoutes, resolveRoute } from './core/content/urls'
-import { applyHead, articleHead, defaultOrigins, indexHead } from './seo/head'
+import {
+  buildRoutes,
+  languageSwitchHref,
+  resolveRoute,
+} from './core/content/urls'
+import type { Route } from './core/content/urls'
+import {
+  articlesInLanguage,
+  languageHomePath,
+  languageOfArticle,
+  languageOfPath,
+} from './i18n/language'
+import type { Language } from './i18n/language'
+import { LanguageProvider } from './i18n/provider'
+import { useText } from './i18n/context'
+import {
+  applyHead,
+  articleHead,
+  defaultOrigins,
+  indexHead,
+  notFoundHead,
+  searchHead,
+} from './seo/head'
 
 /**
  * The application: the shell, and whichever view the pathname names.
  *
  * The library is bundled into the build (Phase 10, source A): the manifest and the route table are
- * built once when the module loads, from the same content model everything else reads. A web-hosted
- * source can be added later without touching the views — all the shell needs is a manifest and a
- * route table.
+ * built once when the module loads, from the same content model everything else reads. The active
+ * language is the one the URL names (Phase 24); every view receives only that language's articles.
  */
 const base = import.meta.env.BASE_URL
 const content = loadBundledContent()
 const routes = buildRoutes(content.articles)
 const origins = defaultOrigins(base, import.meta.env.VITE_SITE_ORIGIN)
 const byId = new Map(content.articles.map((article) => [article.id, article]))
+
+function languageOfRoute(route: Route, pathname: string): Language {
+  if (route.kind === 'article') return languageOfArticle(route.article)
+  if (route.kind === 'index' || route.kind === 'search') return route.language
+
+  return languageOfPath(pathname, base)
+}
 
 /**
  * `initialPathname` is what the static page was rendered for. During hydration the browser reads it
@@ -37,34 +65,74 @@ const byId = new Map(content.articles.map((article) => [article.id, article]))
 function App({ initialPathname }: { initialPathname?: string } = {}) {
   const pathname = usePathname(initialPathname)
   const route = resolveRoute(pathname, base, routes)
+  const language = languageOfRoute(route, pathname)
+  const articles = articlesInLanguage(content.articles, language)
+  const alternate: Article | undefined =
+    route.kind === 'article' && route.article.alternate !== undefined
+      ? byId.get(route.article.alternate)
+      : undefined
 
   useEffect(() => {
-    const alternate: Article | undefined =
-      route.kind === 'article' && route.article.alternate !== undefined
-        ? byId.get(route.article.alternate)
-        : undefined
-
     applyHead(
       route.kind === 'article'
         ? articleHead(route.article, origins, routes, alternate)
-        : indexHead(origins),
+        : route.kind === 'search'
+          ? searchHead(origins, language)
+          : route.kind === 'index'
+            ? indexHead(origins, language)
+            : notFoundHead(origins, language),
     )
-  }, [pathname, route])
+  }, [pathname, route, language, alternate])
+
+  return (
+    <LanguageProvider language={language}>
+      <Shell
+        route={route}
+        language={language}
+        articles={articles}
+        otherHref={languageSwitchHref(route, language, alternate, routes, base)}
+      />
+    </LanguageProvider>
+  )
+}
+
+function Shell({
+  route,
+  language,
+  articles,
+  otherHref,
+}: {
+  route: Route
+  language: Language
+  articles: Article[]
+  otherHref: string
+}) {
+  const t = useText()
 
   return (
     <>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {t('skipToContent')}
       </a>
 
       <ReadingProgress />
 
       <header className="page-header">
         <div className="site-title">
-          <AppLink href={base}>MDHoriZon</AppLink>
+          <AppLink href={languageHomePath(language, base)}>MDHoriZon</AppLink>
         </div>
-        <HeaderSearch articles={content.articles} routes={routes} base={base} />
+        <HeaderSearch
+          key={language}
+          articles={articles}
+          routes={routes}
+          base={base}
+        />
         <div className="header-actions">
+          <LanguageSwitcher
+            language={language}
+            otherHref={otherHref}
+            currentHref={languageHomePath(language, base)}
+          />
           <OfflineStatus />
           <ThemeSwitcher />
         </div>
@@ -72,22 +140,18 @@ function App({ initialPathname }: { initialPathname?: string } = {}) {
 
       <main id="main-content">
         {route.kind === 'index' && (
-          <ArticleIndex
-            articles={content.articles}
-            routes={routes}
-            base={base}
-          />
+          <ArticleIndex articles={articles} routes={routes} base={base} />
         )}
         {route.kind === 'article' && (
           <ArticleView
             article={route.article}
-            articles={content.articles}
+            articles={articles}
             routes={routes}
             base={base}
           />
         )}
         {route.kind === 'search' && (
-          <SearchView articles={content.articles} routes={routes} base={base} />
+          <SearchView articles={articles} routes={routes} base={base} />
         )}
         {route.kind === 'missing' && <NotFound base={base} />}
       </main>

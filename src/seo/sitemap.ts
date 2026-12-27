@@ -16,12 +16,17 @@ export function buildSitemap(
   articles: readonly Article[],
   origins: Origins,
   pathFor: (article: Article) => string,
+  homePaths: readonly string[],
 ): string {
   const entries: string[] = []
 
-  entries.push(
-    `  <url>\n    <loc>${escapeXml(absoluteUrl(origins, origins.base))}</loc>\n  </url>`,
-  )
+  // The language homes, never the deployment root: `/` is the same page as `/es/` and is not a page
+  // of its own in the index (Phase 24).
+  for (const home of homePaths) {
+    entries.push(
+      `  <url>\n    <loc>${escapeXml(absoluteUrl(origins, home))}</loc>\n  </url>`,
+    )
+  }
 
   for (const article of articles) {
     const loc = absoluteUrl(origins, pathFor(article))

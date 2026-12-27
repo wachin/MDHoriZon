@@ -71,8 +71,11 @@ writeFileSync(
 
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  server.buildSitemap(site.articles, site, (article) =>
-    server.articleHref(server.routes, article, base),
+  server.buildSitemap(
+    site.articles,
+    site,
+    (article) => server.articleHref(server.routes, article, base),
+    site.homes,
   ),
 )
 writeFileSync(join(dist, 'robots.txt'), server.buildRobotsText(site))

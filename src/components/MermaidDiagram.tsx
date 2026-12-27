@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { renderMermaid } from '../core/mermaid/loader'
+import { useText } from '../i18n/context'
 import { sanitizeMermaidSvg } from '../core/mermaid/sanitize-svg'
 import { currentTheme, subscribeToTheme } from '../core/theme/store'
 
@@ -31,6 +32,7 @@ export type MermaidDiagramProps = {
  *    a light diagram rather than the one their operating system would have picked.
  */
 export function MermaidDiagram({ code }: MermaidDiagramProps) {
+  const t = useText()
   const scheme = useSyncExternalStore(
     subscribeToTheme,
     currentTheme,
@@ -93,7 +95,7 @@ export function MermaidDiagram({ code }: MermaidDiagramProps) {
 
       {state === 'error' ? (
         <p className="markdown-diagram-error" role="status">
-          This diagram could not be rendered, so its source is shown instead.
+          {t('diagramUnavailable')}
         </p>
       ) : null}
     </figure>

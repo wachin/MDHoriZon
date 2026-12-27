@@ -1393,6 +1393,30 @@ What this changes:
 
 ---
 
+## Phase 24 — Language Separation
+
+- [x] The active language comes from the URL (`/es/…` or `/en/…`), never from the browser or stored state;
+      `/` is Spanish.
+- [x] The language sets `<html lang>`, the interface texts (one es/en dictionary, no new dependencies) and the
+      date format.
+- [x] `/es/` and `/en/` homes, prerendered, each with its own title, description, canonical and `hreflang`, and
+      listed in `sitemap.xml`.
+- [x] `/` shows what `/es/` shows, canonical to `/es/`, absent from the sitemap, with no automatic redirect;
+      `hreflang` `x-default` → `/es/`.
+- [x] Published article URLs unchanged.
+- [x] An `ES | EN` selector in the header with real `<a>` links: on an article to its translation (`alternate`),
+      otherwise to the other language's home; the site name links to the active language's home.
+- [x] One search box, returning only entries of the active language (tag results included), with placeholder,
+      messages and result count in the active language; case- and accent-insensitive; the query and results
+      clear when the language changes.
+- [x] Home, counter, tags, pagination, related articles, previous/next, recently read and bookmarks show only
+      the active language.
+- [x] Tests: a search in `/en/` never returns Spanish entries and vice versa; the homes do not mix languages;
+      the selector goes to the right page.
+- [x] `npm run lint`, `typecheck`, `format:check`, `test` and `build` pass.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not

@@ -1,4 +1,5 @@
 import { buildHeadingTree } from '../core/navigation/headings'
+import { useText } from '../i18n/context'
 import type { ArticleHeading, HeadingTree } from '../core/navigation/headings'
 import { useActiveHeading } from './useActiveHeading'
 
@@ -19,14 +20,15 @@ export type HeadingNavigatorProps = {
  * for a second column on a phone, and pretending there is puts the article off the screen.
  */
 export function HeadingNavigator({ headings }: HeadingNavigatorProps) {
+  const t = useText()
   const active = useActiveHeading(headings)
 
   // A list of one heading is noise, and of none is a broken control.
   if (headings.length < 2) return null
 
   return (
-    <nav className="heading-nav" aria-label="Headings">
-      <p className="heading-nav-title">Headings</p>
+    <nav className="heading-nav" aria-label={t('headings')}>
+      <p className="heading-nav-title">{t('headings')}</p>
       <HeadingList nodes={buildHeadingTree(headings)} active={active} />
     </nav>
   )

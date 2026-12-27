@@ -7,6 +7,9 @@ import type { ContentRoutes } from '../core/content/urls'
 import { articleHref } from '../core/content/urls'
 import { AppLink } from './AppLink'
 import { navigate } from './router'
+import { useLanguage, useText } from '../i18n/context'
+import { formatDate } from '../i18n/date'
+import { languageSearchPath } from '../i18n/language'
 
 export type HeaderSearchProps = {
   articles: Article[]
@@ -23,6 +26,8 @@ export type HeaderSearchProps = {
  * the same screen the query is shareable from.
  */
 export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
+  const language = useLanguage()
+  const t = useText()
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [, setBodiesVersion] = useState(0)
@@ -72,7 +77,9 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
 
   const fullSearch = (): void => {
     if (trimmed === '') return
-    navigate(`${base}search/?q=${encodeURIComponent(trimmed)}`)
+    navigate(
+      `${languageSearchPath(language, base)}?q=${encodeURIComponent(trimmed)}`,
+    )
     setOpen(false)
   }
 
@@ -99,8 +106,8 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
             setOpen(true)
             ensureBodies()
           }}
-          placeholder="Search on MDHoriZon…"
-          aria-label="Search on MDHoriZon"
+          placeholder={t('searchPlaceholder')}
+          aria-label={t('searchLabel')}
           aria-expanded={open}
           aria-controls="header-search-panel"
           autoComplete="off"
@@ -112,22 +119,13 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
         <div className="header-search-panel" id="header-search-panel">
           {trimmed === '' ? (
             <div className="header-search-hints">
-              <p className="header-search-hints-title">How to search</p>
+              <p className="header-search-hints-title">{t('howToSearch')}</p>
               <ul>
-                <li>
-                  <code>android studio</code> — every word must appear
-                </li>
-                <li>
-                  <code>tag:linux</code> — only articles with that tag
-                </li>
-                <li>
-                  <code>tag:debian gimp</code> — both together
-                </li>
+                <li>{t('hintEveryWord')}</li>
+                <li>{t('hintTag')}</li>
+                <li>{t('hintTagWords')}</li>
               </ul>
-              <p className="header-search-hints-note">
-                Accents and case are ignored. Title, tags, description and body
-                are searched.
-              </p>
+              <p className="header-search-hints-note">{t('hintNote')}</p>
             </div>
           ) : (
             <>
@@ -150,7 +148,7 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
                         )}
                       </span>
                       <span className="header-search-result-meta">
-                        {[article.program, article.date]
+                        {[article.program, formatDate(article.date, language)]
                           .filter(Boolean)
                           .join(' · ')}
                       </span>
@@ -174,17 +172,17 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
               </ul>
               {results.length === 0 && (
                 <p className="header-search-empty">
-                  No articles match “{trimmed}”.
+                  {t('noResults', { query: trimmed })}
                 </p>
               )}
               <AppLink
                 className="header-search-all"
-                href={`${base}search/?q=${encodeURIComponent(trimmed)}`}
+                href={`${languageSearchPath(language, base)}?q=${encodeURIComponent(trimmed)}`}
                 onClick={() => setOpen(false)}
               >
                 {results.length === 0
-                  ? 'Open the search page'
-                  : 'See all results →'}
+                  ? t('openSearchPage')
+                  : t('seeAllResults')}
               </AppLink>
             </>
           )}

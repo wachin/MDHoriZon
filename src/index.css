@@ -938,3 +938,37 @@ mark {
   color: var(--text-secondary);
   font-size: 0.875rem;
 }
+
+/* Phase 24: the language selector in the header --------------------------------------------- */
+
+.language-switcher {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+
+.language-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.15rem 0.3rem;
+  border-radius: 0.25rem;
+}
+
+.language-link:hover,
+.language-link:focus-visible {
+  color: var(--link-color);
+}
+
+.language-link[aria-current='true'] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* A separator between the two codes. */
+.language-link + .language-link::before {
+  content: '|';
+  margin-inline-end: 0.35rem;
+  color: var(--border-color);
+  font-weight: 400;
+}

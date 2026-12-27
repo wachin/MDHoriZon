@@ -1,5 +1,12 @@
 import type { Article } from '../core/content/article'
 import { coverUrl, articleHref } from '../core/content/urls'
+import {
+  DEFAULT_LANGUAGE,
+  languageHomePath,
+  languageSearchPath,
+} from '../i18n/language'
+import type { Language } from '../i18n/language'
+import { text } from '../i18n/texts'
 import type { ContentRoutes } from '../core/content/urls'
 
 export const SITE_NAME = 'MDHoriZon'
@@ -65,45 +72,95 @@ function meta(
   return { tag: 'meta', attrs: { [kind]: property, content } }
 }
 
-export function indexHead(origins: Origins): PageHead {
-  const path = withTrailingSlash(origins.base)
+/** The `hreflang` set of a language-neutral page: both homes, `x-default` to Spanish. */
+function homeAlternates(origins: Origins): HeadTag[] {
+  const es = absoluteUrl(origins, languageHomePath('es', origins.base))
+  const en = absoluteUrl(origins, languageHomePath('en', origins.base))
+
+  return [
+    { tag: 'link', attrs: { rel: 'alternate', hreflang: 'es', href: es } },
+    { tag: 'link', attrs: { rel: 'alternate', hreflang: 'en', href: en } },
+    {
+      tag: 'link',
+      attrs: { rel: 'alternate', hreflang: 'x-default', href: es },
+    },
+  ]
+}
+
+function simplePageHead(
+  origins: Origins,
+  language: Language,
+  path: string,
+  title: string,
+  description: string,
+): PageHead {
   const canonical = absoluteUrl(origins, path)
 
   return {
-    title: SITE_NAME,
-    lang: 'en',
+    title,
+    lang: language,
     canonical,
     tags: [
-      meta('description', SITE_DESCRIPTION),
+      meta('description', description),
       { tag: 'link', attrs: { rel: 'canonical', href: canonical } },
-      meta('og:title', SITE_NAME, 'property'),
-      meta('og:description', SITE_DESCRIPTION, 'property'),
+      meta('og:title', title, 'property'),
+      meta('og:description', description, 'property'),
       meta('og:type', 'website', 'property'),
       meta('og:url', canonical, 'property'),
       meta('og:site_name', SITE_NAME, 'property'),
-      {
-        tag: 'link',
-        attrs: { rel: 'alternate', hreflang: 'en', href: canonical },
-      },
-      {
-        tag: 'link',
-        attrs: { rel: 'alternate', hreflang: 'x-default', href: canonical },
-      },
+      ...homeAlternates(origins),
     ],
   }
 }
 
-export function notFoundHead(origins: Origins): PageHead {
-  const canonical = absoluteUrl(origins, withTrailingSlash(origins.base))
+/**
+ * A language's home. Its canonical is that home — which is also what `/` (the deployment root)
+ * reports, even though `/` itself renders the same Spanish page without being a page of its own.
+ */
+export function indexHead(
+  origins: Origins,
+  language: Language = DEFAULT_LANGUAGE,
+): PageHead {
+  return simplePageHead(
+    origins,
+    language,
+    languageHomePath(language, origins.base),
+    text(language, 'homeTitle'),
+    text(language, 'homeDescription'),
+  )
+}
+
+export function searchHead(
+  origins: Origins,
+  language: Language = DEFAULT_LANGUAGE,
+): PageHead {
+  return simplePageHead(
+    origins,
+    language,
+    languageSearchPath(language, origins.base),
+    `${text(language, 'searchPageTitle')} — ${SITE_NAME}`,
+    text(language, 'homeDescription'),
+  )
+}
+
+export function notFoundHead(
+  origins: Origins,
+  language: Language = DEFAULT_LANGUAGE,
+): PageHead {
+  const title = `${text(language, 'notFoundPageTitle')} — ${SITE_NAME}`
+  const canonical = absoluteUrl(
+    origins,
+    languageHomePath(language, origins.base),
+  )
 
   return {
-    title: `Page not found — ${SITE_NAME}`,
-    lang: 'en',
+    title,
+    lang: language,
     canonical: '',
     tags: [
-      meta('description', 'The page you asked for does not exist.'),
+      meta('description', text(language, 'notFoundDescription')),
       meta('robots', 'noindex'),
-      meta('og:title', `Page not found — ${SITE_NAME}`, 'property'),
+      meta('og:title', title, 'property'),
       meta('og:type', 'website', 'property'),
       meta('og:site_name', SITE_NAME, 'property'),
       meta('og:url', canonical, 'property'),

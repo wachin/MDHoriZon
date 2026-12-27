@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react'
+import { useText } from '../i18n/context'
 import type { ExtraProps } from 'react-markdown'
 
 type Level = 1 | 2 | 3 | 4 | 5 | 6
@@ -24,6 +25,7 @@ function createHeading(level: Level) {
   const Tag = HEADING_TAGS[level]
 
   return function Heading({ node: _node, children, ...props }: HeadingProps) {
+    const t = useText()
     const id = typeof props.id === 'string' ? props.id : undefined
 
     return (
@@ -33,7 +35,7 @@ function createHeading(level: Level) {
           <a
             className="markdown-heading-anchor"
             href={`#${id}`}
-            aria-label="Link to this section"
+            aria-label={t('linkToSection')}
           >
             <span aria-hidden="true">#</span>
           </a>

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { useText } from '../i18n/context'
 import type { ResolvedTheme } from '../core/theme/preference'
 import {
   currentTheme,
@@ -20,6 +21,7 @@ import {
  * store and the storage format still understand `system`, so nothing has to be migrated.
  */
 export function ThemeSwitcher() {
+  const t = useText()
   const theme = useSyncExternalStore(
     subscribeToTheme,
     currentTheme,
@@ -27,8 +29,7 @@ export function ThemeSwitcher() {
   )
 
   const next: ResolvedTheme = theme === 'dark' ? 'light' : 'dark'
-  const label =
-    next === 'dark' ? 'Switch to dark theme' : 'Switch to light theme'
+  const label = next === 'dark' ? t('switchToDark') : t('switchToLight')
 
   return (
     <button

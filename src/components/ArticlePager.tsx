@@ -3,6 +3,7 @@ import { readNavigation } from '../core/content/manifest'
 import type { ContentRoutes } from '../core/content/urls'
 import { articleHref } from '../core/content/urls'
 import { AppLink } from './AppLink'
+import { useText } from '../i18n/context'
 
 export type ArticlePagerProps = {
   article: Article
@@ -18,6 +19,7 @@ export function ArticlePager({
   routes,
   base,
 }: ArticlePagerProps) {
+  const t = useText()
   const entry = readNavigation([...articles]).find(
     (link) => link.id === article.id,
   )
@@ -26,13 +28,15 @@ export function ArticlePager({
     return null
 
   return (
-    <nav className="article-pager" aria-label="Article navigation">
+    <nav className="article-pager" aria-label={t('articleNavigation')}>
       {entry.previous !== null ? (
         <AppLink
           className="article-pager-link"
           href={articleHref(routes, entry.previous, base)}
         >
-          <span className="article-pager-direction">← Previous</span>
+          <span className="article-pager-direction">
+            {t('previousArticle')}
+          </span>
           <span className="article-pager-title">{entry.previous.title}</span>
         </AppLink>
       ) : (
@@ -43,7 +47,7 @@ export function ArticlePager({
           className="article-pager-link article-pager-next"
           href={articleHref(routes, entry.next, base)}
         >
-          <span className="article-pager-direction">Next →</span>
+          <span className="article-pager-direction">{t('nextArticle')}</span>
           <span className="article-pager-title">{entry.next.title}</span>
         </AppLink>
       ) : (

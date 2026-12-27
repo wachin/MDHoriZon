@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { useText } from '../i18n/context'
 import type { RelatedCard } from './relatedCards'
 
 export type RelatedArticlesProps = {
@@ -24,6 +25,7 @@ export type RelatedArticlesProps = {
  * which is why `href` arrives on the card instead of being derived here from an article id.
  */
 export function RelatedArticles({ cards, heading }: RelatedArticlesProps) {
+  const t = useText()
   const id = useId()
 
   if (cards.length === 0) return null
@@ -31,7 +33,7 @@ export function RelatedArticles({ cards, heading }: RelatedArticlesProps) {
   return (
     <section className="related" aria-labelledby={id}>
       <h2 className="related-heading" id={id}>
-        {heading ?? 'Related articles'}
+        {heading ?? t('relatedArticles')}
       </h2>
       <ul className="related-list">
         {cards.map((card) => (

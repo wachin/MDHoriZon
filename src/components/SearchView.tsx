@@ -7,6 +7,9 @@ import type { ContentRoutes } from '../core/content/urls'
 import { articleHref, coverUrl } from '../core/content/urls'
 import { AppLink } from './AppLink'
 import { useSearch } from './router'
+import { useLanguage, useText } from '../i18n/context'
+import { formatDate } from '../i18n/date'
+import { languageSearchPath } from '../i18n/language'
 
 export type SearchViewProps = {
   articles: Article[]
@@ -20,6 +23,8 @@ export type SearchViewProps = {
  * from `searchArticles`. Results mark the words they matched with `<mark>` — real text, never HTML.
  */
 export function SearchView({ articles, routes, base }: SearchViewProps) {
+  const language = useLanguage()
+  const t = useText()
   const search = useSearch()
   const query = new URLSearchParams(search).get('q') ?? ''
   const [, setBodiesVersion] = useState(0)
@@ -45,7 +50,7 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
   return (
     <div className="search">
       <header className="index-header">
-        <h1>Search</h1>
+        <h1>{t('searchTitle')}</h1>
         <form
           className="search-form"
           role="search"
@@ -57,7 +62,7 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
             window.history.pushState(
               null,
               '',
-              `${base}search/${next === '' ? '' : `?q=${encodeURIComponent(next)}`}`,
+              `${languageSearchPath(language, base)}${next === '' ? '' : `?q=${encodeURIComponent(next)}`}`,
             )
             window.dispatchEvent(new PopStateEvent('popstate'))
           }}
@@ -68,19 +73,22 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
             key={query}
             type="search"
             defaultValue={query}
-            placeholder="Search the library…"
-            aria-label="Search the library"
+            placeholder={t('searchPlaceholder')}
+            aria-label={t('searchLibraryLabel')}
             autoFocus
           />
           <button className="search-submit" type="submit">
-            Search
+            {t('searchButton')}
           </button>
         </form>
         {query !== '' && (
           <p className="index-count" role="status">
             {results.length === 0
-              ? `No articles match “${query}”.`
-              : `${results.length} article${results.length === 1 ? '' : 's'} match “${query}”.`}
+              ? t('noResults', { query })
+              : t(results.length === 1 ? 'resultsOne' : 'resultsMany', {
+                  count: results.length,
+                  query,
+                })}
           </p>
         )}
       </header>
@@ -124,7 +132,11 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
                     </span>
                   )}
                   <span className="search-result-meta">
-                    {[article.program, article.date, matchedIn.join(', ')]
+                    {[
+                      article.program,
+                      formatDate(article.date, language),
+                      matchedIn.join(', '),
+                    ]
                       .filter(Boolean)
                       .join(' · ')}
                   </span>
@@ -135,9 +147,7 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
         })}
       </ul>
       {query !== '' && words.length > 0 && results.length === 0 && (
-        <p className="index-count">
-          Try fewer or different words; every word has to appear.
-        </p>
+        <p className="index-count">{t('tryFewerWords')}</p>
       )}
     </div>
   )

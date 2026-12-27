@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ComponentPropsWithoutRef } from 'react'
 import type { ExtraProps } from 'react-markdown'
 import { MermaidDiagram } from './MermaidDiagram'
+import { useText } from '../i18n/context'
 
 type PreProps = ComponentPropsWithoutRef<'pre'> & ExtraProps
 type MarkdownNode = NonNullable<ExtraProps['node']>
@@ -82,6 +83,7 @@ function selectElementText(element: HTMLElement | null): void {
  */
 export function CodeBlock({ node, children, ...props }: PreProps) {
   const language = findLanguage(node)
+  const t = useText()
   const [state, setState] = useState<CopyState>('idle')
   const preRef = useRef<HTMLPreElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -119,14 +121,16 @@ export function CodeBlock({ node, children, ...props }: PreProps) {
           className="markdown-code-copy"
           onClick={onCopy}
           aria-label={
-            language === undefined ? 'Copy code' : `Copy ${language} code`
+            language === undefined
+              ? t('copyCodePlain')
+              : t('copyCodeLabel', { language })
           }
         >
           {state === 'copied'
-            ? 'Copied'
+            ? t('copied')
             : state === 'failed'
-              ? 'Copy manually'
-              : 'Copy'}
+              ? t('copyManually')
+              : t('copy')}
         </button>
       </div>
 
@@ -136,9 +140,9 @@ export function CodeBlock({ node, children, ...props }: PreProps) {
 
       <span className="markdown-code-status" role="status" aria-live="polite">
         {state === 'copied'
-          ? 'Code copied to the clipboard'
+          ? t('codeCopied')
           : state === 'failed'
-            ? 'The clipboard is unavailable: the code is selected, copy it with the keyboard'
+            ? t('clipboardUnavailable')
             : ''}
       </span>
     </div>

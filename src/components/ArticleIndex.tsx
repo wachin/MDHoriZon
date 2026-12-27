@@ -6,6 +6,9 @@ import { articleHref, coverUrl } from '../core/content/urls'
 import { AdSlot } from './AdSlot'
 import { AppLink } from './AppLink'
 import { useReadingState } from './useReadingState'
+import { useLanguage, useText } from '../i18n/context'
+import { formatDate } from '../i18n/date'
+import { languageSearchPath } from '../i18n/language'
 
 export type ArticleIndexProps = {
   articles: readonly Article[]
@@ -23,6 +26,8 @@ const TAGS_FIRST = 45
  * without a date come after the dated ones.
  */
 export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
+  const language = useLanguage()
+  const t = useText()
   const ordered = newestFirst(articles)
   const [visible, setVisible] = useState(PAGE)
   const [allTags, setAllTags] = useState(false)
@@ -45,17 +50,17 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
     <div className="index-layout">
       <div className="index-main">
         <header className="index-header">
-          <h1>Articles</h1>
+          <h1>{t('articlesTitle')}</h1>
           <p className="index-count">
-            {articles.length} articles · newest first
+            {t('indexCount', { count: articles.length })}
           </p>
         </header>
 
         {(recent.length > 0 || bookmarks.length > 0) && (
-          <section className="index-group" aria-label="Your reading">
+          <section className="index-group" aria-label={t('yourReading')}>
             {recent.length > 0 && (
               <p className="index-count">
-                <strong>Recently read:</strong>{' '}
+                <strong>{t('recentlyRead')}</strong>{' '}
                 {recent.slice(0, 5).map((article, index) => (
                   <span key={article.id}>
                     {index > 0 ? ' · ' : ''}
@@ -68,7 +73,7 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
             )}
             {bookmarks.length > 0 && (
               <p className="index-count">
-                <strong>Bookmarks:</strong>{' '}
+                <strong>{t('bookmarks')}</strong>{' '}
                 {bookmarks.map((article, index) => (
                   <span key={article.id}>
                     {index > 0 ? ' · ' : ''}
@@ -104,7 +109,9 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
                     </span>
                   )}
                 <span className="index-card-meta">
-                  {[article.program, article.date].filter(Boolean).join(' · ')}
+                  {[article.program, formatDate(article.date, language)]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </span>
               </AppLink>
             </li>
@@ -117,21 +124,23 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
             className="index-more"
             onClick={() => setVisible((value) => value + PAGE)}
           >
-            See more…{' '}
-            <span className="index-more-count">({remaining} left)</span>
+            {t('showMore')}{' '}
+            <span className="index-more-count">
+              {t('remainingLeft', { count: remaining })}
+            </span>
           </button>
         )}
       </div>
 
-      <aside className="index-sidebar" aria-label="Ad and tags">
+      <aside className="index-sidebar" aria-label={t('adAndTags')}>
         <AdSlot />
-        <h2 className="index-sidebar-title">Tags</h2>
+        <h2 className="index-sidebar-title">{t('tagsTitle')}</h2>
         <p className="index-count tag-cloud">
           {tagsShown.map(({ tag, articles: tagged }) => (
             <AppLink
               key={tag}
               className="tag-chip"
-              href={`${base}search/?q=${encodeURIComponent(tag)}`}
+              href={`${languageSearchPath(language, base)}?q=${encodeURIComponent(tag)}`}
             >
               {tag} <span className="index-group-count">{tagged.length}</span>
             </AppLink>
@@ -143,7 +152,7 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
             className="index-more"
             onClick={() => setAllTags((value) => !value)}
           >
-            {allTags ? 'See less' : 'See more…'}
+            {allTags ? t('showLess') : t('showMore')}
           </button>
         )}
       </aside>

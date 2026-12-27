@@ -56,7 +56,7 @@ describe('the header search', () => {
     fireEvent.change(input, { target: { value: 'go' } })
     fireEvent.submit(input.closest('form')!)
 
-    expect(window.location.pathname).toBe('/MDHoriZon/search/')
+    expect(window.location.pathname).toBe('/MDHoriZon/en/search/')
     expect(window.location.search).toBe('?q=go')
   })
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useText } from '../i18n/context'
 import { youTubeThumbnail, youTubeVideoId } from '../core/content/media'
 
 export type VideoEmbedProps = {
@@ -35,6 +36,7 @@ export type VideoEmbedProps = {
  * [adr]: ../../docs/architecture/0010-media-and-embeds.md
  */
 export function VideoEmbed({ href, label }: VideoEmbedProps) {
+  const t = useText()
   const videoId = youTubeVideoId(href)
   const [playing, setPlaying] = useState(false)
   const frame = useRef<HTMLIFrameElement>(null)
@@ -70,7 +72,7 @@ export function VideoEmbed({ href, label }: VideoEmbedProps) {
         type="button"
         className="markdown-video-play"
         onClick={() => setPlaying(true)}
-        aria-label={`Play video: ${name}`}
+        aria-label={t('playVideo', { name })}
       >
         <img
           className="markdown-video-poster"

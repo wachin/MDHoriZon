@@ -1,4 +1,11 @@
 import { resolveAssetUrl } from '../assets/resolve-asset-url'
+import {
+  DEFAULT_LANGUAGE,
+  isLanguage,
+  languageHomePath,
+  otherLanguage,
+} from '../../i18n/language'
+import type { Language } from '../../i18n/language'
 import type { Article } from './article'
 import { DEFAULT_COVER, DEFAULT_COVER_PATH, coverFor } from './defaults'
 
@@ -12,8 +19,8 @@ import { DEFAULT_COVER, DEFAULT_COVER_PATH, coverFor } from './defaults'
 
 /** What the application is showing for the current pathname. */
 export type Route =
-  | { kind: 'index' }
-  | { kind: 'search' }
+  | { kind: 'index'; language: Language; root: boolean }
+  | { kind: 'search'; language: Language }
   | { kind: 'article'; article: Article }
   | { kind: 'missing' }
 
@@ -102,6 +109,25 @@ export function articleHref(
 }
 
 /** Where a document lives, so its own relative assets resolve against it (ADR 0008). */
+/**
+ * The `href` the language selector needs for the *other* language: the article's translation when the
+ * article declares one (`alternate`), the other language's home otherwise. An index or search page
+ * goes to the other home too — that is what "the active language" means for a page without content.
+ */
+export function languageSwitchHref(
+  route: Route,
+  language: Language,
+  alternate: Article | undefined,
+  routes: ContentRoutes,
+  base: string,
+): string {
+  if (route.kind === 'article' && alternate !== undefined) {
+    return articleHref(routes, alternate, base)
+  }
+
+  return languageHomePath(otherLanguage(language), base)
+}
+
 export function documentUrlOf(
   article: Pick<Article, 'path'>,
   base: string,
@@ -139,8 +165,17 @@ export function resolveRoute(
 
   rest = rest.replace(/^\/+/, '').replace(/\/+$/, '')
 
-  if (rest === '') return { kind: 'index' }
-  if (rest === 'search') return { kind: 'search' }
+  if (rest === '') return { kind: 'index', language: DEFAULT_LANGUAGE, root: true }
+  if (isLanguage(rest)) return { kind: 'index', language: rest, root: false }
+
+  const search = /^(?:(es|en)\/)?search$/.exec(rest)
+
+  if (search !== null) {
+    return {
+      kind: 'search',
+      language: isLanguage(search[1]) ? search[1] : DEFAULT_LANGUAGE,
+    }
+  }
 
   const article = routes.byPath.get(rest)
 

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { useText } from '../i18n/context'
 
 /**
  * Says so when the device has no connection.
@@ -22,6 +23,7 @@ function subscribeToConnection(notify: () => void): () => void {
 }
 
 export function OfflineStatus() {
+  const t = useText()
   // The server snapshot is "online": during the prerender and during hydration the notice is absent,
   // so the static HTML and the first client render agree. (Node 21+ has a global `navigator` whose
   // `onLine` is undefined — reading it during the render made every prerendered page say "Offline".)
@@ -35,7 +37,7 @@ export function OfflineStatus() {
 
   return (
     <p className="offline-status" role="status">
-      Offline — showing the saved copy
+      {t('offlineNotice')}
     </p>
   )
 }
