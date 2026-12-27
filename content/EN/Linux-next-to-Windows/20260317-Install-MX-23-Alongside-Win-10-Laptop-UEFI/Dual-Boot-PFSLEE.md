@@ -103,7 +103,7 @@ Always choose:
 
 Menu of the "Boot Manager - Boot Options Menu":
 
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjjwyCjL-53QOO_8aDKUQOqaEgtWDfiBUJIYf9Gv3n0t3Tu1Ql-zW6s7xQvu7JGZ6RR6Jt_8QrFgsW0iscM2FUToQSYrVBsj9vvpkrNGF-NyoR9u-vOVfPTnQ5mh968WSbqnf4FHZXQjzdBSMcYW-nXWC4DYroun3E0Qwzm-awSp0gBB_zYZfXvuBIOYN0/s16000-rw/Menu%20de%20arranque.jpg =740x)
+![](images/Portada.webp)
 
 ---
 

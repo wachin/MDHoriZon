@@ -15,7 +15,7 @@ Don't worry. In this tutorial you will learn step by step how to:
 * Reduce the icon size
 * Enable the light theme for better visibility
 
-![Gimp show all tools](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIecodTIoxqOOCUGQAwZVDn2_-qpWXH-hOFFK9AjPT89QVKB5wHGa5iykWCpJPcS7M0G5_QfGcl4ZAVTXyfwIDAeflPQXIg4xYizZmdUv9qM-C2kabSEiEfxyj7EnEm0hdWm3RSnzLBj2dKIayNKQ4p1D5qwf7KvNAIyg9e9NnhUbcUFVBSW1UrFmXtbY/s16000/Portada.png)
+![Gimp show all tools](images/Portada.webp)
 
 ## 🎯 Goal 1: Show all tools (remove groups)
 

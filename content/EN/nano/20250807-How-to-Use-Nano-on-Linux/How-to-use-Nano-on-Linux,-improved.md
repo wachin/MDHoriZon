@@ -53,7 +53,7 @@ nano miarchivo.txt
 * A large area to write (like Notepad)
 * At the bottom commands appear such as:
 
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFw4iTcr9nAnUhtBUJD2Q5wl-QFyEagF0v6JlqncJH0lnYaoJRqx_vVEfnCbuWpjpxQTX7FKMXotYDWeXQRKiQYODqX2o7twrQSxOh71fBa0yZAD9OCsWRH33YlaKgWiB4RK0vT8WiLQwQY_cO5e9fYPbySgftsX6pclogY5tEkkPq7ngOUvG0hfJ0o4k/s915/Las%20opciones%20de%20nano.png)
+![](images/Portada.webp)
 
 ## **Keyboard shortcuts in Nano, which appear at the bottom (explained)**
 

@@ -9,7 +9,7 @@ alternate: ES/git/20260623.1-Git-Submodulo/Añadir_un_git_sub-modulo
 ---
 # How to add a Git repository as a submodule inside another project
 
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7Dj0QPb8irAxQ4Vyd-a4JmTBybDXSXfvJQU9BsW78oSZP5Otn_28dUr6_wwJ-gqtfBE2Cj9jSVSy_OpNMEc567AcM3FvR3hTNMuEnGy50vIVc8Vvf6I6dxshooiejVjnDwEfPCKDApZpWzOQ7uwdAH-2VryNj1PFNhXJyUxQw7BrfoeYnGuFaMEpXFwQ/s16000-rw/Portada%20instala%20Sub-modulos%20en%20git.jpg)
+![](images/Portada-instala-Sub-modulos-en-git.webp)
 
 When we develop a large project, sometimes we need to include another Git repository inside our source code. For example, it could be a collection of dictionaries, a third-party library, shared documentation, or any other component maintained independently.
 

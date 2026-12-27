@@ -53,7 +53,7 @@ I still have the installer and I uploaded it to:
 
 [https://virustotal.com](https://virustotal.com)
 
-![JDownloader May 4 2026 has no virus](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-4dOf8xWQhUWBVqiIsGQuD43ah4JssISg4zs0Rvd4zzwz0H0sGUkccsMj2W62YOa6epnLubRPqQlEBya9QJK5kIWvI_GcDLP0DJfIeLoR1Md-w6j1gN4ziJ0ezDWCHIatsSYBIE_0sEaYVf_GVPx9HkQzzCF6fFnZhPQxwyQY29trI_-A8FPp4bxsuS4/s16000/Jdownloader%204%20de%20mayo%202026%20no%20tiene%20virus.png)
+![JDownloader May 4 2026 has no virus](images/Portada.webp)
 
 Here is the result, it has no virus:
 

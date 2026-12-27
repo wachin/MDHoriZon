@@ -17,7 +17,7 @@ The LibreOffice tutorials from [The Document Foundation](https://es.wikipedia.or
 for Getting Started by clicking on:  
   
 
-[![](https://blogger.googleusercontent.com/img/a/AVvXsEgAVLxrIo88uOQOiWrIflynvHe-Bnq1qpPhUgPT4R5WZxGaemKT0-rMzGwXJAlov6e8JbUEC4GURpwdZTb25uv7iuZrD8KQVXafQK2mlJJ0H_zAy8p2Tb8_Tca39_eGVWK98pFHM5iQgbAiMXyPmsj5LdiMJmQNdqYbzE2E67l7aoXM8TviN3A0vmWQ=s16000)](https://blogger.googleusercontent.com/img/a/AVvXsEgAVLxrIo88uOQOiWrIflynvHe-Bnq1qpPhUgPT4R5WZxGaemKT0-rMzGwXJAlov6e8JbUEC4GURpwdZTb25uv7iuZrD8KQVXafQK2mlJJ0H_zAy8p2Tb8_Tca39_eGVWK98pFHM5iQgbAiMXyPmsj5LdiMJmQNdqYbzE2E67l7aoXM8TviN3A0vmWQ)
+[![](images/Portada.webp)](https://blogger.googleusercontent.com/img/a/AVvXsEgAVLxrIo88uOQOiWrIflynvHe-Bnq1qpPhUgPT4R5WZxGaemKT0-rMzGwXJAlov6e8JbUEC4GURpwdZTb25uv7iuZrD8KQVXafQK2mlJJ0H_zAy8p2Tb8_Tca39_eGVWK98pFHM5iQgbAiMXyPmsj5LdiMJmQNdqYbzE2E67l7aoXM8TviN3A0vmWQ)
 
   
 there, as of March 1, 2022, version 7.2 appears first like this:

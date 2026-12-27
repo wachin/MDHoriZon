@@ -10,7 +10,7 @@ alternate: ES/git/20260325.1-Todos-los-permisos-GitHub-Tokens-2026/GitHub-Tokens
 
 # All GitHub Token (Classic) permissions - 2026
 
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjguDoMty7MlakqW7iG_f90VEYDk8nh-QF9SE1yjAJeAcrriQ0wZD84sT2ZZzZ86ByRy3ctBrcxCrVPKmMFkzrjUbetGzl1gyGzRKGa3iKcHZo_yVlfW6Nm1lg7mOMDwUQXuSpMscGCSj3suh8Tj-W6ILgqp1_skOTjx7Ji0aJr2Yz4xMAVM2T9kufHhVE/s1536/Portada%20Tokens.jpg)
+![](images/Portada-Tokens.webp)
 
 On GitHub, **Personal Access Tokens (Classic)** let you authenticate without needing to use your password, especially when you work with Git, APIs or automation.
 

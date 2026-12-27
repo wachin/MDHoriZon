@@ -28,7 +28,7 @@ Go to:
 [https://nodesource.com/products/distributions](https://nodesource.com/products/distributions)
 
 Run the NodeSource setup script:
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2OKidRJlQTWdRRGTskzGWJ44LwAYHYCMNspIuJMljq5rs2vABmkV3Va7RvsvB2NgncoI31te4JO8Ok0-FI_kSjIevfiWNHhJwfsvN6h2m-m6_mMc_WgPQ6wMgXwJm9H2HFidoA3b3PUP6V8kVrlGSVKEEXwnUNcNh1suethby17l1agNyVJrULw7rUEE/s1600-rw/Como-instalar-node.js-en-linux.png)
+![](images/Portada.webp)
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -

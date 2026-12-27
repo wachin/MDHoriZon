@@ -8,7 +8,7 @@ alternate: ES/Gimp/20260227.2-Fondo-transparente-GIMP/Quitar-fondo
 
 > I have an image of a keyboard but I only want the keyboard, and delete everything else (outlines) and have the background be transparent. But when I use the eraser it doesn't become transparent."
 
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgB-rog5z74dQqfZJr0VsvZ_AcD7EDpsvCZc_FO5XwN1GXNkcZb6hLiGqSiA2xyw4aJM9Zjsd7E4YmOwnuOtblqnrdRWpnZu5yCn4g9eyqUHiK7A905ySQit9ea9dtCNVh-Q-xtrrixJpk/s640-rw/01.2+Logitech+k400r+con+efecto+shutter+sombra+al+rededor.png)
+![](images/Portada.webp)
 
 🔴 **The main reason is that my image had no alpha channel.**
 Without an alpha channel, the eraser paints white… but does NOT create real transparency.

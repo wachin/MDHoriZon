@@ -56,7 +56,7 @@ Allowed Models
 
 and there we click the "⌄" button
 
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUCrpwgz7wg_Ljey8rFAd7bcC0PJ4Kv3cDeBIo2yvaFjUv4w3jrvVXYOty_1H-OPLyPPmQWVEo2-voPOLV3eKJmVtW5qf5EoMo4y-ZsOjVqmgZwRmrMx00cUyDF3zhksohvy5qeRUS2wojFDtVu-Z1_vfdMYaRltSZMA3PIaz1Sv7Se8vdsC4fQtAsxSw/s1600-rw/01_models-admited.png)
+![](images/Portada.webp)
 
 and a subwindow will open and there we search for the word **"free"**:
 

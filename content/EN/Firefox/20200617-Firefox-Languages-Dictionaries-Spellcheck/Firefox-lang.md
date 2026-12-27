@@ -10,7 +10,7 @@ alternate: ES/Firefox/20200617-Firefox-Idiomas-diccionarios-correccion/Firefox-l
 
 # Firefox, Firefox-ESR Interface Languages & Spell Checkers - antiX, MX Linux
 
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjpaOz-pGz_wiEZmbTrQACx1K96QK3NaDSAQpN7ZnhOjNX-bhggAUJmlf6SrnbCDo_VRhHHpHlagQBk_ODp5oV2B5fVtqDIkqaY2r3QbL-Y3kKlYffs0NBmbqgoyuVCkHjXC0QvCa-EWpa6CJq7FiqLxPfanqYyk3Sc7PfUbWLzAT1XFTr0Bq6swVHVnko/s1536/portada.jpg)
+![](images/portada.webp)
 
 On antiX and MX Linux the language package and spell-checking dictionaries are not installed automatically; this tutorial is for doing that
 

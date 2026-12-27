@@ -10,7 +10,7 @@ alternate: ES/git/20201227-Hacer-que-git-no-pregunte-por-el-Token/Git-no-ask-Tok
 
 # Make git not ask for the Classic token in the credential store
 
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNODlD4HP74R1QYo43v4UXK7fYm9TlpXA8yVk7KeD4PKMmTMAhrI4VUDKMmdM2fvPt0lTWuNjArZ6CCPuZLUPx7vgcz-wXg0XUQ1Q54GszfIHMJpHVBYT0Ew-2ymKDi0q-Whr8Ak8tbhyUD8s35uHnGlvr6X0B7cI7QUtK8fzLho0hEGNNKndBWRrCwsI/s1536/Portada.jpg)
+![](images/Portada.webp)
 
 Because GitHub has discontinued support for password authentication, using a Personal Access Token (PAT) has become a mandatory requirement to perform remote operations (such as push or pull) securely.
 

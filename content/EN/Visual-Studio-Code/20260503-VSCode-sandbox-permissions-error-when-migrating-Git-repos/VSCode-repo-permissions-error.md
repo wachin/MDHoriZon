@@ -43,7 +43,7 @@ Visual Studio Code implements a security feature called **Workspace Trust**. Thi
 3. Search and paste the following words there: **"Workspaces: Manage Workspace Trust"**
    - In Spanish this means: *"Espacios de trabajo: Administrar confianza del espacio de trabajo"*
    
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtxnFI2Ilz2if59eeaa6NFRvCZHq0bl5juaVY3JdMJzFloiJ6_eb6EMLenPS4dAN0iZUabfqEF9slTfh_lmh0p5GCja-iYb4_oddsjSPTJmjkW-JSVtbFCDgkT7oZdW9xtBYS8uDE6Wpl5xEEg7uvMPZdHrOWJ6oWcLQHg1D28fWNhn7qYEcinhyphenhyphenmvFa8/s788/Ctr%20Shift%20P%20poner%20Workspaces%20Manage%20Workspace%20Trust.png)
+![](images/Portada.webp)
 
 ### Step 2: Add your folder as trusted
 

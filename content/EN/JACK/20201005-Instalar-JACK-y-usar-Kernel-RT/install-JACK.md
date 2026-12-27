@@ -120,7 +120,7 @@ Also you can search for them one by one in Synaptic (sometimes they take time to
 
 linux-image-rt-686-pae
 
-![20240314-184220 linux-image-rt-686-pae in MX Linux 21.png](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBEtuKDvz8cDOWAo72jauFTmT0ji5FxLJyVzGl8Uzd43Zb1FWDqgm1l0xszQ1v51jy4dGIQ9eKOQLGY-ozlmQmfVc0-Ad_xZv5yb_szBlFrAloH9VZ1K0blzSZbm4GfbF-eULfkS7mojxEA5B8GF0EJLTmKhEbElI9ACvjPshQKClBbzR4_6ET9FAr2Rk/s16000/20240314-184220%20linux-image-rt-686-pae%20en%20MX%20Linux%2021.png)
+![20240314-184220 linux-image-rt-686-pae in MX Linux 21.png](images/Portada.webp)
 
 then:
 
