@@ -18,10 +18,15 @@ declare global {
  * one place an ad is asked for.
  */
 export function AdSlot() {
-  const slot = import.meta.env.VITE_ADSENSE_SLOT as string | undefined
+  // A repository variable that is not set arrives as an empty string, not as `undefined`: an empty slot
+  // must mean "no ad", never an <ins> with data-ad-slot="" — that is an invalid ad unit, and an ad
+  // blocker hiding it would take the rest of its container (the tags) with it.
+  const slot = (
+    (import.meta.env.VITE_ADSENSE_SLOT as string | undefined) ?? ''
+  ).trim()
 
   useEffect(() => {
-    if (slot === undefined) return
+    if (slot === '') return
     try {
       ;(window.adsbygoogle = window.adsbygoogle ?? []).push({})
     } catch {
@@ -29,15 +34,19 @@ export function AdSlot() {
     }
   }, [slot])
 
-  if (slot === undefined) return null
+  if (slot === '') return null
 
+  // The unit has a wrapper of its own: an ad blocker that hides the ad's container hides this and not
+  // the tag cloud next to it.
   return (
-    <ins
-      className="adsbygoogle index-ad"
-      data-ad-client={ADSENSE_CLIENT}
-      data-ad-slot={slot}
-      data-ad-format="auto"
-      data-full-width-responsive="true"
-    />
+    <div className="index-ad-slot">
+      <ins
+        className="adsbygoogle index-ad"
+        data-ad-client={ADSENSE_CLIENT}
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </div>
   )
 }

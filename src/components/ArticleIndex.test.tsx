@@ -86,6 +86,13 @@ describe('the ad slot', () => {
     expect(container.innerHTML).toBe('')
   })
 
+  it('treats an empty slot as not configured (the deploy passes an unset variable as "")', () => {
+    vi.stubEnv('VITE_ADSENSE_SLOT', '')
+    const { container } = render(<AdSlot />)
+
+    expect(container.innerHTML).toBe('')
+  })
+
   it('renders the AdSense unit when the slot is configured', () => {
     vi.stubEnv('VITE_ADSENSE_SLOT', '1234567890')
     const { container } = render(<AdSlot />)
