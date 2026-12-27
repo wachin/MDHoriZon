@@ -72,7 +72,9 @@ describe('App', { timeout: 30_000 }, () => {
         ?.getAttribute('content'),
     ).toMatch(/AppImage/)
 
-    // The shell is English; this article is not.
+    // The upload description is for indexing (the meta tag), not repeated at the top of the article.
+    expect(document.querySelector('.article-description')).toBeNull()
+    // The shell is Spanish at /; this article is Spanish too.
     expect(document.documentElement.lang).toBe('es')
   })
 

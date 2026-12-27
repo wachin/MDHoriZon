@@ -127,22 +127,19 @@ export function ArticleView({
           <TableOfContents headings={headings} />
         </div>
 
-        {(meta !== '' || article.description !== undefined) && (
-          <header className="article-meta">
-            {meta !== '' && <p className="article-meta-line">{meta}</p>}
-            {article.description !== undefined && (
-              <p className="article-description">{article.description}</p>
-            )}
-            <button
-              type="button"
-              className="bookmark-button"
-              aria-pressed={bookmarked}
-              onClick={() => toggleBookmark(article.id)}
-            >
-              {bookmarked ? t('saved') : t('save')}
-            </button>
-          </header>
-        )}
+        {/* The frontmatter `description` is the meta description for search engines and the summary on
+            cards; it is not repeated at the top of the article itself. */}
+        <header className="article-meta">
+          {meta !== '' && <p className="article-meta-line">{meta}</p>}
+          <button
+            type="button"
+            className="bookmark-button"
+            aria-pressed={bookmarked}
+            onClick={() => toggleBookmark(article.id)}
+          >
+            {bookmarked ? t('saved') : t('save')}
+          </button>
+        </header>
 
         <article ref={element}>
           {!hasLevelOneHeading(article.body) && (
