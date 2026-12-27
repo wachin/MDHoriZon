@@ -12,6 +12,8 @@ import App from './App.tsx'
 import { registerServiceWorker } from './pwa/register'
 import { loadBundledContent, loadArticleBody } from './core/content/bundled'
 import { buildRoutes, resolveRoute } from './core/content/urls'
+import { historyArticle } from './core/content/history'
+import { languageOfArticle } from './i18n/language'
 
 // Before the first render: the theme is an attribute on `<html>`, so resolving it inside a component
 // would paint the wrong one for a frame.
@@ -36,7 +38,20 @@ async function start(): Promise<void> {
       buildRoutes(content.articles),
     )
 
-    if (route.kind === 'article') await loadArticleBody(route.article)
+    if (route.kind === 'article') {
+      await loadArticleBody(route.article)
+
+      // The history shown under every article is another article's body: load it too, so the hydrated
+      // page keeps the block the prerender wrote.
+      const history = historyArticle(
+        content.articles,
+        languageOfArticle(route.article),
+      )
+
+      if (history !== undefined && history.id !== route.article.id) {
+        await loadArticleBody(history)
+      }
+    }
   }
 
   const app = (

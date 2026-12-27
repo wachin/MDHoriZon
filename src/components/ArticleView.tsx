@@ -5,12 +5,14 @@ import { latestArticles, relatedArticles } from '../core/content/related'
 import type { ContentRoutes } from '../core/content/urls'
 import { articleHref, coverUrl, documentUrlOf } from '../core/content/urls'
 import { loadArticleBody } from '../core/content/bundled'
+import { historyArticle } from '../core/content/history'
 import { readHeadings } from '../core/navigation/headings'
 import type { ArticleHeading } from '../core/navigation/headings'
 import { HeadingNavigator } from './HeadingNavigator'
 import { MarkdownRenderer } from './MarkdownRenderer'
 import { RelatedArticles } from './RelatedArticles'
 import { ArticlePager } from './ArticlePager'
+import { HistoryBlock } from './HistoryBlock'
 import { TagCloud } from './TagCloud'
 import { relatedCards } from './relatedCards'
 import { useReadingState } from './useReadingState'
@@ -104,6 +106,7 @@ export function ArticleView({
   const bookmarked = reading.bookmarks.includes(article.id)
 
   const neighbours = relatedArticles(article, articles)
+  const history = historyArticle(articles, language)
   const related = relatedCards(
     neighbours.length > 0 ? neighbours : latestArticles(article, articles),
     {
@@ -156,6 +159,10 @@ export function ArticleView({
             neighbours.length > 0 ? 'relatedArticles' : 'latestArticles',
           )}
         />
+
+        {history !== undefined && history.id !== article.id && (
+          <HistoryBlock history={history} base={base} />
+        )}
 
         <ArticlePager
           article={article}

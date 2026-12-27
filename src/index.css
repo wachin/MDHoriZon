@@ -1000,3 +1000,30 @@ mark {
     overflow-y: auto;
   }
 }
+
+/* Phase 26: the history of the site under every article. */
+.history-block {
+  margin-block: 2rem 0;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--border-color);
+}
+
+.history-more {
+  display: block;
+  inline-size: 100%;
+  margin-block-start: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--link-color);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--link-color);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-more:hover,
+.history-more:focus-visible {
+  background: var(--surface);
+}

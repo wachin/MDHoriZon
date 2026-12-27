@@ -1429,6 +1429,19 @@ What this changes:
 
 ---
 
+## Phase 26 — The History of the Site Under Every Article
+
+- [x] The history is an article of its own in both languages (`ES/Varios/20190801-Historia-de-esta-pagina`
+      and `EN/Miscellaneous/20190801-History-of-this-page`), linked by `alternate`.
+- [x] Every published article shows the history of its language just after the related articles: the
+      excerpt up to the marked line, and a big "Leer más" / "Read more" button that reveals the rest in
+      place, images included.
+- [x] The block is not repeated on the history's own page.
+- [x] Tests: excerpt and rest, the button's `aria-expanded`, images resolved against the history's
+      document, both languages, and the block coming after the related articles.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not

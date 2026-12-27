@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 import { resetReadingState } from './core/navigation/reading-state'
@@ -118,6 +118,45 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     expect(tags.length).toBeGreaterThan(10)
     expect(hrefs.every((href) => href.startsWith('/en/search/'))).toBe(true)
     expect(hrefs.some((href) => href === '/en/search/?q=linux')).toBe(true)
+  })
+
+  it('an article shows its language’s history after the related articles; the button reveals the rest', () => {
+    go('/es/appimage/20260916-que-es-una-appimage/appimage/')
+
+    const related = document.querySelector('.related')
+    const block = document.querySelector('.history-block')
+
+    expect(block).not.toBeNull()
+    expect(
+      (related?.compareDocumentPosition(block!) ?? 0) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(block?.textContent).toContain('Historia de esta página')
+    expect(block?.textContent).not.toContain('Cuando supe que el Gobierno')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Leer más' }))
+
+    expect(block?.textContent).toContain('Cuando supe que el Gobierno')
+  })
+
+  it('the English article shows the English history', () => {
+    go('/en/appimage/20260916-what-is-an-appimage/appimage/')
+
+    const block = document.querySelector('.history-block')
+
+    expect(block?.textContent).toContain('History of this page')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Read more' }))
+
+    expect(block?.textContent).toContain(
+      'When I learned that President Rafael Correa',
+    )
+  })
+
+  it('the history page itself does not repeat the history block', () => {
+    go('/es/varios/20190801-historia-de-esta-pagina/historia-de-esta-pagina/')
+
+    expect(document.querySelector('.history-block')).toBeNull()
   })
 
   it('the site name links to the active home and the selector marks the active language', () => {
