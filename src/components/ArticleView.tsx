@@ -11,7 +11,7 @@ import { HeadingNavigator } from './HeadingNavigator'
 import { MarkdownRenderer } from './MarkdownRenderer'
 import { RelatedArticles } from './RelatedArticles'
 import { ArticlePager } from './ArticlePager'
-import { ArticleTags } from './ArticleTags'
+import { TagCloud } from './TagCloud'
 import { relatedCards } from './relatedCards'
 import { useReadingState } from './useReadingState'
 import { useLanguage, useText } from '../i18n/context'
@@ -168,12 +168,12 @@ export function ArticleView({
         />
 
         <div className="article-tags">
-          <ArticleTags article={article} articles={articles} base={base} />
+          <TagCloud articles={articles} base={base} />
         </div>
       </div>
 
       <aside className="tag-sidebar" aria-label={t('tagsTitle')}>
-        <ArticleTags article={article} articles={articles} base={base} />
+        <TagCloud articles={articles} base={base} />
       </aside>
     </div>
   )

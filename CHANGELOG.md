@@ -75,7 +75,7 @@ not part of this release.
 - **Cross-platform matrix (Phase 16, web columns)** — `scripts/validate-matrix.mjs` runs the built site in headless Chromium and validates Desktop Web, Mobile Web and Offline (Markdown, GFM, tables, wide tables, code, copy button, images, themes, navigation, security, no overflow). Android/iOS wait for Phases 18–20.
 - **Home page (Phase 23)** — newest first, 50-entry responsive mosaic with "See more…", right sidebar with an AdSense unit (slot configured by `VITE_ADSENSE_SLOT`) and a tag cloud (45 tags then "See more…").
 - **Language separation (Phase 24)** — `/es/` and `/en/` homes and article sets, language from the URL, es/en interface dictionary and dates, ES | EN selector (to the translation via `alternate`, else the other home), search and every list filtered by active language; `/` stays Spanish with canonical `/es/`, root out of the sitemap.
-- **Article tags (Phase 25)** — every article shows its own tags in the right-hand panel on wide screens (under the article on narrower ones), linking to the tag's search in the active language with its count.
+- **Article tags panel (Phase 25)** — every article shows the site's tag cloud (the same as the home page, active language: first 45 tags plus "See more…") in the right-hand panel on wide screens, and under the article on narrower ones.
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
 (offline library) are next; see `ROADMAP.md`.

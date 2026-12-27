@@ -1419,11 +1419,13 @@ What this changes:
 
 ## Phase 25 — The Article's Tags Panel
 
-- [x] Every article shows its own tags in a right-hand panel on wide screens (the third column that
-      already leaves the article centred there), in Spanish and in English.
-- [x] Each tag links to the tag's search in the active language, with the count of articles that carry it.
-- [x] On narrower screens (where there is no right column) the tags appear under the article instead.
-- [x] Tests: the panel lists the article's tags and its links stay in the active language.
+- [x] Every article shows the site's tag cloud — the same cloud as the home page, for the active
+      language — in the right-hand panel on wide screens, in Spanish and in English.
+- [x] Each tag links to the tag's search in the active language, with the count of articles that carry
+      it: the first 45 tags and "See more…" for the rest.
+- [x] On narrower screens (where there is no right column) the cloud appears under the article instead.
+- [x] Tests: the cloud lists every tag, reveals the rest with "See more…", and its links stay in the
+      active language; an article's panel shows the whole cloud.
 
 ---
 

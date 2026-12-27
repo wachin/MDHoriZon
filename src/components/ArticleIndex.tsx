@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import type { Article } from '../core/content/article'
 import type { ContentRoutes } from '../core/content/urls'
-import { buildTagIndex, newestFirst } from '../core/content/manifest'
+import { newestFirst } from '../core/content/manifest'
 import { articleHref, coverUrl } from '../core/content/urls'
 import { AdSlot } from './AdSlot'
+import { TagCloud } from './TagCloud'
 import { AppLink } from './AppLink'
 import { useReadingState } from './useReadingState'
 import { useLanguage, useText } from '../i18n/context'
 import { formatDate } from '../i18n/date'
-import { languageSearchPath } from '../i18n/language'
 
 export type ArticleIndexProps = {
   articles: readonly Article[]
@@ -16,9 +16,8 @@ export type ArticleIndexProps = {
   base: string
 }
 
-/** How many entries one "See more…" reveals, and how many tags the cloud shows before its own button. */
+/** How many entries one "See more…" reveals. */
 const PAGE = 50
-const TAGS_FIRST = 45
 
 /**
  * The home page: a mosaic of the newest articles, with the sidebar on the right (an ad slot and the
@@ -30,9 +29,7 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
   const t = useText()
   const ordered = newestFirst(articles)
   const [visible, setVisible] = useState(PAGE)
-  const [allTags, setAllTags] = useState(false)
 
-  const tags = buildTagIndex([...articles])
   const reading = useReadingState()
   const byId = new Map(articles.map((article) => [article.id, article]))
   const recent = reading.recent
@@ -44,7 +41,6 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
 
   const shown = ordered.slice(0, visible)
   const remaining = ordered.length - shown.length
-  const tagsShown = allTags ? tags : tags.slice(0, TAGS_FIRST)
 
   return (
     <div className="index-layout">
@@ -134,27 +130,7 @@ export function ArticleIndex({ articles, routes, base }: ArticleIndexProps) {
 
       <aside className="index-sidebar" aria-label={t('adAndTags')}>
         <AdSlot />
-        <h2 className="index-sidebar-title">{t('tagsTitle')}</h2>
-        <p className="index-count tag-cloud">
-          {tagsShown.map(({ tag, articles: tagged }) => (
-            <AppLink
-              key={tag}
-              className="tag-chip"
-              href={`${languageSearchPath(language, base)}?q=${encodeURIComponent(tag)}`}
-            >
-              {tag} <span className="index-group-count">{tagged.length}</span>
-            </AppLink>
-          ))}
-        </p>
-        {tags.length > TAGS_FIRST && (
-          <button
-            type="button"
-            className="index-more"
-            onClick={() => setAllTags((value) => !value)}
-          >
-            {allTags ? t('showLess') : t('showMore')}
-          </button>
-        )}
+        <TagCloud articles={articles} base={base} />
       </aside>
     </div>
   )
