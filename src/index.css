@@ -436,6 +436,14 @@ body {
   font-weight: 400;
 }
 
+/* Phase 25: the count of articles next to a tag, in parentheses, in the accent colour so it reads as
+   a number and not as part of the tag. The accent has the WCAG AA contrast pair with the background
+   in both themes (theme.test.ts). */
+.tag-chip .index-group-count {
+  color: var(--link-color);
+  font-weight: 600;
+}
+
 .index-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
