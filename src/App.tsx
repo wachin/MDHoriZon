@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { AppLink } from './components/AppLink'
 import { ArticleIndex } from './components/ArticleIndex'
 import { ArticleView } from './components/ArticleView'
 import { HeaderSearch } from './components/HeaderSearch'
@@ -7,6 +6,7 @@ import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { NotFound } from './components/NotFound'
 import { OfflineStatus } from './components/OfflineStatus'
 import { Footer } from './components/Footer'
+import { SiteTitle } from './components/SiteTitle'
 import { PrivacyPage } from './components/PrivacyPage'
 import { ReadingProgress } from './components/ReadingProgress'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
@@ -129,9 +129,7 @@ function Shell({
       <ReadingProgress />
 
       <header className="page-header">
-        <div className="site-title">
-          <AppLink href={languageHomePath(language, base)}>MDHoriZon</AppLink>
-        </div>
+        <SiteTitle base={base} />
         <HeaderSearch
           key={language}
           articles={articles}

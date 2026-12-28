@@ -296,11 +296,20 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     ).not.toBeNull()
   })
 
-  it('the site name links to the active home and the selector marks the active language', () => {
+  it('the site name links to the deployment root, and the selector marks the active language', () => {
     go('/en/')
 
+    // The author asked the name to go to https://wachin.github.io/MDHoriZon/ (the root in tests).
     expect(document.querySelector('.site-title a')?.getAttribute('href')).toBe(
-      '/en/',
+      '/',
+    )
+    expect(
+      document
+        .querySelector('.site-title-full')
+        ?.textContent?.replace(/\s+/g, ' '),
+    ).toBe('Proyecto Facilitar el Software Libre en el Ecuador')
+    expect(document.querySelector('.site-title-short')?.textContent).toBe(
+      'PFSLE',
     )
 
     const current = document.querySelector(

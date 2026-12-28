@@ -1494,6 +1494,20 @@ What this changes:
 
 ---
 
+## Phase 31 — The Site's Name in the Header
+
+- [x] The header shows «Proyecto Facilitar el Software Libre en el Ecuador» on two lines, left-aligned
+      with the page content; on a phone (below 40 rem) only the initials «PFSLE».
+- [x] The link goes to the deployment root (`https://wachin.github.io/MDHoriZon/`) in both languages;
+      the full name is the link's accessible label and `title`.
+- [x] The two lines take the height the old single 24 px line had (1.125 rem, line-height 1.15); the
+      header is no longer capped at the 64 rem layout width on wide screens, so the name starts at the
+      left edge.
+- [x] Tests: the two lines and the initials, the root link, the label; measured in the browser at 1360,
+      1511, 768 and 390 px.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not

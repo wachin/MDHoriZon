@@ -82,6 +82,7 @@ not part of this release.
 - **Footer (Phase 29)** — every page ends with icon links to the author's X, Facebook, Instagram, YouTube, email, GitHub, and the site's home, labelled on hover and in the active language.
 - **Privacy and cookies & footer legal line (Phase 30)** — `/es/privacy/` and `/en/privacy/` (plus the `/privacy/` root alias) as fixed, localised pages rendered from Markdown in `src/privacy/`, in the sitemap; the footer shows «© 2027 Washington Indacochea Delgado · GPL-3.0 | Privacidad y cookies» with the privacy link.
 - **Home mosaic columns (Phase 23 update)** — 2 cards per row on phones, 3 on tablets, 4 on the 1360×768 monitor (also at the usual 90 % browser zoom), 5 from 1600 px and 6 from 1920 px, with larger covers.
+- **Site name in the header (Phase 31)** — «Proyecto Facilitar el Software Libre en el Ecuador» on two lines, left-aligned with the content, «PFSLE» on phones, linking to the site root.
 - **Content: tags rewritten from the titles** — all 132 article pairs (ES and EN) re-tagged with concrete, title-derived tags (multi-word tags included, e.g. `visual studio code`, `dispositivos usb`, `inteligencia artificial` / `artificial intelligence`); generic leftovers (`apt`, `token`, unrelated distros) removed, and the English side mirrors the Spanish one.
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
