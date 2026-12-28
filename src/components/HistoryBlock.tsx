@@ -1,9 +1,14 @@
 import { useEffect, useId, useState } from 'react'
 import type { Article } from '../core/content/article'
 import { loadArticleBody } from '../core/content/bundled'
-import { demoteLead, splitHistory } from '../core/content/history'
+import {
+  demoteLead,
+  HISTORY_TOGGLE_HREF,
+  splitHistory,
+} from '../core/content/history'
 import { documentUrlOf } from '../core/content/urls'
 import { useText } from '../i18n/context'
+import { HistoryContext } from './history-context'
 import { MarkdownRenderer } from './MarkdownRenderer'
 
 /**
@@ -44,14 +49,24 @@ export function HistoryBlock({
   if (lead === '') return null
 
   const documentUrl = documentUrlOf(history, base)
+  // The "Leer más" placeholder goes at the end of the excerpt's last paragraph — the same line as the
+  // text — and the renderer turns it into the real button (see Link).
+  const excerpt =
+    rest === '' ? lead : `${lead} [${t('readMore')}](${HISTORY_TOGGLE_HREF})`
 
   return (
     <section className="history-block">
-      <MarkdownRenderer documentUrl={documentUrl}>
-        {demoteLead(lead)}
-      </MarkdownRenderer>
-      {rest !== '' && (
-        <>
+      <HistoryContext.Provider
+        value={{
+          expanded,
+          controlsId: id,
+          toggle: () => setExpanded((value) => !value),
+        }}
+      >
+        <MarkdownRenderer documentUrl={documentUrl}>
+          {demoteLead(excerpt)}
+        </MarkdownRenderer>
+        {rest !== '' && (
           <div id={id} hidden={!expanded}>
             {expanded && (
               <MarkdownRenderer documentUrl={documentUrl}>
@@ -59,17 +74,8 @@ export function HistoryBlock({
               </MarkdownRenderer>
             )}
           </div>
-          <button
-            type="button"
-            className="history-more"
-            aria-expanded={expanded}
-            aria-controls={id}
-            onClick={() => setExpanded((value) => !value)}
-          >
-            {expanded ? t('readLess') : t('readMore')}
-          </button>
-        </>
-      )}
+        )}
+      </HistoryContext.Provider>
     </section>
   )
 }

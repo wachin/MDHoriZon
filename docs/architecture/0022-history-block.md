@@ -37,3 +37,19 @@
   rest ("Cuando supe que el Gobierno…") and its images are there; the EN article shows "History of this
   page" / "Read more"; the history page has no block; no runtime errors.
 - `npm run lint`, `typecheck`, `format:check`, `test` (543) and `build` (265 pages) pass.
+
+## Update — the button inline after the text
+
+The author asked that the "Leer más" control sit **directly after** the last sentence of the excerpt (not
+below it) and be a **rectangular button of its own size**, not a full-width bar.
+
+- `HistoryBlock` appends a placeholder link (`[Leer más…](#historia-leer-mas)`) to the end of the
+  excerpt's last paragraph, so it is in the flow of the text; `Link` sees that exact href inside the
+  block's context (`HistoryContext`) and renders a real `<button class="history-more">` instead of an
+  anchor. It carries `aria-expanded` and `aria-controls`, and it disappears once the rest is shown.
+- The label comes from the dictionary (`Leer más…` / `Read more…`), not from the markdown, so the
+  history article's own body is untouched.
+- CSS: `display: inline-block`, auto width, small padding and a border — measured in the browser at
+  1360 px: 111 px wide inside a 736 px paragraph, right after "…fue creciendo con el tiempo.".
+- Tests updated: the button is inside `.history-block p`, hides the rest until clicked, disappears after
+  the click, keeps the image check; `App.language.test.tsx` uses the names `Leer más` / `Read more`.

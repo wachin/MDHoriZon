@@ -1434,8 +1434,8 @@ What this changes:
 - [x] The history is an article of its own in both languages (`ES/Varios/20190801-Historia-de-esta-pagina`
       and `EN/Miscellaneous/20190801-History-of-this-page`), linked by `alternate`.
 - [x] Every published article shows the history of its language just after the related articles: the
-      excerpt up to the marked line, and a big "Leer más" / "Read more" button that reveals the rest in
-      place, images included.
+      excerpt up to the marked line, and an inline rectangular "Leer más…" / "Read more…" button right
+      after the excerpt's last sentence that reveals the rest in place, images included.
 - [x] The block is not repeated on the history's own page.
 - [x] Tests: excerpt and rest, the button's `aria-expanded`, images resolved against the history's
       document, both languages, and the block coming after the related articles.

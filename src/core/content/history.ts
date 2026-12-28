@@ -14,6 +14,9 @@ const HISTORY_IDS: Record<Language, string> = {
 /** The line that marks where the excerpt shown under every article ends. It never reaches the DOM. */
 export const HISTORY_MARKER = '<!-- leer-mas -->'
 
+/** The in-page link HistoryBlock appends to the excerpt; the renderer turns it into the real button. */
+export const HISTORY_TOGGLE_HREF = '#historia-leer-mas'
+
 export function historyArticle(
   articles: readonly Article[],
   language: Language,

@@ -134,7 +134,7 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     expect(block?.textContent).toContain('Historia de esta página')
     expect(block?.textContent).not.toContain('Cuando supe que el Gobierno')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Leer más' }))
+    fireEvent.click(screen.getByRole('button', { name: /Leer más/ }))
 
     expect(block?.textContent).toContain('Cuando supe que el Gobierno')
   })
@@ -146,7 +146,7 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
 
     expect(block?.textContent).toContain('History of this page')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Read more' }))
+    fireEvent.click(screen.getByRole('button', { name: /Read more/ }))
 
     expect(block?.textContent).toContain(
       'When I learned that President Rafael Correa',

@@ -19,8 +19,12 @@ describe('the history block', () => {
     expect(container.textContent).toContain('Hola.')
     expect(container.textContent).not.toContain('Cuando supe')
 
-    const button = screen.getByRole('button', { name: 'Read more' })
+    // The button lives inside the excerpt's own paragraph, right after the text.
+    const button = screen.getByRole('button', { name: /Read more/ })
 
+    expect(
+      container.querySelector('.history-block p button.history-more'),
+    ).not.toBeNull()
     expect(button.getAttribute('aria-expanded')).toBe('false')
 
     fireEvent.click(button)
@@ -29,11 +33,8 @@ describe('the history block', () => {
     expect(container.querySelector('img')?.getAttribute('src')).toBe(
       '/MDHoriZon/content/ES/Varios/20190801-h/images/image_001.webp',
     )
-    expect(
-      screen
-        .getByRole('button', { name: 'Read less' })
-        .getAttribute('aria-expanded'),
-    ).toBe('true')
+    // Once the rest is shown, the button is gone.
+    expect(screen.queryByRole('button', { name: /Read more/ })).toBeNull()
   })
 
   it('loads the history body when only its metadata is present (client navigation)', async () => {
@@ -57,6 +58,6 @@ describe('the history block', () => {
       </LanguageProvider>,
     )
 
-    expect(screen.getByRole('button', { name: 'Leer más' })).toBeDefined()
+    expect(screen.getByRole('button', { name: /Leer más/ })).toBeDefined()
   })
 })
