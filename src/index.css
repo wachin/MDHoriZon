@@ -892,22 +892,35 @@ mark {
   min-block-size: 6rem;
 }
 
-/* Small screens: 3 per row; medium: 4; from the sidebar breakpoint on, as many 13 rem cards as fit:
-   4 at 1360 px, 6 at 1920, more on a larger monitor. */
+/* Two cards per row on a phone; tablets 3; the 1360×768 monitor (also at the usual 90 % browser zoom,
+   ~1511 CSS px) 4, with larger covers; wider monitors 5 from 100 rem and 6 from 120 rem. The steps are
+   fixed on purpose: auto-fill at 13 rem fitted a fifth card at 1360 px with that zoom. */
 .index-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
+  .index-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 84rem) {
   .index-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 100rem) {
   .index-grid {
-    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 120rem) {
+  .index-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

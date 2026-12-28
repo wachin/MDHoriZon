@@ -22,3 +22,14 @@
    build provides a slot id in `VITE_ADSENSE_SLOT` (a repository variable in the deploy workflow). Without
    it the sidebar shows no ad and no empty box — no fake slot, no layout shift.
 6. The "Recently read" and "Bookmarks" strip stays above the mosaic.
+
+## Update — the number of cards per row
+
+The author asked for 4 cards per row on the 1360×768 monitor (5 were showing at the browser's usual
+90 % zoom, about 1511 CSS px) and 2 per row on a phone (3 were showing), so the covers read larger.
+
+- The grid is fixed per breakpoint instead of `auto-fill` at 13 rem: **2** columns below 40 rem, **3**
+  from 40 rem, **4** from 84 rem (the 1360 monitor and its zoomed viewport are below the next step),
+  **5** from 100 rem and **6** from 120 rem. The sidebar and `#root` rules are unchanged.
+- Measured in headless Chromium on the built home page: 390 px → 2 columns (165 px cards), 768 px → 3,
+  1024/1280 px → 3, 1360 px → 4 (235 px), 1511 px → 4 (273 px), 1600 px → 5, 1920 px → 6.

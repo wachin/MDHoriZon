@@ -1385,8 +1385,9 @@ What this changes:
 ## Phase 23 — Home Page Browsing and Sidebar
 
 - [x] Order the home page newest first (date from the folder; undated entries last).
-- [x] Show 50 entries in a responsive mosaic: 3 per row on small screens, 4–5 on medium, as many as fit on
-      large monitors.
+- [x] Show 50 entries in a responsive mosaic: 2 per row on phones, 3 on tablets, 4 on the 1360×768
+      monitor (also at the usual 90 % zoom), 5 from 100 rem and 6 from 120 rem, with large covers; "See
+      more…" reveals the next 50.
 - [x] A "See more…" button loads the next 50 entries.
 - [x] A right-hand sidebar on the home page with a Google AdSense slot at the top.
 - [x] A tag cloud with each tag's count: the first 45 tags, plus "See more…" for the rest.
