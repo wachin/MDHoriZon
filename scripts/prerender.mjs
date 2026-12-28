@@ -76,6 +76,7 @@ writeFileSync(
     site,
     (article) => server.articleHref(server.routes, article, base),
     site.homes,
+    site.pages,
   ),
 )
 writeFileSync(join(dist, 'robots.txt'), server.buildRobotsText(site))

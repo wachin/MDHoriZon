@@ -1477,6 +1477,22 @@ What this changes:
 
 ---
 
+## Phase 30 — Privacy and Cookies Page and the Footer's Legal Line
+
+- [x] The footer shows the line «© 2027 Washington Indacochea Delgado · GPL-3.0 | Privacidad y cookies»
+      (English: «… | Privacy and cookies») under the icons; the privacy link is a real link.
+- [x] The privacy page is a fixed page of the site (not an article): `/es/privacy/`, `/en/privacy/`, and
+      the root alias `/privacy/` (Spanish, canonical `/es/privacy/`, like `/`), localised, with its own
+      head, hreflang alternates, language switcher, sitemap entries, no comments and no history block.
+- [x] Its text, in `src/privacy/*.md`, describes what MDHoriZon really does: no cookies of its own; local
+      storage for the theme and reading (keys named); the offline cache; Disqus, Google AdSense, GitHub
+      Pages and YouTube as third parties; no own analytics; contact and GitHub; GPL-3.0.
+- [x] Tests: the privacy page in both languages (services named, links), the routes, canonical and
+      alternates, the language switcher between the privacy pages, the sitemap entries, and the footer's
+      legal line and link.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not

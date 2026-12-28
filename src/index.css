@@ -1076,3 +1076,16 @@ mark {
   inline-size: 1.4rem;
   block-size: 1.4rem;
 }
+
+/* Phase 30: the privacy and cookies page and the legal line of the footer. */
+.privacy {
+  max-inline-size: var(--reading-width);
+  margin-inline: auto;
+}
+
+.footer-legal {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}

@@ -3,6 +3,7 @@ import {
   DEFAULT_LANGUAGE,
   isLanguage,
   languageHomePath,
+  languagePrivacyPath,
   otherLanguage,
 } from '../../i18n/language'
 import type { Language } from '../../i18n/language'
@@ -21,6 +22,7 @@ import { DEFAULT_COVER, DEFAULT_COVER_PATH, coverFor } from './defaults'
 export type Route =
   | { kind: 'index'; language: Language; root: boolean }
   | { kind: 'search'; language: Language }
+  | { kind: 'privacy'; language: Language; root: boolean }
   | { kind: 'article'; article: Article }
   | { kind: 'missing' }
 
@@ -125,6 +127,10 @@ export function languageSwitchHref(
     return articleHref(routes, alternate, base)
   }
 
+  if (route.kind === 'privacy') {
+    return languagePrivacyPath(otherLanguage(language), base)
+  }
+
   return languageHomePath(otherLanguage(language), base)
 }
 
@@ -174,6 +180,16 @@ export function resolveRoute(
     return {
       kind: 'search',
       language: isLanguage(search[1]) ? search[1] : DEFAULT_LANGUAGE,
+    }
+  }
+
+  const privacy = /^(?:(es|en)\/)?privacy$/.exec(rest)
+
+  if (privacy !== null) {
+    return {
+      kind: 'privacy',
+      language: isLanguage(privacy[1]) ? privacy[1] : DEFAULT_LANGUAGE,
+      root: privacy[1] === undefined,
     }
   }
 

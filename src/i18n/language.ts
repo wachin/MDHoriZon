@@ -60,3 +60,8 @@ export function tagSearchHref(
 ): string {
   return `${languageSearchPath(language, base)}?tag=${encodeURIComponent(tag)}`
 }
+
+/** Where the privacy and cookies page of a language lives, e.g. `/MDHoriZon/en/privacy/`. */
+export function languagePrivacyPath(language: Language, base: string): string {
+  return `${languageHomePath(language, base)}privacy/`
+}

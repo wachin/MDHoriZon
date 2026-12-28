@@ -7,6 +7,7 @@ import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { NotFound } from './components/NotFound'
 import { OfflineStatus } from './components/OfflineStatus'
 import { Footer } from './components/Footer'
+import { PrivacyPage } from './components/PrivacyPage'
 import { ReadingProgress } from './components/ReadingProgress'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { usePathname } from './components/router'
@@ -31,6 +32,7 @@ import { useText } from './i18n/context'
 import {
   applyHead,
   articleHead,
+  privacyHead,
   defaultOrigins,
   indexHead,
   notFoundHead,
@@ -52,7 +54,13 @@ const byId = new Map(content.articles.map((article) => [article.id, article]))
 
 function languageOfRoute(route: Route, pathname: string): Language {
   if (route.kind === 'article') return languageOfArticle(route.article)
-  if (route.kind === 'index' || route.kind === 'search') return route.language
+  if (
+    route.kind === 'index' ||
+    route.kind === 'search' ||
+    route.kind === 'privacy'
+  ) {
+    return route.language
+  }
 
   return languageOfPath(pathname, base)
 }
@@ -79,9 +87,11 @@ function App({ initialPathname }: { initialPathname?: string } = {}) {
         ? articleHead(route.article, origins, routes, alternate)
         : route.kind === 'search'
           ? searchHead(origins, language)
-          : route.kind === 'index'
-            ? indexHead(origins, language)
-            : notFoundHead(origins, language),
+          : route.kind === 'privacy'
+            ? privacyHead(origins, language)
+            : route.kind === 'index'
+              ? indexHead(origins, language)
+              : notFoundHead(origins, language),
     )
   }, [pathname, route, language, alternate])
 
@@ -154,6 +164,7 @@ function Shell({
         {route.kind === 'search' && (
           <SearchView articles={articles} routes={routes} base={base} />
         )}
+        {route.kind === 'privacy' && <PrivacyPage base={base} />}
         {route.kind === 'missing' && <NotFound base={base} />}
       </main>
 

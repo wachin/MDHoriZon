@@ -20,6 +20,10 @@ const en = {
   socialLabel: 'Social networks and contact',
   email: 'Email',
   website: 'Website',
+  footerCopyright: '© 2027 Washington Indacochea Delgado · GPL-3.0',
+  privacyLink: 'Privacy and cookies',
+  privacyDescription:
+    'What MDHoriZon stores in your browser and which third-party services, such as Disqus, Google AdSense and GitHub Pages, may process data.',
   remainingLeft: '({count} left)',
   searchTitle: 'Search',
   searchPlaceholder: 'Search on MDHoriZon…',
@@ -94,6 +98,10 @@ const es: Record<TextKey, string> = {
   socialLabel: 'Redes sociales y contacto',
   email: 'Correo electrónico',
   website: 'Sitio web',
+  footerCopyright: '© 2027 Washington Indacochea Delgado · GPL-3.0',
+  privacyLink: 'Privacidad y cookies',
+  privacyDescription:
+    'Qué guarda MDHoriZon en tu navegador y qué servicios de terceros, como Disqus, Google AdSense y GitHub Pages, pueden tratar datos.',
   remainingLeft: '(quedan {count})',
   searchTitle: 'Buscar',
   searchPlaceholder: 'Buscar en MDHoriZon…',

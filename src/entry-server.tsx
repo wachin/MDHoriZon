@@ -5,12 +5,17 @@ import {
   defaultOrigins,
   indexHead,
   notFoundHead,
+  privacyHead,
   searchHead,
 } from './seo/head'
 import type { PageHead } from './seo/head'
 import { loadBundledContent } from './core/content/bundled'
 import { articleHref, buildRoutes, resolveRoute } from './core/content/urls'
-import { languageHomePath, languageOfPath } from './i18n/language'
+import {
+  languageHomePath,
+  languageOfPath,
+  languagePrivacyPath,
+} from './i18n/language'
 import type { Article } from './core/content/article'
 
 /**
@@ -36,6 +41,9 @@ export function publishedPaths(): string[] {
     base,
     languageHomePath('es', base),
     languageHomePath('en', base),
+    `${base}privacy/`,
+    languagePrivacyPath('es', base),
+    languagePrivacyPath('en', base),
     ...content.articles.map((article) => articleHref(routes, article, base)),
   ]
 }
@@ -70,6 +78,14 @@ export function render(pathname: string): Rendering {
     }
   }
 
+  if (route.kind === 'privacy') {
+    return {
+      html,
+      head: privacyHead(origins, route.language),
+      dataPathname: pathname,
+    }
+  }
+
   return {
     html,
     head: indexHead(origins, route.language),
@@ -90,12 +106,14 @@ export function siteInfo(): {
   base: string
   origin: string
   homes: string[]
+  pages: string[]
   articles: Array<Pick<Article, 'id' | 'path' | 'date'>>
 } {
   return {
     base,
     origin: origins.origin,
     homes: [languageHomePath('es', base), languageHomePath('en', base)],
+    pages: [languagePrivacyPath('es', base), languagePrivacyPath('en', base)],
     articles: content.articles.map(({ id, path, date }) => ({
       id,
       path,

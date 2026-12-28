@@ -62,4 +62,19 @@ describe('the footer', () => {
       screen.getByRole('navigation', { name: 'Redes sociales y contacto' }),
     ).toBeDefined()
   })
+
+  it('shows the copyright line and the privacy link under the icons', () => {
+    render(<Footer base="/MDHoriZon/" />)
+
+    const legal = document.querySelector('.footer-legal')
+
+    expect(legal?.textContent).toContain(
+      '© 2027 Washington Indacochea Delgado · GPL-3.0 |',
+    )
+    expect(
+      screen
+        .getByRole('link', { name: 'Privacy and cookies' })
+        .getAttribute('href'),
+    ).toBe('/MDHoriZon/en/privacy/')
+  })
 })

@@ -17,6 +17,7 @@ export function buildSitemap(
   origins: Origins,
   pathFor: (article: Article) => string,
   homePaths: readonly string[],
+  extraPages: readonly string[] = [],
 ): string {
   const entries: string[] = []
 
@@ -25,6 +26,12 @@ export function buildSitemap(
   for (const home of homePaths) {
     entries.push(
       `  <url>\n    <loc>${escapeXml(absoluteUrl(origins, home))}</loc>\n  </url>`,
+    )
+  }
+
+  for (const page of extraPages) {
+    entries.push(
+      `  <url>\n    <loc>${escapeXml(absoluteUrl(origins, page))}</loc>\n  </url>`,
     )
   }
 

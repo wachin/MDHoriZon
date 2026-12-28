@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 import { resetReadingState } from './core/navigation/reading-state'
@@ -6,6 +6,7 @@ import { loadBundledContent } from './core/content/bundled'
 import { normalizeForSearch } from './core/content/search'
 
 const go = (path: string): void => {
+  cleanup()
   window.history.replaceState(null, '', path)
   render(<App />)
 }
@@ -240,6 +241,59 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     expect(
       footer?.querySelector('a[href="/es/"]')?.getAttribute('aria-label'),
     ).toBe('Sitio web')
+  })
+
+  it('the privacy page is served in both languages and from the root alias', () => {
+    go('/es/privacy/')
+
+    expect(document.querySelector('#main-content h1')?.textContent).toContain(
+      'Privacidad y cookies',
+    )
+    expect(document.title).toBe('Privacidad y cookies — MDHoriZon')
+    expect(
+      document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+    ).toMatch(/\/es\/privacy\/$/)
+    expect(document.querySelector('.history-block')).toBeNull()
+    expect(document.querySelector('.comments')).toBeNull()
+    expect(
+      document.querySelector('.footer-legal a')?.getAttribute('href'),
+    ).toBe('/es/privacy/')
+    expect(document.querySelector('.footer-legal')?.textContent).toContain(
+      '© 2027 Washington Indacochea Delgado · GPL-3.0',
+    )
+
+    go('/en/privacy/')
+
+    expect(document.querySelector('#main-content h1')?.textContent).toContain(
+      'Privacy and cookies',
+    )
+    expect(document.title).toBe('Privacy and cookies — MDHoriZon')
+    expect(
+      document.querySelector('.footer-legal a')?.getAttribute('href'),
+    ).toBe('/en/privacy/')
+
+    go('/privacy/')
+
+    expect(document.querySelector('#main-content h1')?.textContent).toContain(
+      'Privacidad y cookies',
+    )
+    expect(
+      document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+    ).toMatch(/\/es\/privacy\/$/)
+  })
+
+  it('the language selector takes the privacy page to the other language’s privacy page', () => {
+    go('/es/privacy/')
+
+    expect(
+      document.querySelector('.language-switcher a[href="/en/privacy/"]'),
+    ).not.toBeNull()
+
+    go('/en/privacy/')
+
+    expect(
+      document.querySelector('.language-switcher a[href="/es/privacy/"]'),
+    ).not.toBeNull()
   })
 
   it('the site name links to the active home and the selector marks the active language', () => {

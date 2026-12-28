@@ -3,6 +3,7 @@ import { coverUrl, articleHref } from '../core/content/urls'
 import {
   DEFAULT_LANGUAGE,
   languageHomePath,
+  languagePrivacyPath,
   languageSearchPath,
 } from '../i18n/language'
 import type { Language } from '../i18n/language'
@@ -72,10 +73,14 @@ function meta(
   return { tag: 'meta', attrs: { [kind]: property, content } }
 }
 
-/** The `hreflang` set of a language-neutral page: both homes, `x-default` to Spanish. */
-function homeAlternates(origins: Origins): HeadTag[] {
-  const es = absoluteUrl(origins, languageHomePath('es', origins.base))
-  const en = absoluteUrl(origins, languageHomePath('en', origins.base))
+/** The `hreflang` set of a language-neutral page: both language paths, `x-default` to Spanish. */
+function alternatesOf(
+  origins: Origins,
+  esPath: string,
+  enPath: string,
+): HeadTag[] {
+  const es = absoluteUrl(origins, esPath)
+  const en = absoluteUrl(origins, enPath)
 
   return [
     { tag: 'link', attrs: { rel: 'alternate', hreflang: 'es', href: es } },
@@ -87,12 +92,22 @@ function homeAlternates(origins: Origins): HeadTag[] {
   ]
 }
 
+/** Both homes — the alternates of the homes, search, and not-found pages. */
+function homeAlternates(origins: Origins): HeadTag[] {
+  return alternatesOf(
+    origins,
+    languageHomePath('es', origins.base),
+    languageHomePath('en', origins.base),
+  )
+}
+
 function simplePageHead(
   origins: Origins,
   language: Language,
   path: string,
   title: string,
   description: string,
+  alternates?: { es: string; en: string },
 ): PageHead {
   const canonical = absoluteUrl(origins, path)
 
@@ -108,7 +123,9 @@ function simplePageHead(
       meta('og:type', 'website', 'property'),
       meta('og:url', canonical, 'property'),
       meta('og:site_name', SITE_NAME, 'property'),
-      ...homeAlternates(origins),
+      ...(alternates === undefined
+        ? homeAlternates(origins)
+        : alternatesOf(origins, alternates.es, alternates.en)),
     ],
   }
 }
@@ -140,6 +157,23 @@ export function searchHead(
     languageSearchPath(language, origins.base),
     `${text(language, 'searchPageTitle')} — ${SITE_NAME}`,
     text(language, 'homeDescription'),
+  )
+}
+
+export function privacyHead(
+  origins: Origins,
+  language: Language = DEFAULT_LANGUAGE,
+): PageHead {
+  return simplePageHead(
+    origins,
+    language,
+    languagePrivacyPath(language, origins.base),
+    `${text(language, 'privacyLink')} — ${SITE_NAME}`,
+    text(language, 'privacyDescription'),
+    {
+      es: languagePrivacyPath('es', origins.base),
+      en: languagePrivacyPath('en', origins.base),
+    },
   )
 }
 

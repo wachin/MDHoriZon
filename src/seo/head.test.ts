@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { readArticle } from '../core/content/article'
 import { buildRoutes } from '../core/content/urls'
-import { applyHead, articleHead, headToHtml, indexHead } from './head'
+import {
+  applyHead,
+  articleHead,
+  headToHtml,
+  indexHead,
+  privacyHead,
+} from './head'
 import { buildRobotsText, buildSitemap } from './sitemap'
 
 const origins = { base: '/MDHoriZon/', origin: 'https://example.test' }
@@ -119,6 +125,49 @@ describe('the page head', () => {
     expect(
       document.head.querySelector('meta[name="theme-color"]'),
     ).not.toBeNull()
+  })
+})
+
+describe('the privacy page head', () => {
+  it('has a canonical per language, with the two languages and x-default to Spanish', () => {
+    const es = privacyHead(origins, 'es')
+
+    expect(es.canonical).toBe('https://example.test/MDHoriZon/es/privacy/')
+    expect(es.lang).toBe('es')
+    expect(es.title).toBe('Privacidad y cookies — MDHoriZon')
+    expect(attr(es.tags, 'hreflang', 'en')?.attrs.href).toBe(
+      'https://example.test/MDHoriZon/en/privacy/',
+    )
+    expect(attr(es.tags, 'hreflang', 'x-default')?.attrs.href).toBe(
+      es.canonical,
+    )
+
+    const en = privacyHead(origins, 'en')
+
+    expect(en.canonical).toBe('https://example.test/MDHoriZon/en/privacy/')
+    expect(en.lang).toBe('en')
+    expect(en.title).toBe('Privacy and cookies — MDHoriZon')
+  })
+
+  it('adds the extra pages it is given to the sitemap', () => {
+    const sitemap = buildSitemap(
+      [article],
+      origins,
+      (item) => `es/${item.id}/`,
+      [],
+      ['/MDHoriZon/es/privacy/', '/MDHoriZon/en/privacy/'],
+    )
+
+    expect(sitemap).toContain(
+      '<loc>https://example.test/MDHoriZon/es/privacy/</loc>',
+    )
+    expect(sitemap).toContain(
+      '<loc>https://example.test/MDHoriZon/en/privacy/</loc>',
+    )
+    // The build's extra pages are the language pages, so the root alias is not listed.
+    expect(sitemap).not.toContain(
+      '<loc>https://example.test/MDHoriZon/privacy/</loc>',
+    )
   })
 })
 
