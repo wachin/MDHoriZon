@@ -22,8 +22,8 @@ describe('the tag cloud', () => {
       'Tags',
     )
     expect(chips.map((chip) => chip.getAttribute('href'))).toEqual([
-      '/MDHoriZon/en/search/?q=linux',
-      '/MDHoriZon/en/search/?q=gimp',
+      '/MDHoriZon/en/search/?tag=linux',
+      '/MDHoriZon/en/search/?tag=gimp',
     ])
     expect(chips[0].textContent).toContain('(2)')
   })
@@ -39,7 +39,7 @@ describe('the tag cloud', () => {
       'Etiquetas',
     )
     expect(container.querySelector('.tag-chip')?.getAttribute('href')).toBe(
-      '/MDHoriZon/es/search/?q=linux',
+      '/MDHoriZon/es/search/?tag=linux',
     )
   })
 

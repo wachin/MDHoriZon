@@ -14,16 +14,15 @@ import { RelatedArticles } from './RelatedArticles'
 import { ArticlePager } from './ArticlePager'
 import { Comments } from './Comments'
 import { HistoryBlock } from './HistoryBlock'
+import { ArticleTags } from './ArticleTags'
 import { TagCloud } from './TagCloud'
 import { relatedCards } from './relatedCards'
-import { useReadingState } from './useReadingState'
 import { useLanguage, useText } from '../i18n/context'
 import { formatDate } from '../i18n/date'
 import {
   positionOf,
   rememberPosition,
   rememberRead,
-  toggleBookmark,
 } from '../core/navigation/reading-state'
 import { TableOfContents } from './TableOfContents'
 
@@ -103,9 +102,6 @@ export function ArticleView({
     }
   }, [article.id])
 
-  const reading = useReadingState()
-  const bookmarked = reading.bookmarks.includes(article.id)
-
   const neighbours = relatedArticles(article, articles)
   const history = historyArticle(articles, language)
   const related = relatedCards(
@@ -132,17 +128,11 @@ export function ArticleView({
         </div>
 
         {/* The frontmatter `description` is the meta description for search engines and the summary on
-            cards; it is not repeated at the top of the article itself. */}
+            cards; it is not repeated at the top of the article itself. The article's own tags take the
+            place the Save button had (Phase 28). */}
         <header className="article-meta">
           {meta !== '' && <p className="article-meta-line">{meta}</p>}
-          <button
-            type="button"
-            className="bookmark-button"
-            aria-pressed={bookmarked}
-            onClick={() => toggleBookmark(article.id)}
-          >
-            {bookmarked ? t('saved') : t('save')}
-          </button>
+          <ArticleTags tags={article.tags} articles={articles} base={base} />
         </header>
 
         <article ref={element}>

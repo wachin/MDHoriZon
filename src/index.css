@@ -1033,3 +1033,8 @@ mark {
   padding-block-start: 1rem;
   border-block-start: 1px solid var(--border-color);
 }
+
+/* Phase 28: the article's own tags in its header (where the Save button was). */
+.article-tags-line {
+  margin-block-start: 0.5rem;
+}

@@ -2,6 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 import { resetReadingState } from './core/navigation/reading-state'
+import { loadBundledContent } from './core/content/bundled'
+import { normalizeForSearch } from './core/content/search'
 
 const go = (path: string): void => {
   window.history.replaceState(null, '', path)
@@ -106,7 +108,7 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     // The whole cloud of the language, not only the article's own tags.
     expect(tags.length).toBeGreaterThan(10)
     expect(hrefs.every((href) => href.startsWith('/es/search/'))).toBe(true)
-    expect(hrefs.some((href) => href === '/es/search/?q=linux')).toBe(true)
+    expect(hrefs.some((href) => href === '/es/search/?tag=linux')).toBe(true)
   })
 
   it('the English article shows its tags linking to the English search', () => {
@@ -117,7 +119,7 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
 
     expect(tags.length).toBeGreaterThan(10)
     expect(hrefs.every((href) => href.startsWith('/en/search/'))).toBe(true)
-    expect(hrefs.some((href) => href === '/en/search/?q=linux')).toBe(true)
+    expect(hrefs.some((href) => href === '/en/search/?tag=linux')).toBe(true)
   })
 
   it('an article shows its language’s history after the related articles; the button reveals the rest', () => {
@@ -157,6 +159,70 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     go('/es/varios/20190801-historia-de-esta-pagina/historia-de-esta-pagina/')
 
     expect(document.querySelector('.history-block')).toBeNull()
+  })
+
+  it('a tag opens only the articles of its language that carry it — including a two-word tag', () => {
+    const content = loadBundledContent()
+    const expected = content.articles.filter(
+      (article) =>
+        article.language === 'es' &&
+        article.tags.some(
+          (tag) => normalizeForSearch(tag) === normalizeForSearch('linux'),
+        ),
+    ).length
+
+    go('/es/search/?tag=linux')
+
+    const results = [...document.querySelectorAll('.search-result-link')]
+
+    expect(results).toHaveLength(expected)
+    expect(
+      results.every((link) =>
+        (link.getAttribute('href') ?? '').startsWith('/es/'),
+      ),
+    ).toBe(true)
+    expect(
+      document.querySelector('.search [role="status"]')?.textContent,
+    ).toContain('etiqueta')
+  })
+
+  it('a two-word tag lists exactly its tagged articles', () => {
+    const content = loadBundledContent()
+    const expected = content.articles.filter(
+      (article) =>
+        article.language === 'es' &&
+        article.tags.some(
+          (tag) =>
+            normalizeForSearch(tag) === normalizeForSearch('diseño gráfico'),
+        ),
+    ).length
+
+    expect(expected).toBeGreaterThan(0)
+
+    go(`/es/search/?tag=${encodeURIComponent('diseño gráfico')}`)
+
+    expect(document.querySelectorAll('.search-result-link')).toHaveLength(
+      expected,
+    )
+  })
+
+  it('an article’s header shows its tags where the Save button was', () => {
+    go('/es/appimage/20260916-que-es-una-appimage/appimage/')
+
+    expect(document.querySelector('.bookmark-button')).toBeNull()
+
+    const tags = [
+      ...document.querySelectorAll(
+        '.article-meta .article-tags-line .tag-chip',
+      ),
+    ]
+
+    expect(tags.length).toBeGreaterThan(0)
+    expect(
+      tags.every((tag) =>
+        (tag.getAttribute('href') ?? '').startsWith('/es/search/?tag='),
+      ),
+    ).toBe(true)
   })
 
   it('the site name links to the active home and the selector marks the active language', () => {

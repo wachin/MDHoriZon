@@ -78,6 +78,7 @@ not part of this release.
 - **Article tags panel (Phase 25)** — every article shows the site's tag cloud (the same as the home page, active language: first 45 tags plus "See more…") in the right-hand panel on wide screens, and under the article on narrower ones.
 - **History of the site under every article (Phase 26)** — the history as an article in Spanish and English, shown after the related articles with a marked excerpt and an inline 'Leer más…' / 'Read more…' button right after the text that reveals the rest and its images in place.
 - **Comments (Phase 27)** — Disqus under the history block on every article, in both languages, loaded only when the Disqus shortname is configured (`VITE_DISQUS_SHORTNAME`); the thread follows the article and its language.
+- **Tag lists and article tags (Phase 28)** — clicking a tag opens the list of articles that carry that exact tag in the active language (multi-word tags included); the article's header shows its own tags instead of the Save button.
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
 (offline library) are next; see `ROADMAP.md`.

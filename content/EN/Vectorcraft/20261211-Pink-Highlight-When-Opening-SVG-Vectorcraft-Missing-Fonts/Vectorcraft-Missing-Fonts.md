@@ -1,9 +1,9 @@
 ---
 description: "When we open an SVG file in Vectorcraft and notice that many words appear highlighted with a pink background:"
 tags:
-  - ubuntu
-  - linux
-  - macos
+  - vectorcraft
+  - graphic design
+  - fonts
 alternate: ES/vectorcraft/20261211-Resaltado-rosado-texto-al-abrir-SVG-Vectorcraft-x-falta-de-fuentes-originales/vectorcraft-falta-de-fuentes-orig
 ---
 # How to Fix Pink Text Highlighting When Opening SVG Files in Vectorcraft Due to Missing Fonts

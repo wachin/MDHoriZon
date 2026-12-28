@@ -51,3 +51,12 @@ export function articlesInLanguage<T extends { language?: string }>(
 export function languageSearchPath(language: Language, base: string): string {
   return `${languageHomePath(language, base)}search/`
 }
+
+/** The list of articles carrying a tag: the language's search screen with `?tag=`. */
+export function tagSearchHref(
+  language: Language,
+  base: string,
+  tag: string,
+): string {
+  return `${languageSearchPath(language, base)}?tag=${encodeURIComponent(tag)}`
+}

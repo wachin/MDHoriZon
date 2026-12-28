@@ -116,6 +116,18 @@ export function searchArticles(
   return options.limit === undefined ? results : results.slice(0, options.limit)
 }
 
+/** The articles of the given list that carry a tag (whole tag, accent- and case-insensitive). */
+export function articlesWithTag(
+  articles: readonly Article[],
+  tag: string,
+): Article[] {
+  const wanted = normalizeForSearch(tag.trim())
+
+  return articles.filter((article) =>
+    article.tags.some((own) => normalizeForSearch(own) === wanted),
+  )
+}
+
 function fieldsOf(article: Article): Array<[SearchField, string]> {
   return [
     ['title', normalizeForSearch(article.title)],

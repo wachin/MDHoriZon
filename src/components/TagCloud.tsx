@@ -3,7 +3,7 @@ import type { Article } from '../core/content/article'
 import { buildTagIndex } from '../core/content/manifest'
 import { AppLink } from './AppLink'
 import { useLanguage, useText } from '../i18n/context'
-import { languageSearchPath } from '../i18n/language'
+import { tagSearchHref } from '../i18n/language'
 
 /** How many tags the cloud shows before its "See more…" button. */
 const TAGS_FIRST = 45
@@ -38,7 +38,7 @@ export function TagCloud({
           <AppLink
             key={tag}
             className="tag-chip"
-            href={`${languageSearchPath(language, base)}?q=${encodeURIComponent(tag)}`}
+            href={tagSearchHref(language, base, tag)}
           >
             {tag} <span className="index-group-count">({tagged.length})</span>
           </AppLink>

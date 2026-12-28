@@ -1453,6 +1453,19 @@ What this changes:
 
 ---
 
+## Phase 28 — Tags That Open Their Articles, and the Article's Tags in Its Header
+
+- [x] A tag chip (home cloud, article panel, article header) opens the list of articles that carry that
+      exact tag in the active language — `?tag=`, not a text search — with the count message in that
+      language.
+- [x] Multi-word tags (e.g. «Diseño Gráfico») work in the cloud, the tag list and the article header.
+- [x] The article's header shows the article's own tags, in place of the Save button (the bookmark
+      button is gone; stored bookmarks stay untouched).
+- [x] Tests: the tag list equals the articles carrying the tag (accent- and case-insensitive), a two-word
+      tag, the article header tags and the absent Save button.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not
