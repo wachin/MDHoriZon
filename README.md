@@ -25,6 +25,7 @@ project is, how to run it, how to contribute, and how to avoid destroying the re
 - [What is MDHoriZon?](#what-is-mdhorizon)
 - [Quick start](#quick-start)
 - [Available npm scripts](#available-npm-scripts)
+- [Where to edit the site's own text and links](#where-to-edit-the-sites-own-text-and-links)
 - [What MDHoriZon is and is not](#what-mdhorizon-is-and-is-not)
 - [Features](#features)
 - [Architecture: one core, many targets](#architecture-one-core-many-targets)
@@ -142,6 +143,27 @@ cross-cutting or fixture checks live in `tests/**/*.test.ts`. The reasoning is r
 Prettier deliberately **ignores `ROADMAP.md` and `tests/fixtures/`** (see [`.prettierignore`](.prettierignore)):
 the specification and the golden fixture are hand-maintained, byte-stable documents, and reformatting them would
 produce large unrelated diffs that obscure real changes.
+
+---
+
+## Where to edit the site's own text and links
+
+Some parts of the site are not articles under `content/`: the privacy page, the footer's social links and the
+footer's copyright line. This is where each one lives, for editing by hand:
+
+| What                                                  | Where                                                                          | Notes                                                                                                                                                          |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Privacy and cookies page (Spanish)                    | [`src/privacy/privacy.es.md`](src/privacy/privacy.es.md)                       | Markdown; published at `/es/privacy/`.                                                                                                                         |
+| Privacy and cookies page (English)                    | [`src/privacy/privacy.en.md`](src/privacy/privacy.en.md)                       | Markdown; published at `/en/privacy/`.                                                                                                                         |
+| The page that renders them                            | [`src/components/PrivacyPage.tsx`](src/components/PrivacyPage.tsx)             | A fixed page, not an article: no comments, no history block, not in the index, tags or search. `/privacy/` is the Spanish alias (canonical to `/es/privacy/`). |
+| Footer links: X, Facebook, Instagram, YouTube, GitHub | [`src/components/Footer.tsx`](src/components/Footer.tsx), the `OUTSIDE` list   | Each entry has a `label` (the name shown on hover and read by screen readers) and an `href` (the address).                                                     |
+| Contact email                                         | [`src/components/Footer.tsx`](src/components/Footer.tsx), the `EMAIL` constant | It feeds the footer's `mailto:` link and its label. The privacy page also names the address in its own Markdown.                                               |
+| The "site" icon (globe)                               | [`src/components/Footer.tsx`](src/components/Footer.tsx)                       | It always links to the active language's home (`/es/` or `/en/`); there is no address to edit.                                                                 |
+| Footer copyright line                                 | [`src/i18n/texts.ts`](src/i18n/texts.ts), key `footerCopyright`                | There is an English entry and a Spanish entry; change both.                                                                                                    |
+| "Privacy and cookies" link text                       | [`src/i18n/texts.ts`](src/i18n/texts.ts), key `privacyLink`                    | Also in both dictionaries.                                                                                                                                     |
+
+After changing any of these, run `npm run build` (or `npm run dev` / `npm run preview`) to see the result, and
+`npm test` — the privacy page and the footer are covered by tests.
 
 ---
 
