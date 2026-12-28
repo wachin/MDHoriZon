@@ -47,6 +47,9 @@ jobs:
         # default base that the config uses for this repository.
         env:
           VITE_BASE: ${{ steps.pages.outputs.base_path }}
+          # The origin for canonical URLs, hreflang, the sitemap and robots.txt. Pages reports it, so a
+          # fork, a user site or a custom domain publishes with the right absolute links.
+          VITE_SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
           # Optional: the AdSense unit's slot id (set a repository variable once the ad unit exists).
           VITE_ADSENSE_SLOT: ${{ vars.VITE_ADSENSE_SLOT }}
           # Optional: the Disqus shortname (set a repository variable once the Disqus site exists).

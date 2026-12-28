@@ -4,12 +4,12 @@
 > inside iOS WebViews — with an optional, user-controlled offline content library.**
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-[![Status: Phase 0 · foundation](https://img.shields.io/badge/status-phase%200%20%C2%B7%20foundation-blue)](#project-status)
+[![Status: website live](https://img.shields.io/badge/status-website%20live-blue)](#project-status)
 [![PRs: welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![Deploy to GitHub Pages](https://github.com/wachin/MDHoriZon/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/wachin/MDHoriZon/actions/workflows/deploy-pages.yml)
 
-**Live (starter screen only):** <https://wachin.github.io/MDHoriZon/> — the repository is published, but the reader
-itself does not exist yet. See [Project status](#project-status).
+**Live:** <https://wachin.github.io/MDHoriZon/> — the real library, in Spanish (`/es/`) and English (`/en/`),
+prerendered to HTML and published by GitHub Actions. See [Project status](#project-status).
 
 MDHoriZon is **not** a blog CMS and **not** yet another Markdown editor. It begins as a Markdown **reader**:
 one rendering core, reused unchanged across the desktop browser, the mobile browser, an Android application and an
@@ -24,6 +24,7 @@ project is, how to run it, how to contribute, and how to avoid destroying the re
 
 - [What is MDHoriZon?](#what-is-mdhorizon)
 - [Quick start](#quick-start)
+- [Use MDHoriZon for your own tutorial site](#use-mdhorizon-for-your-own-tutorial-site)
 - [Available npm scripts](#available-npm-scripts)
 - [Where to edit the site's own text and links](#where-to-edit-the-sites-own-text-and-links)
 - [What MDHoriZon is and is not](#what-mdhorizon-is-and-is-not)
@@ -76,6 +77,10 @@ files — never as replacements.
 
 ## Quick start
 
+> Do you want to publish **your own** Markdown tutorials with this engine instead of contributing to this
+> repository? Read [Use MDHoriZon for your own tutorial site](#use-mdhorizon-for-your-own-tutorial-site)
+> first: it explains the copy, the content folder, the frontmatter, the images and the deployment.
+
 Requirements:
 
 - **Node.js `^20.19.0 || ^22.13.0 || >=24`** (ESLint 10 sets the strictest floor; Node 22 LTS is recommended).
@@ -115,6 +120,233 @@ git push -u origin feat/short-description
 > ```bash
 > npm_config_cache="$PWD/.cache/npm" npm ci
 > ```
+
+---
+
+## Use MDHoriZon for your own tutorial site
+
+MDHoriZon is the **engine**; the tutorials under `content/` are the content of the site published at
+<https://wachin.github.io/MDHoriZon/>. You can use the same repository for your own tutorial site: take a
+copy, replace `content/` with your Markdown, and publish it to GitHub Pages. The engine code does not
+have to be touched, and nothing outside `content/` is needed to write a new tutorial.
+
+### What you get
+
+- A static site in **two languages** — `/es/…` (Spanish) and `/en/…` (English) — with a home page
+  (newest first), a tag cloud, a search screen, a list per tag and one page per article.
+- Markdown with **GitHub Flavored Markdown tables**, task lists, syntax-highlighted code with a copy
+  button, **KaTeX maths**, **Mermaid diagrams**, relative images and links.
+- Light and dark themes, a reading-progress bar, a table of contents and a heading navigator.
+- Every page **prerendered to HTML** with its own title, description, canonical, Open Graph and
+  `hreflang`; `sitemap.xml`, `robots.txt` and a 404 page that boots the app.
+- An installable **PWA** (offline reading), a footer, a privacy and cookies page, an optional author
+  byline and history block.
+- Optional **Disqus comments** and an optional **Google AdSense** slot (both off unless configured).
+- Deployment to **GitHub Pages** through GitHub Actions.
+
+### 1. Make your copy
+
+Start from the command line (the copy keeps the engine and you replace the content):
+
+```bash
+git clone https://github.com/wachin/MDHoriZon.git my-tutorials
+cd my-tutorials
+git remote remove origin
+# create an empty repository called my-tutorials on GitHub, then:
+git remote add origin https://github.com/<your-user>/my-tutorials.git
+git push -u origin main
+```
+
+You can also **Fork** the repository on GitHub and clone your fork. Either way, the repository name
+becomes the site's address: `https://<your-user>.github.io/<your-repository>/`.
+
+Requirements: Node.js `^20.19.0 || ^22.13.0 || >=24` (`nvm use` reads `.nvmrc`), npm 10+ and Git.
+
+```bash
+npm ci
+npm run dev          # http://localhost:5173/ (Spanish) and http://localhost:5173/en/ (English)
+npm run build && npm run preview   # the production build, to check it before publishing
+```
+
+The engine is **GPL-3.0**: you can use, modify and publish it under that licence; keep [`LICENSE`](LICENSE).
+
+### 2. Remove the sample content and make the site yours
+
+The articles live in `content/ES/` (Spanish) and `content/EN/` (English). To start clean:
+
+```bash
+rm -rf content/ES content/EN
+mkdir -p content/ES
+```
+
+`content/` itself must exist; an empty library builds fine. (You can also delete only what is inside the
+two folders.)
+
+These parts belong to the original author — replace them before publishing:
+
+| Part                                                 | Where                                                                                                                                                                                      |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Site name in the header                              | [`src/components/SiteTitle.tsx`](src/components/SiteTitle.tsx)                                                                                                                             |
+| Name in page titles, `og:site_name` and the PWA      | [`src/seo/head.ts`](src/seo/head.ts) (`SITE_NAME`), [`src/pwa/manifest.ts`](src/pwa/manifest.ts) (`APP_NAME`), [`index.html`](index.html)                                                  |
+| Footer links, email, copyright line and privacy link | [`src/components/Footer.tsx`](src/components/Footer.tsx), [`src/i18n/texts.ts`](src/i18n/texts.ts)                                                                                         |
+| Privacy and cookies text                             | [`src/privacy/privacy.es.md`](src/privacy/privacy.es.md), [`src/privacy/privacy.en.md`](src/privacy/privacy.en.md)                                                                         |
+| History block shown under every article              | it only appears when the two articles named in [`src/core/content/history.ts`](src/core/content/history.ts) exist; delete them with the sample content, or write your own at those two ids |
+| Default cover, favicon and PWA icons                 | [`public/images/default-cover.webp`](public/images/default-cover.webp), [`public/favicon.svg`](public/favicon.svg), [`public/icons/`](public/icons/)                                       |
+| AdSense verification and publisher                   | the `google-adsense-account` meta and the `adsbygoogle.js` script in [`index.html`](index.html); delete [`public/google28242c9a5701a052.html`](public/google28242c9a5701a052.html)         |
+| Colours                                              | [`src/styles/theme.css`](src/styles/theme.css)                                                                                                                                             |
+| Optional services                                    | repository variables `VITE_ADSENSE_SLOT` and `VITE_DISQUS_SHORTNAME` (leave both unset for no ads and no comments)                                                                         |
+
+More details about each of those files are in
+[Where to edit the site's own text and links](#where-to-edit-the-site-own-text-and-links). If the two
+history articles are deleted, the "history of the page" block disappears and nothing else changes
+(the code checks that they exist). To have your own history block, create your two history articles at
+the ids in `src/core/content/history.ts`, or change those two ids.
+
+### 3. How the content is organised
+
+```text
+content/
+  ES/                                 ← language: ES (Spanish) or EN (English)
+    Gimp/                             ← programme: the topic or application
+      20260115-Fondo-transparente/    ← date folder: the name starts with YYYYMMDD
+        fondo-transparente.md         ← the tutorial
+        images/                       ← its images, referenced from the .md
+          portada.webp
+          paso-1.webp
+```
+
+| Part                          | Meaning                                                                                                                                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ES` or `EN`                  | Language of the article: `ES` publishes under `/es/…`, `EN` under `/en/…`.                                                                                                              |
+| `Gimp`                        | **Programme** — the application or topic. It is shown before the date on the cards (for example «Gimp · 15 de enero de 2026») and groups the article. Use one folder per topic.         |
+| `20260115-Fondo-transparente` | **Date folder** — its name must start with eight digits `YYYYMMDD` that form a real date. That date is shown on the card and orders the home page (newest first). What follows is free. |
+| `fondo-transparente.md`       | The tutorial. Only `.md` files become articles; its name is part of the URL.                                                                                                            |
+| `images/`                     | Its images, beside the `.md` file.                                                                                                                                                      |
+
+- The **URL** comes from the path: `content/ES/Gimp/20260115-Fondo-transparente/fondo-transparente.md`
+  becomes `/es/gimp/20260115-fondo-transparente/fondo-transparente/` under your site's base path. Each
+  segment is slugified: lowercase, accents removed, spaces and symbols turned into `-`.
+- The **title** is the first `# Heading` inside the Markdown — the page shows it as the article's title
+  and in the browser tab. Use `##` … `######` for the rest of the headings. `title:` in the frontmatter
+  overrides it; a file with no heading falls back to its file name.
+- Sub-folders between the programme and the file are allowed and become part of the URL (the real
+  library has, for instance, `Inteligencia-Artificial/Open-AI/…`). The simple
+  `content/<LANG>/<Programme>/<YYYYMMDD-name>/<file>.md` shape above is the easiest to follow.
+- A folder that does not start with a real date is still a grouping folder; its articles have no date
+  unless they set one in the frontmatter.
+
+### 4. Frontmatter: the optional metadata at the top
+
+A document needs **no frontmatter at all**. When you add one, it goes between two `---` lines at the very
+top of the `.md` file:
+
+```markdown
+---
+description: 'A one-line summary of what the tutorial gives you.'
+tags:
+  - gimp
+  - edición de imágenes
+  - quitar fondo
+alternate: EN/Gimp/20260115-Transparent-Background/transparent-background
+---
+
+# Cómo quitar el fondo de una imagen en GIMP
+
+The text of the tutorial…
+```
+
+| Field         | Value            | What it does                                                                                                                                                                                                    |
+| ------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `description` | text             | The summary on the cards and in search results, and the page's `<meta name="description">` and social description. It is **not** repeated at the top of the article. Quote it if it contains `:` or `#`.        |
+| `tags`        | list of texts    | Labels for the tag cloud, the tag lists and search. Lowercase is the house style; accents and spaces are fine (`- diseño gráfico`).                                                                             |
+| `alternate`   | text             | The **id** of the same article in the other language: its path under `content/` without `.md` (for example `EN/Gimp/20260115-…/file`). Set it in both languages so the ES \| EN selector opens the translation. |
+| `title`       | text             | Overrides the title taken from the first `#` heading.                                                                                                                                                           |
+| `date`        | `YYYY-MM-DD`     | Overrides the date taken from the date folder's name (if both exist and differ, a warning is reported and the frontmatter wins).                                                                                |
+| `order`       | number           | A manual ordering number for the content model (lower first); the home page still lists newest first by date.                                                                                                   |
+| `draft`       | `true` / `false` | `true` keeps the article out of the site: not in the home, search or tags, and not built.                                                                                                                       |
+
+- There is no `tag:` (singular) or `category:`: the programme is the folder, and the tags are `tags`.
+  Unknown fields are ignored with a warning (the tests and the build report them).
+- **Translations**: create the article again under `EN/` with its own title, description and tags, and
+  point `alternate` at each other. If an article has no translation, the ES \| EN selector goes to the
+  other language's home. Each language has its own tag cloud and its own search.
+
+### 5. Images
+
+Put images in an `images/` folder beside the article's `.md` and reference them with a **relative** path
+(any relative sub-folder works, as long as it is inside `content/`):
+
+```markdown
+![Captura con el menú de GIMP](images/paso-1.webp)
+```
+
+- The **first image** (or the first video link) in the article is the card's cover on the home page.
+  Without one, the default cover [`public/images/default-cover.webp`](public/images/default-cover.webp) is
+  used — replace that file to change it.
+- Prefer **WebP**: smaller files with the same quality. The repository's converter turns
+  `.jpg/.jpeg/.png` into WebP and rewrites the Markdown references: `node tools/images-to-webp.mjs`
+  (requires ImageMagick; add `--dry-run` to only see what it would change). Saving as WebP from your
+  editor works too; SVG is kept as is.
+- Everything under `content/` that is not Markdown (images, PDFs, …) is copied to the built site, so
+  relative links to it work.
+- Do not paste HTML `<img>` or `<iframe>`: raw HTML in the Markdown is not rendered (it is the engine's
+  security boundary); use Markdown images and links instead.
+
+### 6. Markdown you can use
+
+- **GitHub Flavored Markdown**: headings with linkable anchors, lists and task lists, blockquotes,
+  tables (they scroll sideways on a phone), strikethrough, autolinks, and fenced code blocks with syntax
+  highlighting and a copy button.
+- **Maths with KaTeX**: inline `$…$` and display `$$…$$`.
+- **Mermaid diagrams**: a fenced code block tagged `mermaid`:
+
+  ````markdown
+  ```mermaid
+  graph TD
+    A[Inicio] --> B[Publicar]
+  ```
+  ````
+
+- **Video links** on a line of their own (YouTube) show the still image with a play button; YouTube is
+  contacted only when the reader presses play.
+- The [Golden Test Document](tests/fixtures/Golden-Test-Document.md) is the reference for every
+  supported construct; [`ROADMAP.md`](ROADMAP.md) lists what is done and what is still pending.
+
+### 7. Publish it on GitHub Pages
+
+1. Push the repository to GitHub (the steps in section 1 already do).
+2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Push to `main` (or run **Deploy to GitHub Pages** from the Actions tab). The workflow
+   [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) runs `npm ci`, builds and
+   publishes `dist/`.
+4. Open `https://<your-user>.github.io/<your-repository>/`.
+
+The workflow takes the base path and the site origin from GitHub Pages itself, so a repository with a
+different name, a `username.github.io` repository or a custom domain deploys with the right links
+without editing any configuration. A local production build uses the default base `/MDHoriZon/`; to
+check a local build for another repository name:
+
+```bash
+VITE_BASE=/my-tutorials/ npm run build && npm run preview
+```
+
+Optional repository variables (**Settings → Secrets and variables → Actions → Variables**):
+
+| Variable                | Effect                                                                                                                                                                       |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_ADSENSE_SLOT`     | Shows the AdSense unit in the home sidebar with that slot id. Leave it unset for no ads — and remove the AdSense lines in `index.html`, which belong to the original author. |
+| `VITE_DISQUS_SHORTNAME` | Loads Disqus comments under the articles for that forum shortname. Leave it unset for no comments.                                                                           |
+| `VITE_SITE_ORIGIN`      | Normally supplied by the workflow from GitHub Pages. Set it only for a local build or a special domain, for example `https://your-domain.example`.                           |
+
+Continuous integration: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `format:check`,
+`lint`, `typecheck`, the tests and the build on every push.
+
+### 8. Keeping more than one site
+
+One repository is one site. For another tutorial site, make another copy of the repository (or fork it)
+and replace its `content/`; the engine code, the workflows and the configuration are the same. Your
+articles live only in your repository. If you want to take engine updates later, pull from
+`https://github.com/wachin/MDHoriZon.git` and keep your `content/` and the files listed in section 2.
 
 ---
 
@@ -178,16 +410,18 @@ After changing any of these, run `npm run build` (or `npm run dev` / `npm run pr
 
 ## What MDHoriZon is and is not
 
-### In scope, initially
+### In scope
 
-Markdown rendering, a responsive reading experience, Markdown-based publishing, static deployment, a Capacitor
-application for Android/iOS, and an optional offline content reader.
+Markdown rendering, a responsive reading experience, Markdown-based publishing, static deployment to GitHub
+Pages, a small author-site layer (a privacy page, a footer, an optional history block, optional third-party
+comments) and, later, a Capacitor application for Android/iOS and an optional offline content library.
 
 ### Explicitly deferred
 
-These must **not** distract the first implementation: user accounts, authentication, comments, social features,
-payments, a full CMS, a cloud database, server-side rendering, a complex authoring interface, and a complete
-Markdown editor.
+These must **not** distract the implementation: user accounts and authentication, payments, a full CMS, a cloud
+database, a server runtime (the site is statically prerendered at build time), a complex authoring interface,
+and a complete Markdown editor. Comments and sharing are not built in: the optional Disqus comments and the
+footer's social links are third-party embeds and links the site owner configures.
 
 The last point matters, and it is stronger than "deferred": the editor is **out of scope** — see
 [Out of scope: the Markdown editor](#out-of-scope-the-markdown-editor).
@@ -196,49 +430,46 @@ The last point matters, and it is stronger than "deferred": the editor is **out 
 
 ## Features
 
-### Working today (Phase 0 — foundation)
+### What the site does today
 
-- Vite 8 + React 19 + TypeScript 6 project, building and type-checking.
-- **TypeScript strict mode** across application and tooling configs, with project references.
-- ESLint 10 (flat config) with `typescript-eslint`, React Hooks and React Fast Refresh rules.
-- **Prettier** configured, with the specification documents excluded so they stay byte-stable.
-- **Vitest** test suite with jsdom and Testing Library, including guards for the fixture invariants and for the
-  GitHub Pages base path.
-- **CI on every pull request**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs formatting, lint,
-  types, tests and the production build.
-- **Grouped Dependabot updates** for npm and GitHub Actions, with major upgrades left for deliberate review.
-- **GitHub Pages base path** (`/MDHoriZon/` in production, `VITE_BASE`-overridable) and `public/.nojekyll`.
-- **Automated Pages deployment**: [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) builds
-  and publishes `dist/` on every push to `main`, passing the base path reported by GitHub Pages through `VITE_BASE`
-  so forks deploy correctly without editing the config.
-- HMR development server and a verified production build.
-- Lockfile generated (`package-lock.json`, verified with `npm ci`); dependency and secrets hygiene in `.gitignore`.
-- [`AGENTS.md`](AGENTS.md): the rules human and AI contributors must follow.
-- The [Golden Test Document](tests/fixtures/Golden-Test-Document.md) fixture and its assets.
+- **Markdown and GitHub Flavored Markdown**: headings with anchors, lists and task lists, tables that
+  scroll on a phone, blockquotes, code with syntax highlighting and a copy button, autolinks.
+- **KaTeX maths** (`$inline$`, `$$display$$`) and **Mermaid diagrams**, loaded lazily; a failure never
+  breaks the article.
+- **Images and relative links** resolved against the document, lazy images with alt text and a default
+  cover; raw HTML from a document never reaches the DOM (sanitised).
+- **One core, every target**: the same rendering pipeline for the site, the prerendered pages and the
+  future WebView applications.
+- **Reading experience**: light and dark themes, typography, table of contents, heading navigator,
+  reading progress, skip link and focus styles, `prefers-reduced-motion`.
+- **Bilingual site**: `/es/` and `/en/` libraries with separate titles, descriptions, tags, search and
+  tag clouds; ES | EN selector, canonical URLs and `hreflang`.
+- **Content model**: folders carry language, programme and date; optional frontmatter; drafts; relative
+  images; translations through `alternate`.
+- **Home page**: newest first, 50 entries per page with “See more…”, a responsive mosaic (2, 3, 4, 5 or
+  6 per row), a sidebar with the tag cloud and an optional AdSense unit, “Recently read” and bookmarks.
+- **Tags**: a tag cloud (45 tags plus “See more…”), a list of exactly the articles carrying a tag, and
+  the article's own tags in its header.
+- **Search**: accent- and case-insensitive AND search over title, tags, description and body, a `tag:`
+  operator, marked matches, and separate results per language.
+- **Each article**: byline linked to the history of the page in its language, the history block with
+  “Leer más…”, related articles, previous/next pager, optional Disqus comments.
+- **Publishing**: every route prerendered to HTML with its own head (title, description, canonical,
+  Open Graph, `hreflang`); `sitemap.xml`, `robots.txt`, a `404.html` that boots the app; GitHub Pages
+  deployment with the base path and origin reported by Pages.
+- **PWA**: installable web manifest and a service worker that precaches the shell for offline reading.
+- **Fixed pages and footer**: privacy and cookies in both languages, a footer with icon links and a
+  copyright line, a history block that can be removed with its two articles.
+- **Tests and CI**: Vitest over the rendering core, security, content model, routes, accessibility,
+  PWA and the site's features; GitHub Actions runs format, lint, types, tests and build on every push.
+- **Golden Test Document** and its fixtures remain the rendering contract.
 
-### Planned for the reader (Phases 1–20)
+### What is still pending
 
-The reading experience must support, at minimum:
-
-- Standard Markdown and **GitHub Flavored Markdown** (tables, task lists, strikethrough, autolinks).
-- Headings with deterministic, linkable anchors.
-- Ordered, unordered and nested lists; task lists; blockquotes; horizontal rules.
-- Links, including **relative links** resolved against the source document.
-- Images, including **relative images**, lazy loading and graceful failure.
-- Inline code and fenced code blocks with **syntax highlighting** and **copy-to-clipboard**.
-- Tables that **scroll horizontally** on narrow screens without breaking the viewport.
-- **Mathematical notation with KaTeX** (`$inline$` and `$$display$$`).
-- **Mermaid diagrams**, lazy-loaded, whose failures never break the article.
-- Responsive typography, light and dark themes.
-- A **security boundary** that sanitizes embedded HTML, `javascript:` URLs, event handlers and dangerous SVG.
-- A **content model** with frontmatter and a content-loading architecture.
-- An **offline content library**: explicit download, integrity, update and delete.
-- A PWA/web-offline layer, GitHub Pages publishing, and Capacitor packaging for Android and iOS.
-- Search, navigation, accessibility hardening and performance budgets.
-
-None of these is implemented yet. The roadmap is the authoritative, itemized list — this section is only a summary.
-
----
+The authoritative checklist is [`ROADMAP.md`](ROADMAP.md): the offline content library (Phase 17),
+Android and iOS packaging (Phases 18–20), the device measurements of Phase 14 and the Android/iOS
+columns of the cross-platform matrix (Phase 16), plus a few manual publishing tasks (Search Console,
+custom-domain decision).
 
 ## Architecture: one core, many targets
 
@@ -337,25 +568,15 @@ deliberately does not hard-code them.
 
 ## Project status
 
-**Current phase: Phase 0 — Repository Foundation.** The application renders the starter screen only; no Markdown
-pipeline exists yet. The foundation itself is complete and committed.
+**The site is live**: <https://wachin.github.io/MDHoriZon/> — the real library in Spanish and English,
+with its own URLs, search, tags, themes, history block, privacy page and PWA, prerendered to HTML and
+deployed to GitHub Pages. The engine, the content model, the rendering core, the security boundary,
+search, language separation and publishing are implemented; the roadmap records the exact checklist
+(Phases 0–13, 15 and 23–33 are complete, as is Phase 14's bundle split and image optimisation).
 
-Phase 0 checklist:
-
-| Task                                                | Status                                                 |
-| --------------------------------------------------- | ------------------------------------------------------ |
-| Confirm the GitHub repository is `wachin/MDHoriZon` | ✅                                                     |
-| Initialize Vite + React + TypeScript                | ✅                                                     |
-| Configure ESLint                                    | ✅                                                     |
-| Configure Prettier                                  | ✅                                                     |
-| Configure TypeScript strict checking                | ✅                                                     |
-| Configure `vite.config.ts` for GitHub Pages         | ✅                                                     |
-| Determine/configure the repository base path        | ✅ `base: '/MDHoriZon/'`, overridable with `VITE_BASE` |
-| Add `public/.nojekyll`                              | ✅                                                     |
-| Add `AGENTS.md`                                     | ✅                                                     |
-| Add the project `.gitignore`                        | ✅                                                     |
-| Add the Golden Test Document                        | ✅                                                     |
-| Commit the initial foundation                       | ✅                                                     |
+What remains is listed in [`ROADMAP.md`](ROADMAP.md): the offline content library (Phase 17), Android
+and iOS packaging (Phases 18–20), the device measurements of Phase 14, the Android/iOS columns of the
+matrix (Phase 16), some sanitization and manual publishing items.
 
 Milestones (see [`ROADMAP.md`](ROADMAP.md) for the full breakdown):
 
@@ -375,16 +596,8 @@ Milestones (see [`ROADMAP.md`](ROADMAP.md) for the full breakdown):
 | **M11**   | Android CI/CD and signed builds                         |
 | **M12**   | iOS application                                         |
 
-**M0 is complete.** All other milestones are open. **M7 is partially wired up early**: the repository setting is
-set to _GitHub Actions_ and [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) publishes
-the current starter screen on every push to `main`, but the phase's own verification tasks (relative links, images,
-KaTeX, Mermaid, mobile rendering, metadata) remain open.
-
-**M3 (golden test suite) is partially started**: the test runner and the test layout are decided, and the fixture
-invariants are covered by automated tests — but the renderer tests the milestone is really about cannot exist before
-Phase 1.
-
----
+The website work through **M8** is done except for the specific tasks listed above; **M9** (the offline
+library) and **M10–M12** (Android and iOS) are still open.
 
 ## Out of scope: the Markdown editor
 
@@ -413,8 +626,6 @@ What this means in practice:
 
 ## Repository structure
 
-Current state:
-
 ```text
 MDHoriZon/
 ├── .github/
@@ -422,69 +633,51 @@ MDHoriZon/
 │   ├── dependabot.yml               # grouped minor/patch updates; majors reviewed by hand
 │   ├── pull_request_template.md     # the checklist reviewers expect
 │   └── workflows/
-│       ├── ci.yml                   # format, lint, types, tests, build on every pull request
+│       ├── ci.yml                   # format, lint, types, tests, build on every push
 │       └── deploy-pages.yml         # builds and publishes dist/ to GitHub Pages
+├── content/                         # THE LIBRARY: your tutorials, replaceable with your own
+│   ├── ES/                          # <Programme>/<YYYYMMDD-name>/<file>.md + images/
+│   └── EN/                          # the same, in English (optional translations)
 ├── docs/
-│   ├── architecture/                # decision records: why the project is built this way
-│   │   ├── 0001-test-runner-and-test-layout.md
-│   │   ├── 0002-reference-material-lives-outside-the-repo.md
-│   │   ├── 0003-sanitization-policy.md
-│   │   ├── 0004-editor-out-of-scope.md
-│   │   └── README.md                # template, when a record is required, open decisions
+│   ├── architecture/                # ADRs 0001–0028 + index (why the project is built this way)
+│   ├── content-metadata.md          # generated drafts of the author's metadata (not written to content)
 │   ├── continuing-development.md    # prompt for handing the project to an AI agent
-│   └── references.md                # curated sources, pinned revisions and findings
-├── public/                          # static assets served as-is
-│   ├── .nojekyll                    # tells GitHub Pages not to run Jekyll
-│   ├── favicon.svg
-│   └── icons.svg
-├── src/                             # application code; the Markdown core will live in src/core/
-│   ├── App.tsx                      # component tests live next to the code as *.test.tsx
-│   ├── App.css
-│   ├── index.css
-│   ├── main.tsx
-│   └── assets/
+│   └── references.md                # curated third-party sources, pinned revisions
+├── public/                          # served as-is: favicon, PWA icons, default cover, .nojekyll
+├── scripts/
+│   ├── prerender.mjs                # writes every route's HTML, sitemap.xml, robots.txt, 404.html
+│   └── validate-matrix.mjs          # headless Chromium checks of the built site
+├── src/
+│   ├── assets/                      # relative-URL resolution for document assets
+│   ├── components/                  # MarkdownRenderer, ArticleView, HeaderSearch, Footer, PrivacyPage, ...
+│   ├── core/
+│   │   ├── content/                 # content model: article, frontmatter, manifest, search, URLs, history
+│   │   ├── markdown/                # unified/remark/rehype pipeline and the sanitizer
+│   │   ├── mermaid/                 # the Mermaid boundary
+│   │   ├── navigation/              # reading state, headings, heading navigator data
+│   │   └── theme/                   # theme preference
+│   ├── i18n/                        # es/en dictionary, language helpers, dates
+│   ├── privacy/                     # privacy page Markdown (privacy.es.md, privacy.en.md)
+│   ├── pwa/                         # web manifest, service worker, registration
+│   ├── seo/                         # page head, sitemap, robots
+│   ├── styles/                      # theme.css (the only file that names colours), markdown.css
+│   ├── App.tsx, main.tsx, entry-server.tsx, index.css
 ├── tests/                           # cross-cutting tests and fixtures
+│   ├── fixtures/                    # the Golden Test Document
 │   ├── articles/                    # relative-link targets used by the fixtures
-│   │   └── example.md
-│   ├── assets/                      # assets referenced by the fixture (see its README)
-│   │   ├── README.md
-│   │   ├── example.png
-│   │   ├── tall.png
-│   │   └── wide.png
-│   ├── fixtures/
-│   │   └── Golden-Test-Document.md  # the rendering specification / regression fixture
-│   ├── fixtures.test.ts             # guards the fixture invariants
-│   ├── setup.ts                     # jest-dom matchers and Testing Library cleanup
-│   └── vite-config.test.ts          # guards the GitHub Pages base path
-├── .editorconfig
-├── .gitattributes                   # LF everywhere; binary assets never converted
-├── .nvmrc                           # Node version used by `nvm use`
-├── .prettierrc.json
-├── .prettierignore
-├── eslint.config.js
-├── index.html
-├── package.json
-├── package-lock.json
-├── tsconfig.json                    # project references
-├── tsconfig.app.json
-├── tsconfig.node.json
-├── tsconfig.test.json               # type-checks the tests with node + vite/client types
-├── vite.config.ts                   # React plugin, VITE_BASE-aware base path, Vitest config
-├── AGENTS.md                        # rules for human and AI contributors
-├── CODE_OF_CONDUCT.md               # Contributor Covenant 2.1
-├── CONTRIBUTING.md                  # entry point for new contributors
-├── SECURITY.md                      # private vulnerability reporting
-├── ROADMAP.md                       # the authoritative design document
-├── LICENSE                          # GPL-3.0
-└── README.md
+│   └── *.test.ts                    # content library, lazy loading, prerender, config guards
+├── tools/
+│   ├── images-to-webp.mjs           # converts content images to WebP and rewrites references
+│   └── metadata-drafts.mjs          # proposes description/tags from the text
+├── index.html                       # the shell the prerender fills per route
+├── package.json, package-lock.json
+├── vite.config.ts                   # React plugin, base path, content manifest, PWA, prerender helpers
+├── AGENTS.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, ROADMAP.md, README.md
+└── LICENSE                          # GPL-3.0
 ```
 
-The **target** structure — `src/core/{markdown,security,code,math,mermaid}`, `src/components/`, `src/content/`,
-`src/offline/`, `src/styles/`, `docs/architecture/`, `.github/workflows/`, `android/`, `ios/` — is specified in
-[`ROADMAP.md`](ROADMAP.md).
-
-Directories are created **when the corresponding implementation begins**, not for appearance. Planned paths drawn
-from the roadmap are not authorization to add empty folders.
+Directories are created when the implementation that needs them begins; planned paths drawn from the roadmap are
+not authorization to add empty folders.
 
 ---
 
@@ -786,24 +979,24 @@ Copy this into your PR description:
 
 ## Documentation map
 
-| File                                                                                                                                         | Contents                                                                                                                       |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [`ROADMAP.md`](ROADMAP.md)                                                                                                                   | **Authoritative** design document: vision, phases 0–22, milestones, validation matrix, repository rules, future editor design. |
-| [`README.md`](README.md)                                                                                                                     | This file: purpose, quick start, contribution guide, bootstrap history.                                                        |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)                                                                                                         | The short version for new contributors: setup, what to work on, branch/commit conventions, review expectations.                |
-| [`AGENTS.md`](AGENTS.md)                                                                                                                     | Rules for AI agents and human contributors: commands, architecture invariants, forbidden operations, commit style.             |
-| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)                                                                                                   | Contributor Covenant 2.1, and how to report unacceptable behavior privately.                                                   |
-| [`SECURITY.md`](SECURITY.md)                                                                                                                 | How to report a vulnerability privately, and what is in and out of scope.                                                      |
-| [`docs/architecture/`](docs/architecture/README.md)                                                                                          | Decision records: _why_ the project is built this way, plus the list of open decisions.                                        |
-| [`docs/architecture/0001-test-runner-and-test-layout.md`](docs/architecture/0001-test-runner-and-test-layout.md)                             | Why Vitest, and where each kind of test lives.                                                                                 |
-| [`docs/architecture/0002-reference-material-lives-outside-the-repo.md`](docs/architecture/0002-reference-material-lives-outside-the-repo.md) | Why third-party projects are not vendored here, and how to keep a local reference copy.                                        |
-| [`docs/architecture/0003-sanitization-policy.md`](docs/architecture/0003-sanitization-policy.md)                                             | The layered sanitization policy: no raw HTML, an unconditional sanitization stage, and an explicit URL policy.                 |
-| [`docs/architecture/0004-editor-out-of-scope.md`](docs/architecture/0004-editor-out-of-scope.md)                                             | Why the Markdown editor ambition was withdrawn, and what that changes.                                                         |
-| [`docs/architecture/0005-phase-2-security-policy.md`](docs/architecture/0005-phase-2-security-policy.md)                                     | The explicit element, attribute and URL-scheme lists, and the reviews behind them.                                             |
-| [`docs/continuing-development.md`](docs/continuing-development.md)                                                                           | Ready-to-paste prompt for handing the project to an AI agent, and why it is written that way.                                  |
-| [`docs/references.md`](docs/references.md)                                                                                                   | What to read in each study project, the pinned revision, what was verified and what is still unread.                           |
-| [`tests/fixtures/Golden-Test-Document.md`](tests/fixtures/Golden-Test-Document.md)                                                           | Rendering specification and regression fixture.                                                                                |
-| [`tests/assets/README.md`](tests/assets/README.md)                                                                                           | Fixture asset inventory and how to regenerate `example.png`.                                                                   |
+| File                                                                                                                                         | Contents                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`ROADMAP.md`](ROADMAP.md)                                                                                                                   | **Authoritative** design document: vision, phases 0–20 and 23–33, milestones, validation matrix, repository rules.                              |
+| [`README.md`](README.md)                                                                                                                     | This file: purpose, quick start, using it for your own tutorial site, where to edit the site's own text, contribution guide, bootstrap history. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)                                                                                                         | The short version for new contributors: setup, what to work on, branch/commit conventions, review expectations.                                 |
+| [`AGENTS.md`](AGENTS.md)                                                                                                                     | Rules for AI agents and human contributors: commands, architecture invariants, forbidden operations, commit style.                              |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)                                                                                                   | Contributor Covenant 2.1, and how to report unacceptable behavior privately.                                                                    |
+| [`SECURITY.md`](SECURITY.md)                                                                                                                 | How to report a vulnerability privately, and what is in and out of scope.                                                                       |
+| [`docs/architecture/`](docs/architecture/README.md)                                                                                          | Decision records: _why_ the project is built this way, plus the list of open decisions.                                                         |
+| [`docs/architecture/0001-test-runner-and-test-layout.md`](docs/architecture/0001-test-runner-and-test-layout.md)                             | Why Vitest, and where each kind of test lives.                                                                                                  |
+| [`docs/architecture/0002-reference-material-lives-outside-the-repo.md`](docs/architecture/0002-reference-material-lives-outside-the-repo.md) | Why third-party projects are not vendored here, and how to keep a local reference copy.                                                         |
+| [`docs/architecture/0003-sanitization-policy.md`](docs/architecture/0003-sanitization-policy.md)                                             | The layered sanitization policy: no raw HTML, an unconditional sanitization stage, and an explicit URL policy.                                  |
+| [`docs/architecture/0004-editor-out-of-scope.md`](docs/architecture/0004-editor-out-of-scope.md)                                             | Why the Markdown editor ambition was withdrawn, and what that changes.                                                                          |
+| [`docs/architecture/0005-phase-2-security-policy.md`](docs/architecture/0005-phase-2-security-policy.md)                                     | The explicit element, attribute and URL-scheme lists, and the reviews behind them.                                                              |
+| [`docs/continuing-development.md`](docs/continuing-development.md)                                                                           | Ready-to-paste prompt for handing the project to an AI agent, and why it is written that way.                                                   |
+| [`docs/references.md`](docs/references.md)                                                                                                   | What to read in each study project, the pinned revision, what was verified and what is still unread.                                            |
+| [`tests/fixtures/Golden-Test-Document.md`](tests/fixtures/Golden-Test-Document.md)                                                           | Rendering specification and regression fixture.                                                                                                 |
+| [`tests/assets/README.md`](tests/assets/README.md)                                                                                           | Fixture asset inventory and how to regenerate `example.png`.                                                                                    |
 
 If this README and the roadmap ever disagree, **the roadmap wins**; please open an issue so this file can be
 corrected.

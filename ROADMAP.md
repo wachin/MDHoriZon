@@ -1517,6 +1517,21 @@ What this changes:
 
 ---
 
+## Phase 33 — Documentation for Reusing MDHoriZon with Your Own Tutorials
+
+- [x] README: a full «Use MDHoriZon for your own tutorial site» guide — copy/fork and rename the repository,
+      remove `content/ES` and `content/EN`, the folder layout (`<LANG>/<Programme>/<YYYYMMDD-name>/<file>.md`
+      plus `images/`), how the URL and the title are derived, the frontmatter reference (`description`, `tags`,
+      `alternate`, `title`, `date`, `order`, `draft`), images and the cover, the supported Markdown, translations,
+      publishing on GitHub Pages and the optional variables, and what belongs to the original author.
+- [x] README: features and project status refreshed to describe the live site; repository structure updated.
+- [x] `deploy-pages.yml` passes the GitHub Pages origin to `VITE_SITE_ORIGIN`, so a fork, a `username.github.io`
+      repository or a custom domain publish canonical URLs, `hreflang`, the sitemap and `robots.txt` for their
+      own address.
+- [x] The full gate stays green.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not
