@@ -14,6 +14,7 @@ import { RelatedArticles } from './RelatedArticles'
 import { ArticlePager } from './ArticlePager'
 import { Comments } from './Comments'
 import { HistoryBlock } from './HistoryBlock'
+import { AppLink } from './AppLink'
 import { ArticleTags } from './ArticleTags'
 import { TagCloud } from './TagCloud'
 import { relatedCards } from './relatedCards'
@@ -131,7 +132,20 @@ export function ArticleView({
             cards; it is not repeated at the top of the article itself. The article's own tags take the
             place the Save button had (Phase 28). */}
         <header className="article-meta">
-          {meta !== '' && <p className="article-meta-line">{meta}</p>}
+          {(meta !== '' || history !== undefined) && (
+            <p className="article-meta-line">
+              {meta}
+              {meta !== '' && history !== undefined && ' - '}
+              {history !== undefined && (
+                <>
+                  {t('byAuthor')}{' '}
+                  <AppLink href={articleHref(routes, history, base)}>
+                    Washington Indacochea Delgado
+                  </AppLink>
+                </>
+              )}
+            </p>
+          )}
           <ArticleTags tags={article.tags} articles={articles} base={base} />
         </header>
 

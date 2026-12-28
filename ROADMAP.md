@@ -1508,6 +1508,15 @@ What this changes:
 
 ---
 
+## Phase 32 — The Author's Byline in Every Article
+
+- [x] Each article's meta line ends with «- Por Washington Indacochea Delgado» in Spanish and «- By
+      Washington Indacochea Delgado» in English; the name is a link to the history of the page in the
+      active language (`/es/varios/…` or `/en/miscellaneous/…`).
+- [x] Tests: the text and the link target in both languages.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not

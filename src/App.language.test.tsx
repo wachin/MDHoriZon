@@ -243,6 +243,33 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     ).toBe('Sitio web')
   })
 
+  it('the author byline appears after the date and links to the history of the active language', () => {
+    go('/es/appimage/20260916-que-es-una-appimage/appimage/')
+
+    const es = document.querySelector('.article-meta-line')
+
+    expect(es?.textContent).toBe(
+      'AppImage · 16 de septiembre de 2026 - Por Washington Indacochea Delgado',
+    )
+    expect(es?.querySelector('a')?.getAttribute('href')).toBe(
+      '/es/varios/20190801-historia-de-esta-pagina/historia-de-esta-pagina/',
+    )
+    expect(es?.querySelector('a')?.textContent).toBe(
+      'Washington Indacochea Delgado',
+    )
+
+    go('/en/appimage/20260916-what-is-an-appimage/appimage/')
+
+    const en = document.querySelector('.article-meta-line')
+
+    expect(en?.textContent).toBe(
+      'AppImage · September 16, 2026 - By Washington Indacochea Delgado',
+    )
+    expect(en?.querySelector('a')?.getAttribute('href')).toBe(
+      '/en/miscellaneous/20190801-history-of-this-page/history-of-this-page/',
+    )
+  })
+
   it('the privacy page is served in both languages and from the root alias', () => {
     go('/es/privacy/')
 
