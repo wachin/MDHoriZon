@@ -225,6 +225,23 @@ describe('the language-separated site', { timeout: 30_000 }, () => {
     ).toBe(true)
   })
 
+  it('every page ends with the footer links to the author’s sites', () => {
+    go('/es/appimage/20260916-que-es-una-appimage/appimage/')
+
+    const footer = document.querySelector('footer.site-footer')
+
+    expect(footer).not.toBeNull()
+    expect(
+      footer?.querySelector('a[href="https://x.com/wachin_id"]'),
+    ).not.toBeNull()
+    expect(
+      footer?.querySelector('a[href="mailto:linuxfrontier@proton.me"]'),
+    ).not.toBeNull()
+    expect(
+      footer?.querySelector('a[href="/es/"]')?.getAttribute('aria-label'),
+    ).toBe('Sitio web')
+  })
+
   it('the site name links to the active home and the selector marks the active language', () => {
     go('/en/')
 

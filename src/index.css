@@ -1038,3 +1038,41 @@ mark {
 .article-tags-line {
   margin-block-start: 0.5rem;
 }
+
+/* Phase 29: the footer with the author's social networks, contact and website. */
+.site-footer {
+  margin-block-start: 2rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--border-color);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  border-radius: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--link-color);
+  background: var(--surface);
+}
+
+.footer-link svg {
+  display: block;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+}

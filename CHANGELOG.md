@@ -79,6 +79,7 @@ not part of this release.
 - **History of the site under every article (Phase 26)** — the history as an article in Spanish and English, shown after the related articles with a marked excerpt and an inline 'Leer más…' / 'Read more…' button right after the text that reveals the rest and its images in place.
 - **Comments (Phase 27)** — Disqus under the history block on every article, in both languages, loaded only when the Disqus shortname is configured (`VITE_DISQUS_SHORTNAME`); the thread follows the article and its language.
 - **Tag lists and article tags (Phase 28)** — clicking a tag opens the list of articles that carry that exact tag in the active language (multi-word tags included); the article's header shows its own tags instead of the Save button.
+- **Footer (Phase 29)** — every page ends with icon links to the author's X, Facebook, Instagram, YouTube, email, GitHub, and the site's home, labelled on hover and in the active language.
 - **Content: tags rewritten from the titles** — all 132 article pairs (ES and EN) re-tagged with concrete, title-derived tags (multi-word tags included, e.g. `visual studio code`, `dispositivos usb`, `inteligencia artificial` / `artificial intelligence`); generic leftovers (`apt`, `token`, unrelated distros) removed, and the English side mirrors the Spanish one.
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17

@@ -6,6 +6,7 @@ import { HeaderSearch } from './components/HeaderSearch'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { NotFound } from './components/NotFound'
 import { OfflineStatus } from './components/OfflineStatus'
+import { Footer } from './components/Footer'
 import { ReadingProgress } from './components/ReadingProgress'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { usePathname } from './components/router'
@@ -155,6 +156,8 @@ function Shell({
         )}
         {route.kind === 'missing' && <NotFound base={base} />}
       </main>
+
+      <Footer base={base} />
     </>
   )
 }

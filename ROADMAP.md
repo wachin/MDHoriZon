@@ -1466,6 +1466,17 @@ What this changes:
 
 ---
 
+## Phase 29 — Footer with the Author's Links
+
+- [x] Every page ends with a footer of icon links: X, Facebook, Instagram, YouTube or the repository open
+      in a new tab; the email is a `mailto:`; the last icon is the site's own home in the active language.
+- [x] Hovering an icon shows its name (`title`); the same name is its accessible name (`aria-label`),
+      localised for email and website. The icons are our own SVG, coloured from the theme.
+- [x] Tests: the seven links and their addresses, external links in a new tab with `rel`, Spanish labels
+      and Spanish home, icons hidden from assistive technology, and the footer present on a page.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not
