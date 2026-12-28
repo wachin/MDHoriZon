@@ -25,6 +25,7 @@ project is, how to run it, how to contribute, and how to avoid destroying the re
 - [What is MDHoriZon?](#what-is-mdhorizon)
 - [Quick start](#quick-start)
 - [Use MDHoriZon for your own tutorial site](#use-mdhorizon-for-your-own-tutorial-site)
+- [Do it with an AI agent (prompt template)](#do-it-with-an-ai-agent-prompt-template)
 - [Available npm scripts](#available-npm-scripts)
 - [Where to edit the site's own text and links](#where-to-edit-the-sites-own-text-and-links)
 - [What MDHoriZon is and is not](#what-mdhorizon-is-and-is-not)
@@ -348,7 +349,123 @@ and replace its `content/`; the engine code, the workflows and the configuration
 articles live only in your repository. If you want to take engine updates later, pull from
 `https://github.com/wachin/MDHoriZon.git` and keep your `content/` and the files listed in section 2.
 
+If you prefer an AI coding agent to do the site-specific changes and checks, use the
+[prompt template](#do-it-with-an-ai-agent-prompt-template).
+
 ---
+
+## Do it with an AI agent (prompt template)
+
+If you want an AI coding agent to finish adapting the site for you — the metadata, the branding, the
+footer, the privacy page, the tests and the checks — use the prompt below. **Before you start**, make sure
+that:
+
+- you have already **forked or copied** the repository (see
+  [Use MDHoriZon for your own tutorial site](#use-mdhorizon-for-your-own-tutorial-site));
+- you have already **removed the contents of `content/ES` and `content/EN`**;
+- you have already put **your own tutorials** in `content/ES` (Spanish) and, if you want English versions
+  as well, their translations in `content/EN`, each with its pictures in the `images/` folder beside the
+  article's `.md` file.
+
+If that is not done yet, do it first: those are your files, and only you know which ones make up your
+site. The agent should not be the one choosing or deleting your tutorials.
+
+Then copy the prompt below, **replace every value between `<…>` with your own data** (delete the lines
+that do not apply), and paste it into your AI agent from the repository root. The angle brackets and the
+examples are meant to be replaced, not kept.
+
+```text
+You are an AI coding agent working in this repository, which is a copy of MDHoriZon — a Markdown
+publishing engine that builds a static, bilingual tutorial site (Spanish under /es/, English under
+/en/) and deploys it to GitHub Pages.
+
+Before starting, read AGENTS.md, README.md (especially "Use MDHoriZon for your own tutorial site" and
+"Where to edit the site's own text and links") and ROADMAP.md, and read the code you touch. Follow
+AGENTS.md: no new dependencies, do not weaken the sanitizer or any security boundary, add or update
+tests for every change, and keep formatting, lint, types, tests and the build green.
+
+I have already removed the original sample content from content/ES and content/EN and put my own
+tutorials in content/ES (Spanish) and, optionally, content/EN (English translations), with each
+article's images in an images/ folder beside its .md file. Do not delete, rename or move my tutorials.
+
+My data (this list is the source of truth for the changes):
+
+- Site name in the header: <SITE NAME, for example "Mis Tutoriales">
+- Initials shown in the header on phones (below 40 rem): <INITIALS, for example "MT">
+- Author name for the article byline: <AUTHOR NAME>
+- Footer links, one per line, as "label: URL" (write NONE if I want no links):
+    <X: https://x.com/my-user>
+    <Facebook: https://www.facebook.com/my-user>
+    <Instagram: https://www.instagram.com/my-user/>
+    <YouTube: https://www.youtube.com/@my-user>
+    <GitHub: https://github.com/my-user/my-repo>
+- Contact email: <EMAIL>
+- Copyright line in the footer: <for example, "© 2027 <AUTHOR NAME> · GPL-3.0">
+- Do I have English translations in content/EN? <yes / no>
+- Do I want the "history of the page" block shown under every article? <no / yes>. If yes, here is my
+  text in Spanish and in English (and I will put the images in their images/ folders):
+    Spanish: <TEXT OR "see the attached file">
+    English: <TEXT OR "see the attached file">
+- Do I use Google AdSense? <no / yes, slot id: ...>. If no, remove the AdSense meta tag, the
+  adsbygoogle script from index.html and public/google28242c9a5701a052.html.
+- Do I use Disqus comments? <no / yes, shortname: ...>
+- Other branding I want: <default cover, favicon/icons, colours, anything else; or NONE>
+
+Tasks:
+
+1. Review my content under content/ES and content/EN without changing my text:
+   - check that each article follows content/<LANG>/<Programme>/<YYYYMMDD-name>/<file>.md with its
+     images in an images/ folder and referenced by relative paths;
+   - check the Markdown for anything that will not render (raw HTML, broken relative images or links)
+     and report it instead of silently editing my prose;
+   - for each article that lacks a description or tags, add them from its title and content: a one-line
+     description (about 150 characters, using the article's own words) and 1 to 5 concrete, lowercase
+     tags (multi-word tags are allowed, such as "diseño gráfico"). For a Spanish/English pair use
+     equivalent tags (for example "diseño gráfico" / "graphic design"), and make both articles'
+     "alternate" fields point at each other. Do not rewrite, summarise or translate my tutorials
+     unless a missing translation is listed in my data.
+   - if content/EN exists, check that every English article mirrors a Spanish one and report which
+     articles have no translation (do not write the missing translations unless I asked above).
+
+2. Make the site mine, following the README section "Where to edit the site's own text and links":
+   - set the header name and initials in src/components/SiteTitle.tsx;
+   - set SITE_NAME in src/seo/head.ts, APP_NAME and the manifest description in src/pwa/manifest.ts,
+     and the <title> and AdSense-independent metadata in index.html, to my site and name;
+   - update the footer links, the email, the copyright line and the privacy link text in
+     src/components/Footer.tsx and src/i18n/texts.ts (the English and Spanish entries);
+   - rewrite the privacy and cookies page in src/privacy/privacy.es.md and
+     src/privacy/privacy.en.md so it describes this site: mention only the third parties that are
+     really used (read the code: Disqus, Google AdSense, the YouTube facade, GitHub Pages, the
+     browser localStorage keys) and use my contact email; keep both languages in step;
+   - handle the history block according to my answer: if "no", delete the two history articles from
+     content/ and make sure nothing else refers to them; if "yes", replace their text and images with
+     mine at the ids in src/core/content/history.ts, keeping the <!-- leer-mas --> marker in both
+     languages;
+   - remove author-specific files that I do not use (the AdSense meta/script/verification file, the
+     old history, the old default cover or icons if I gave you my own), keep LICENSE (GPL-3.0), and
+     leave the engine behaviour, routes, language logic and security layer untouched.
+
+3. Update the tests that hard-code the original author's content (article paths in the App tests, the
+   footer's URLs and email, the history ids/fixtures, the privacy page expectations and any text that
+   names the old site) so they check my content instead. Never delete or weaken tests of rendering,
+   security, accessibility, routes, the language separation or the content model; all of them must
+   pass with my content.
+
+4. Run and fix until all of these pass: npm run format:check, npm run lint, npm run typecheck,
+   npm test and npm run build. Then serve the build with npm run preview and check the home page
+   (/es/ and /en/), one article, a tag list, the privacy page and a phone-sized viewport; fix what
+   looks broken.
+
+5. Do not commit secrets. You may commit locally on a branch, but do not push and do not change the
+   repository settings. At the end tell me:
+   - what you changed and why (a short list per file);
+   - what I still have to do by hand on GitHub: Settings → Pages → Build and deployment → Source:
+     GitHub Actions; any optional repository variable (VITE_ADSENSE_SLOT, VITE_DISQUS_SHORTNAME,
+     VITE_SITE_ORIGIN) — the base path and the site origin are taken from GitHub Pages
+     automatically;
+   - every content problem you found but did not fix (missing translations, broken images, drafts),
+     with the file and what I should write.
+```
 
 ## Available npm scripts
 

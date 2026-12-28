@@ -1532,6 +1532,20 @@ What this changes:
 
 ---
 
+## Phase 34 — AI-Agent Prompt Template for Reusing the Site
+
+- [x] README: a «Do it with an AI agent (prompt template)» section that first states the prerequisites —
+      the user has forked/copied the repository, removed the contents of `content/ES` and `content/EN`,
+      and put their own tutorials in `content/ES` (and optionally translations in `content/EN`).
+- [x] The prompt is a template in English with `<…>` placeholders (site name, initials, author, footer
+      links, email, copyright, translations, history, Disqus, AdSense, branding) that the user replaces
+      before running it; it asks the agent to review the content and metadata, adapt the author-specific
+      files and privacy page, update the tests that encode the old content, run the full gate and report
+      the remaining manual GitHub steps.
+- [x] Tests stay green.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not
