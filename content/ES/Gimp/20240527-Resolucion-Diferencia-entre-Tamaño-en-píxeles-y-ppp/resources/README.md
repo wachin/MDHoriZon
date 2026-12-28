@@ -1,10 +1,9 @@
 ---
 description: "Este script fue creado por Freebuff (freebuff.com), el asistente de programación con IA."
 tags:
-  - linux
-  - python
-  - pip
   - gimp
+  - píxeles
+  - resolución
 alternate: EN/GIMP/20240527-Resolution-Difference-Between-Pixel-Size-and-ppp/resources/README
 ---
 # Recursos del manual: diagramas px vs ppp

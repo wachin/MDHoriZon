@@ -1,10 +1,9 @@
 ---
 description: "I was using Cursor on MX Linux 23 (which is based on Debian 12), the XFCE version, and everything worked fine, but then I installed the window manager…"
 tags:
-  - debian
-  - mx-linux
-  - linux
+  - cursor
   - fluxbox
+  - mx-linux
 alternate: ES/Inteligencia-Artificial/Cursor/20260423.1-Cursor-AI-no-arranca-no-funciona-en-Fluxbox/Cursor-AI-no-funciona-en-Fluxbox
 ---
 # Cursor does not start, does not work in Fluxbox on MX Linux 23 XFCE

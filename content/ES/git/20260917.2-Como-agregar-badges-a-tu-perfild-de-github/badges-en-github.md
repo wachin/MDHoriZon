@@ -1,10 +1,8 @@
 ---
 description: "Si alguna vez has visto perfiles de GitHub con esos \"sellitos\" de colores que muestran los lenguajes, tecnologías y redes sociales que usa una persona…"
 tags:
-  - debian
-  - linux
-  - pyqt
-  - python
+  - github
+  - insignias
 alternate: EN/git/20260917.2-How-to-Add-Badges-to-Your-GitHub-Profile/Add-Badges-to-GitHub
 ---
 # Cómo agregar badges (insignias) a tu perfil de GitHub

@@ -2,9 +2,7 @@
 description: "Cuando trabajamos con Git, tarde o temprano podemos encontrarnos con archivos demasiado grandes para subirlos cómodamente a un repositorio remoto como…"
 tags:
   - git
-  - github
-  - pdf
-  - css
+  - git lfs
 alternate: EN/git/20260915-Large-Files-in-Git-Repo-with-Git-LFS/Git-LFS-large-files
 ---
 # Cómo subir archivos grandes a un repositorio Git usando Git LFS

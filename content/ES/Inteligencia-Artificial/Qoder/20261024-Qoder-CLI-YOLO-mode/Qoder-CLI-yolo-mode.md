@@ -1,9 +1,9 @@
 ---
 description: "Quienes desarrollamos software con agentes de inteligencia artificial desde la terminal de Linux sabemos que las confirmaciones de permisos pueden…"
 tags:
+  - qoder
   - linux
-  - git
-  - macos
+  - yolo mode
 alternate: EN/Artificial-Intelligence/Qoder/20261024-Qoder-CLI-YOLO-Mode/Qoder-CLI-yolo-mode
 ---
 # Qoder CLI en Linux: cómo activar YOLO Mode y trabajar sin confirmaciones constantes

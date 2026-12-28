@@ -1,10 +1,8 @@
 ---
 description: "If you use Qwen Code CLI from a terminal on Linux, you may have encountered a very annoying problem: when Qwen generates a response that takes up…"
 tags:
+  - qwen code
   - linux
-  - konsole
-  - python
-  - github
 alternate: ES/Inteligencia-Artificial/Qwen-Code/20260828.1-en-Qwen-CLI-no-puedo-seleccionar-texto-extenso-en-la-terminal/qwen-texto-largo
 ---
 # How to fix the long text selection problem in Qwen Code CLI on Linux

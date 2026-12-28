@@ -1,10 +1,10 @@
 ---
 description: "When we install MX Linux or antiX, it is common for some programs not to include by default:"
 tags:
+  - languages
+  - dictionaries
   - mx-linux
-  - linux
-  - apt
-  - inkscape
+  - antix
 alternate: ES/Varios/20200806-Diccionarios-de-programas-en-MX-Linux/MX-antiX-idiomas-ES
 ---
 # Install dictionaries and languages on MX Linux 23 and antiX 23 for Spanish | Step-by-step guide

@@ -1,9 +1,8 @@
 ---
 description: "So you can use FreeBuff as an AppImage on Linux:"
 tags:
+  - freebuff
   - appimage
-  - debian
-  - ubuntu
   - linux
 alternate: ES/Inteligencia-Artificial/FreeBuff/20260808-FreeBuff-AppImage-paquetes-Linux-necesarios/Freebuff-AppImage
 ---

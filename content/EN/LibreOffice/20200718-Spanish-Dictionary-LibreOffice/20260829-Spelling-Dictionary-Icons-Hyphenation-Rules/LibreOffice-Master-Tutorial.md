@@ -1,10 +1,11 @@
 ---
 description: "In this post you will find everything needed for LibreOffice to work properly on Linux."
 tags:
-  - debian
-  - mx-linux
+  - libreoffice
+  - spell checking
+  - languages
+  - icons
   - linux
-  - apt
 alternate: ES/LibreOffice/20200718-Diccionario-ES-LibreOffice/20260829-Dict-corrección-orto-iconos-reglas-division-palabras/LibreOffice-Master-Tuto
 ---
 # Install Spanish spelling dictionary, thesaurus, icon themes, and hyphenation rules for LibreOffice on Linux

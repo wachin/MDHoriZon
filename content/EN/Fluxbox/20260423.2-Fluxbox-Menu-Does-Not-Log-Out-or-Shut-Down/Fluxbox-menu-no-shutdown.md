@@ -1,10 +1,10 @@
 ---
 description: "MX Linux is special because it offers two \"flavors\" or ways of managing the system."
 tags:
-  - debian
-  - ubuntu
+  - fluxbox
   - mx-linux
-  - linux
+  - shutdown
+  - systemd
 alternate: ES/Fluxbox/20260423.2-El-menú-de-Fluxbox-no-cierra-sesión,-ni-apaga/Menú-fluxbox-no-apaga
 ---
 # Shutdown Configuration in Fluxbox for MX Linux 23 XFCE (SysVinit vs Systemd)

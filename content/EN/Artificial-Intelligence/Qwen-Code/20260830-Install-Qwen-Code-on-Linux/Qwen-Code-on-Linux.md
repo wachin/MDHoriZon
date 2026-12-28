@@ -1,8 +1,8 @@
 ---
 description: "put that command in a terminal and install Qwen Code"
 tags:
+  - qwen code
   - linux
-  - qwen
 alternate: ES/Inteligencia-Artificial/Qwen-Code/20260830-Instalar-Qwen-Code-en-Linux/Qwen-Code-en-Linux
 ---
 

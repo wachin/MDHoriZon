@@ -2,7 +2,8 @@
 description: "If you work with Christian songs, songbooks, chord files or lyrics for worship groups, surely you have come across documents like…"
 tags:
   - libreoffice
-  - html
+  - macros
+  - chords
 alternate: ES/LibreOffice/20260612-Writer-Convertir-titulos-con-Mayusculas-a-Corchetes/Mayusculas-a-Corchetes
 ---
 

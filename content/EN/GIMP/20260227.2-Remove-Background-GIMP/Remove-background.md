@@ -2,6 +2,8 @@
 description: "I have an image of a keyboard but I only want the keyboard, and remove everything else (outlines) and have the background become transparent."
 tags:
   - gimp
+  - background removal
+  - transparency
 alternate: ES/Gimp/20260227.2-Fondo-transparente-GIMP/Quitar-fondo
 ---
 # How to remove the background of an image in GIMP and leave it transparent (Step by step)

@@ -1,10 +1,9 @@
 ---
 description: "MX Linux 23 la versión XFCE https://sourceforge.net/projects/mx-linux/files/Old/, https://sourceforge.net/projects/mx-linux/files/Old/MX-23.6/Xfce/"
 tags:
-  - debian
+  - fluxbox
   - mx-linux
   - linux
-  - kde
 alternate: EN/Fluxbox/20260715-How-to-Install-Fluxbox/20260714-install-fluxbox
 ---
 # Tutorial: instalar y configurar Fluxbox en MX Linux 23 y MX Linux 25 usando los archivos reales del paquete

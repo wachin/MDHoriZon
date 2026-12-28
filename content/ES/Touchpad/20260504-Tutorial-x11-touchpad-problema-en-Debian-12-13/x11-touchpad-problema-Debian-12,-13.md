@@ -1,9 +1,10 @@
 ---
 description: "A todos nos ha pasado: instalamos Linux en una laptop y, por defecto, el touchpad no nos permite hacer clic tocándolo suavemente (tap-to-click)…"
 tags:
+  - touchpad
   - debian
-  - linux
-  - gnome
+  - x11
+  - escuelas linux
 alternate: EN/Touchpad/20260504-X11-touchpad-problem-on-Debian-12-13/x11-touchpad-problem-Debian-12-13
 ---
 # Activar el doble clic (Tap-to-click) en Debian 13 bajo X11: El caso de Escuelas Linux

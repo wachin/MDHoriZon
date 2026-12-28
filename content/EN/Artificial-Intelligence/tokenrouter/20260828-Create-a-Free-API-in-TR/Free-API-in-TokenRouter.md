@@ -1,10 +1,10 @@
 ---
 description: "In this tutorial we are going to configure a TokenRouter API to use artificial intelligence models from Qwen Code on Linux."
 tags:
+  - tokenrouter
+  - api
+  - qwen code
   - linux
-  - pyqt
-  - apt
-  - github
 alternate: ES/Inteligencia-Artificial/tokenrouter/20260828-Creando-una-API-gratis-en-TR/API-gratis-en-TokenRouter
 ---
 # How to use TokenRouter's free API in Qwen Code for Linux

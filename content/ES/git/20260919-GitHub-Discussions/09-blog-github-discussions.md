@@ -2,7 +2,7 @@
 description: "Llevo bastante tiempo usando GitHub. Sé abrir un issue, sé revisar un pull request, sé mirar las Actions cuando algo se pone en rojo."
 tags:
   - github
-  - markdown
+  - discusiones
 alternate: EN/git/20260919-GitHub-Discussions/GitHub-Discussions
 ---
 # GitHub Discussions, la función que llevaba años sin ver (y cómo activarla en tu repositorio)

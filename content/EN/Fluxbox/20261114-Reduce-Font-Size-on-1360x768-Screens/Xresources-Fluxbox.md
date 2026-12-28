@@ -1,8 +1,8 @@
 ---
 description: "If you use Fluxbox on monitors with resolutions like 1360x768 or 1366x768, it is very common to notice that both the window manager menus and the letters…"
 tags:
-  - linux
   - fluxbox
+  - fonts
 alternate: ES/Fluxbox/20261114-Reducir-tamaño-fuentes-pantalla-1360x768/Xresources-Fluxbox
 ---
 # How to Reduce Font Size in Fluxbox (Ideal for 1360x768 Screens)

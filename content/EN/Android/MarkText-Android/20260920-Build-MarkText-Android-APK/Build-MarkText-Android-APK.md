@@ -1,10 +1,9 @@
 ---
 description: "Practical guide, tested on MX Linux 25 / Debian 13, with Android Studio installed in and an Android phone connected via USB."
 tags:
-  - debian
-  - mx-linux
-  - linux
-  - nodejs
+  - marktext
+  - android
+  - apk
 alternate: ES/Android/MarkText-Android/20260920-Compilar-MarkText-Android-APK/Compilar-MarkText-Android-APK
 ---
 # How to Build MarkText for Android and Send the APK to Your Phone

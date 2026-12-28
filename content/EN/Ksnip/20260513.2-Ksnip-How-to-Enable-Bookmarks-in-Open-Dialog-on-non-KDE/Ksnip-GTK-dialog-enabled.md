@@ -1,10 +1,10 @@
 ---
 description: "If you use Ksnip on Linux that is not KDE or KDE-based, you may have wondered:"
 tags:
-  - linux
-  - kde
-  - qt
-  - fluxbox
+  - ksnip
+  - file dialog
+  - bookmarks
+  - xfce
 alternate: ES/Ksnip/20260513.2-Ksnip,-cómo-habilitar-marcadores-en-diálogo-“Abrir”-en-no-KDE/Ksnip-habilitado-dialogo-GTK
 ---
 ## Ksnip, how to enable bookmarks and file search in the “Open” dialog on non-KDE desktops (XFCE, Fluxbox, etc.)

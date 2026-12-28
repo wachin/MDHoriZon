@@ -1,10 +1,8 @@
 ---
 description: "Currently OpenAI on its official page, which is located at:"
 tags:
+  - codex
   - linux
-  - qt
-  - python
-  - nodejs
 alternate: ES/Inteligencia-Artificial/Open-AI/20260520.1-Cómo-instalar-Codex-CLI-en-MX-Linux-23/Codex-CLI,-MX-23-v2
 ---
 # Install Codex CLI on Linux (Updated Guide 2026)

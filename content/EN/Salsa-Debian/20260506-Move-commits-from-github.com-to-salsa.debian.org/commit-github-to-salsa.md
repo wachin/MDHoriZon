@@ -1,10 +1,9 @@
 ---
 description: "I have the following problem, almost a year ago I created on salsa.debian.org the project:"
 tags:
-  - debian
-  - kde
-  - apt
   - git
+  - github
+  - salsa debian
 alternate: ES/Salsa-Debian/20260506-Pasar-commit-desde-github.com-a-salsa.debian.org/commit-githbu-a-salsa
 ---
 # How to move commits from github.com to salsa.debian.org

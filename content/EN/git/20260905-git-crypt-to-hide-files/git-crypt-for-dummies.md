@@ -1,10 +1,9 @@
 ---
 description: "Enemy number 1: Hackers who clone private repositories. Your secret weapon: git-crypt (free and open source!)"
 tags:
-  - debian
-  - ubuntu
-  - linux
-  - apt
+  - git-crypt
+  - github
+  - encryption
 alternate: ES/git/20260905-git-crypt-para-esconder-archivos/git-crypt-para-dummies
 ---
 # Git-Crypt for Dummies: How to Protect Your Sensitive Files on GitHub

@@ -1,9 +1,9 @@
 ---
 description: "Here is the tutorial written especially for your blog."
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
+  - rea
+  - jadx
+  - apk
   - linux
 alternate: ES/Inteligencia-Artificial/REA/20261107-Instalar-REA-y-herramienta-para-APK-en-Linux/REA-APK-Linux
 ---

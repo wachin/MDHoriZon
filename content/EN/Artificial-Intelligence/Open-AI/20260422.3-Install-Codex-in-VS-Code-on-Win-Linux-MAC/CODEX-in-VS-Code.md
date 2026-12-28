@@ -1,10 +1,11 @@
 ---
 description: "Codex is OpenAI's coding agent that works directly inside your code editor, helping you write, understand, fix and…"
 tags:
+  - codex
+  - openai
+  - windows
   - linux
-  - pyqt
-  - python
-  - github
+  - macos
 alternate: ES/Inteligencia-Artificial/Open-AI/20260422.3-instalar-Codex-en-VS-Code-en-Win-Linux-MAC/CODEX-en-VS-Code
 ---
 # Complete Guide: How to install and use OpenAI Codex (Windows, Linux and macOS)

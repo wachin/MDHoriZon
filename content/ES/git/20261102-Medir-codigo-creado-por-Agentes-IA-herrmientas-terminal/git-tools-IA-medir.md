@@ -1,10 +1,9 @@
 ---
 description: "Cuando utilizas un asistente de código o agente de IA trabajando de forma local en tu repositorio Git, es muy común que el proceso se detenga de golpe…"
 tags:
-  - debian
-  - mx-linux
-  - linux
-  - apt
+  - git
+  - inteligencia artificial
+  - auditoría
 alternate: EN/git/20261102-Measure-Code-Created-by-AI-Agents-Terminal-Tools/git-tools-AI-measure
 ---
 

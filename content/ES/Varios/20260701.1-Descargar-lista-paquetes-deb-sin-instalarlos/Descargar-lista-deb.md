@@ -1,8 +1,8 @@
 ---
 description: "for pkg in $(apt-rdepends cm-super-x11 \"fonts-adf-\" fonts-alee fonts-ancient-scripts fonts-atarismall fonts-beteckna fonts-bpg-georgian fonts-breip…"
 tags:
-  - ubuntu
-  - apt
+  - deb
+  - paquetes
 alternate: EN/Miscellaneous/20260701.1-Download-Deb-Package-List-Without-Installing-Them/Download-deb-list
 ---
 # Descargar lista de paquetes deb sin instalarlos

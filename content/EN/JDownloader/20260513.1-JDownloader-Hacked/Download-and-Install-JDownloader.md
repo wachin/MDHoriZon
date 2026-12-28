@@ -1,10 +1,8 @@
 ---
 description: "Note: The channel mentions this link:"
 tags:
-  - debian
-  - ubuntu
-  - linux
-  - apt
+  - jdownloader
+  - security
 alternate: ES/JDwonloader/20260513.1-JDownloader-es-Hackeado/Descargar-e-instalar-JDownloader
 ---
 # May 2026 Update: JDownloader Gets Hacked

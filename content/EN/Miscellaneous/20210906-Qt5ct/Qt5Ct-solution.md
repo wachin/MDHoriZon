@@ -1,10 +1,9 @@
 ---
 description: "If you are a user of some Linux distribution and the computer does not have enough resources you can install a lightweight window manager such as:"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - qt5ct
+  - qt
+  - kde
 alternate: ES/Varios/20210906-Qt5ct/Qt5Ct-solución
 ---
 # Qt5ct does not configure my KDE Qt5 applications, e.g. the Dolphin File Manager, Kdenlive, Kate, Ksnip, etc

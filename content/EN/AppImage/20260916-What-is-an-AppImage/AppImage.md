@@ -2,8 +2,6 @@
 description: "In one sentence: an AppImage is a Linux program packed into a single file. It is not installed: it is run."
 tags:
   - appimage
-  - debian
-  - ubuntu
   - linux
 alternate: ES/AppImage/20260916-Que-es-una-AppImage/AppImage
 ---

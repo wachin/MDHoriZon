@@ -1,10 +1,8 @@
 ---
 description: "If you have ever opened a repository on GitHub and seen this:"
 tags:
-  - ubuntu
-  - python
-  - pip
-  - rust
+  - github
+  - project structure
 alternate: ES/Desarrollo/20261121-Xq-algunos-repo-tienen-src/repos-con-src
 ---
 # Why do some GitHub repositories have a `src` folder?

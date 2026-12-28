@@ -1,10 +1,9 @@
 ---
 description: "Did you know that you can turn practically any compatible web page into a standalone application on Linux?"
 tags:
-  - appimage
+  - google chrome
   - linux
-  - deb
-  - github
+  - pwa
 alternate: ES/Google Chrome/20260924-Como-instalar-una-pagina-web-como-App/web-a-app
 ---
 # How to install a web page as an application on Linux with Google Chrome

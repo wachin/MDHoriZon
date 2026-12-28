@@ -1,10 +1,9 @@
 ---
 description: "The following are the requirements for this tutorial:"
 tags:
-  - mx-linux
-  - linux
+  - visual studio code
+  - codegeex
   - fluxbox
-  - gnome
 alternate: ES/Inteligencia-Artificial/CodeGeex/20260421.1-VSCode-CodeGeeX-Fluxbox/VS-Code-fix-CodeGeeX-en-Fluxbox
 ---
 # Visual Studio Code does not start, does not work with the CodeGeeX extension in Fluxbox

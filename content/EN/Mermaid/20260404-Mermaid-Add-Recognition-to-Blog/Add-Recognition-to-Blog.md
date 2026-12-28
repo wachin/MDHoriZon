@@ -1,7 +1,8 @@
 ---
 tags:
-  - html
+  - mermaid
   - blogger
+  - html
 alternate: ES/Mermaid/20260404-Memaid-añadir-reconocimiento-al-blog/Añadir-reconocimiento-al-blog
 ---
 # Add recognition to the blog

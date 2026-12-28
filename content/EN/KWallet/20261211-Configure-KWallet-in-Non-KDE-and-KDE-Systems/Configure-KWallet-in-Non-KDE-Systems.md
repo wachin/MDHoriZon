@@ -1,9 +1,7 @@
 ---
 description: "I gave this entry its title based on two circumstances that happened to me:"
 tags:
-  - debian
-  - mx-linux
-  - linux
+  - kwallet
   - kde
 alternate: ES/Kwallet/20261211-configurar-kwallet-en-no-y-si-kde-OS/Configurar-la-cartera-KWallet-en-sistemas-no-KDE
 ---

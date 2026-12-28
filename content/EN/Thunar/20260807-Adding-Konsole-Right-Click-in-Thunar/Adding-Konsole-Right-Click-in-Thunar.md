@@ -1,10 +1,9 @@
 ---
 description: "Thunar is the Xfce desktop file manager and has a very useful feature called Custom Actions, which…"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - thunar
+  - konsole
+  - context menu
 alternate: ES/Thunar/20260807-Añadiendo-Konsole-clic-derecho-en-Thunar/Añadiendo-Konsole-clic-derecho-en-Thunar
 ---
 # How to add “Open Konsole Here” to Thunar's right-click menu

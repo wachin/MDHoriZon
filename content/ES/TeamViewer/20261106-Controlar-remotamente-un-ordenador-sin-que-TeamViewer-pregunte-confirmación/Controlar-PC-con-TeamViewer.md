@@ -1,6 +1,7 @@
 ---
 description: "En algunas ocasiones necesitamos acceder a nuestro ordenador desde otro lugar, ya sea para consultar archivos, ejecutar programas, realizar tareas…"
 tags:
+  - teamviewer
   - debian
   - linux
   - android

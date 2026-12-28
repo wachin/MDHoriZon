@@ -2,7 +2,7 @@
 description: "I have been using GitHub for quite a while. I know how to open an issue, how to review a pull request, how to look at Actions when something turns red."
 tags:
   - github
-  - markdown
+  - discussions
 alternate: ES/git/20260919-GitHub-Discussions/09-blog-github-discussions
 ---
 # GitHub Discussions, the feature I had not seen for years (and how to enable it in your repository)

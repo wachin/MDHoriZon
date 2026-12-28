@@ -1,8 +1,8 @@
 ---
 description: "To install hermes on Linux, macOS, Windows:"
 tags:
-  - linux
-  - macos
+  - hermes cli
+  - terminal
 alternate: ES/Inteligencia-Artificial/Hermes/20261105-hermes-cli-tutorial-de-uso/hermes-cli-tuto
 ---
 # Hermes CLI: usage tutorial

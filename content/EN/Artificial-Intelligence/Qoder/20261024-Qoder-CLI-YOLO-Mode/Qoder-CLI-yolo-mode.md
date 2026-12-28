@@ -1,9 +1,9 @@
 ---
 description: "Those of us who develop software with artificial intelligence agents from the Linux terminal know that permission confirmations can…"
 tags:
+  - qoder
   - linux
-  - git
-  - macos
+  - yolo mode
 alternate: ES/Inteligencia-Artificial/Qoder/20261024-Qoder-CLI-YOLO-mode/Qoder-CLI-yolo-mode
 ---
 # Qoder CLI on Linux: how to enable YOLO Mode and work without constant confirmations

@@ -1,10 +1,9 @@
 ---
 description: "This script was created by Freebuff (freebuff.com), the AI programming assistant."
 tags:
-  - linux
-  - python
-  - pip
   - gimp
+  - pixels
+  - resolution
 alternate: ES/Gimp/20240527-Resolucion-Diferencia-entre-Tamaño-en-píxeles-y-ppp/resources/README
 ---
 # Manual resources: px vs ppp diagrams

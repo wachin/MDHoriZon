@@ -2,8 +2,7 @@
 description: "Este tutorial utiliza únicamente los comandos que hemos usado para guardar el logro de rendimiento de PDFAR en una rama de Git y publicarla en GitHub."
 tags:
   - git
-  - github
-  - pdf
+  - ramas
 alternate: EN/git/20261009-How-to-Create-and-Switch-Branches-in-Git/Create-Switch-Branch
 ---
 # Tutorial: Cómo crear y cambiar de rama con Git

@@ -1,10 +1,8 @@
 ---
 description: "Cuando desarrollamos un proyecto grande, a veces necesitamos incluir otro repositorio Git dentro de nuestro código fuente."
 tags:
-  - linux
-  - pyqt
-  - python
   - git
+  - submódulos
 alternate: EN/git/20260623.1-Git-Submodule/Add-a-git-submodule
 ---
 # Cómo añadir un repositorio Git como submódulo dentro de otro proyecto

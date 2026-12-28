@@ -1,9 +1,9 @@
 ---
 description: "Manual pensado para personas que llegan de Windows a Linux y se topan con GIMP: nada de números misteriosos."
 tags:
-  - linux
   - gimp
-  - youtube
+  - píxeles
+  - resolución
 alternate: EN/GIMP/20240527-Resolution-Difference-Between-Pixel-Size-and-ppp/Manual_GIMP_Pixels_and_PPP_Easy
 ---
 # 📘 Guía Didáctica: Píxeles vs Resolución (PPP/PPI) en GIMP

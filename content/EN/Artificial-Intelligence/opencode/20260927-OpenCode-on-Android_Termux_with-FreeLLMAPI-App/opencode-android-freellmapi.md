@@ -1,10 +1,10 @@
 ---
 description: "It is possible to turn an Android phone into a small artificial intelligence development environment using Termux, OpenCode, and FreeLLMAPI App."
 tags:
-  - nodejs
-  - npm
-  - git
-  - github
+  - opencode
+  - termux
+  - android
+  - freellmapi
 alternate: ES/Inteligencia-Artificial/opencode/20260927-OpenCode-en-Android_Termux_con-FreeLLMAPI-App/opencode-android-freellmapi
 ---
 # How to configure OpenCode on Android/Termux with FreeLLMAPI App

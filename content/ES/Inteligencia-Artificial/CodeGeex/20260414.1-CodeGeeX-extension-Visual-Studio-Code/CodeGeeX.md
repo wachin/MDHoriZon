@@ -1,10 +1,11 @@
 ---
 description: "CodeGeeX es un asistente de programación con inteligencia artificial que:"
 tags:
+  - codegeex
+  - visual studio code
+  - windows
   - linux
-  - kde
-  - fluxbox
-  - gnome
+  - macos
 alternate: EN/Artificial-Intelligence/CodeGeeX/20260414.1-CodeGeeX-Extension-for-Visual-Studio-Code/CodeGeeX
 ---
 # Cómo instalar CodeGeeX en Visual Studio Code (Windows, Linux, MAC)

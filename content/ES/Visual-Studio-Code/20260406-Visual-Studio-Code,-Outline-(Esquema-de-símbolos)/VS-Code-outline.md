@@ -1,9 +1,7 @@
 ---
 description: "Para listar métodos, funciones, clases, etc en Visual Studio Code esto se llama:"
 tags:
-  - linux
-  - python
-  - html
+  - visual studio code
 alternate: EN/Visual-Studio-Code/20260406-Visual-Studio-Code-Outline-Symbol-Outline/VS-Code-outline
 ---
 # Visual Studio Code “Outline” (Esquema de símbolos)

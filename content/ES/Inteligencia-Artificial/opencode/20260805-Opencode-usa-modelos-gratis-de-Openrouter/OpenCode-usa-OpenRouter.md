@@ -1,10 +1,11 @@
 ---
 description: "OpenCode es un agente de programación de código abierto que funciona desde la terminal y permite utilizar modelos de inteligencia artificial para trabajar…"
 tags:
+  - opencode
+  - openrouter
+  - termux
   - linux
-  - apt
-  - deb
-  - nodejs
+  - inteligencia artificial
 alternate: EN/Artificial-Intelligence/opencode/20260805-OpenCode-Uses-Free-OpenRouter-Models/OpenCode-Uses-OpenRouter
 ---
 # Cómo instalar OpenCode en Linux y Termux y usar modelos de IA gratis (para tareas pequeñas o medianas) con OpenRouter

@@ -1,10 +1,11 @@
 ---
 description: "Update May 2026. This tutorial works for Linux systems using either PipeWire or PulseAudio"
 tags:
-  - debian
-  - ubuntu
+  - jack
+  - ardour
+  - audio
+  - kernel
   - mx-linux
-  - av-linux
 alternate: ES/JACK/20201005-Instalar-JACK-y-usar-Kernel-RT/Instalar-JACK
 ---
 # How to Install and Use Jack Audio Connection Kit (JACK) + Ardour and Its Plugins with a Real-Time Kernel on MX Linux, Debian

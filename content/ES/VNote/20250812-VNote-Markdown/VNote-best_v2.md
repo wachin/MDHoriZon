@@ -1,10 +1,10 @@
 ---
 description: "Para poderlo usar en Linux debes de usarlo como deb o como AppImage, vea los siguientes tutoriales:"
 tags:
-  - appimage
-  - debian
-  - ubuntu
-  - mx-linux
+  - vnote
+  - markdown
+  - linux
+  - klatexformula
 alternate: EN/VNote/20250812-VNote-Markdown/VNote-best_v2
 ---
 # Cómo usar VNote el mejor editor de Markdown gratis, para mí, en Linux + klatexformula (fórmulas matemáticas y científicas) + Tutorial

@@ -1,10 +1,8 @@
 ---
 description: "Subiste accidentalmente , binarios pesados, archivos de video, datasets o cualquier archivo grande a tu repositorio Git. Ahora:"
 tags:
-  - debian
-  - ubuntu
-  - apt
-  - python
+  - git
+  - git-filter-repo
 alternate: EN/git/20261004-git-filter-repo-to-remove-commits/git-filter-repo
 ---
 # Cómo limpiar archivos grandes del historial de Git con `git-filter-repo`

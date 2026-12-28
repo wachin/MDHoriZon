@@ -1,7 +1,7 @@
 ---
 description: "Sometimes Codex CLI shows a notice like this:"
 tags:
-  - pyqt
+  - codex
   - chatgpt
 alternate: ES/Inteligencia-Artificial/Open-AI/20260812-Codex-estado-de-uso/tutorial_codex_uso
 ---

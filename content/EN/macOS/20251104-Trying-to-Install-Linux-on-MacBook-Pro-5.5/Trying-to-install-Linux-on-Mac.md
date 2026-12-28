@@ -1,10 +1,9 @@
 ---
 description: "I am testing some Linux distributions on a laptop:"
 tags:
-  - ubuntu
-  - mx-linux
+  - macbook
+  - macos
   - linux
-  - fluxbox
 alternate: ES/macOS/20251104-Tratando-de-Instalar-Linux-en-MacBook-Pro-5.5/Tratando-de-instalar-Linux-en-Mac
 ---
 # Trying to install Linux on a MacBook Pro 5.5

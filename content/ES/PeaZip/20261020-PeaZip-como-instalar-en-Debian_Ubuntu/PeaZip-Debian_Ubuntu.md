@@ -1,9 +1,7 @@
 ---
 description: "PeaZip es un archivero libre y multiplataforma que destaca por su soporte para más de 200 formatos de archivo, su enfoque en la seguridad y su…"
 tags:
-  - appimage
-  - debian
-  - ubuntu
+  - peazip
   - linux
 alternate: EN/PeaZip/20261020-PeaZip-How-to-Install-on-Debian_Ubuntu/PeaZip-Debian_Ubuntu
 ---

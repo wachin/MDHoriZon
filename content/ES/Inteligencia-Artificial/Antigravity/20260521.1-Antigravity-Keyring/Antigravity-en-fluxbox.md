@@ -1,10 +1,10 @@
 ---
 description: "Instalé Antigravity (de Google) en MX Linux 23 (basado en Debian 12) y, al igual que Windsurf, Cursor, Kiro y otros forks de VS Code, puede presentar…"
 tags:
-  - debian
+  - antigravity
+  - fluxbox
   - mx-linux
-  - linux
-  - kde
+  - keyring
 alternate: EN/Artificial-Intelligence/Antigravity/20260521.1-Antigravity-Keyring/Antigravity-in-Fluxbox
 ---
 # Antigravity en Fluxbox: cómo aplicar el fix del keyring en MX Linux  

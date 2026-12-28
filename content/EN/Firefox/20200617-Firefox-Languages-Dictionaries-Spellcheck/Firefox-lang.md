@@ -1,10 +1,11 @@
 ---
 description: "On antiX and MX Linux the language package and spell-checking dictionaries are not installed automatically; this tutorial is for doing that"
 tags:
+  - firefox
+  - languages
+  - spell checking
+  - antix
   - mx-linux
-  - linux
-  - apt
-  - html
 alternate: ES/Firefox/20200617-Firefox-Idiomas-diccionarios-correccion/Firefox-lang
 ---
 

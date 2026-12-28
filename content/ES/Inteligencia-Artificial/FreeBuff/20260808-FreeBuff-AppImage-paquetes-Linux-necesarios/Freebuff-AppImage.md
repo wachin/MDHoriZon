@@ -1,9 +1,8 @@
 ---
 description: "Para que puedas usar FreeBuff en AppImage en Linux:"
 tags:
+  - freebuff
   - appimage
-  - debian
-  - ubuntu
   - linux
 alternate: EN/Artificial-Intelligence/FreeBuff/20260808-FreeBuff-AppImage-Required-Linux-Packages/Freebuff-AppImage
 ---

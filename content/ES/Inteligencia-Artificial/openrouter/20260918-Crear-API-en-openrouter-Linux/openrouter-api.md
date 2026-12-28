@@ -1,10 +1,9 @@
 ---
 description: "Si te gusta vivir en la terminal, ya conoces el problema: cada agente de IA CLI (Claude Code, Aider, Codex CLI, OpenCode, Cline...) quiere su propia API…"
 tags:
+  - openrouter
+  - api
   - linux
-  - systemd
-  - git
-  - github
 alternate: EN/Artificial-Intelligence/openrouter/20260918-Create-OpenRouter-API-on-Linux/OpenRouter-API
 ---
 # Cómo crear y usar tu API key de OpenRouter en Linux

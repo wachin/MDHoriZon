@@ -1,10 +1,9 @@
 ---
 description: "Si tu eres un usuario de algún Linux y el ordenador no tiene los suficientes recursor puedes instalar un gestor de ventanas ligero como:"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - qt5ct
+  - qt
+  - kde
 alternate: EN/Miscellaneous/20210906-Qt5ct/Qt5Ct-solution
 ---
 # Qt5ct no configura mis aplicaciones Qt5 de KDE ejem el Administrador de Archivos Dolphin, Kdenlive, Kate, Ksnip, etc

@@ -2,6 +2,8 @@
 description: "Did the new GIMP interface with grouped tools appear and you don't like it? Do the icons look too big, or do you prefer using the light theme?"
 tags:
   - gimp
+  - icons
+  - light theme
 alternate: ES/Gimp/20260227.3-Gimp-mostrar-todas-las-herramientas/Herramientas-Gimp
 ---
 # 🖌️ How to show all tools in GIMP, adjust icons and enable light theme

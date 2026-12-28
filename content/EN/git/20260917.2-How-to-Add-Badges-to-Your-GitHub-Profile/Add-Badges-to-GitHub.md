@@ -1,10 +1,8 @@
 ---
 description: "If you have ever seen GitHub profiles with those colorful \"little stamps\" that show the languages, technologies, and social networks a person uses…"
 tags:
-  - debian
-  - linux
-  - pyqt
-  - python
+  - github
+  - badges
 alternate: ES/git/20260917.2-Como-agregar-badges-a-tu-perfild-de-github/badges-en-github
 ---
 # How to add badges to your GitHub profile

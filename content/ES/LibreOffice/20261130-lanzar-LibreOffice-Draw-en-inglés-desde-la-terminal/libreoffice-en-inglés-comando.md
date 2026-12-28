@@ -1,8 +1,9 @@
 ---
 description: "Si alguna vez has necesitado tomar capturas de pantalla de LibreOffice Draw en inglés para un tutorial, un artículo o simplemente porque prefieres…"
 tags:
-  - pyqt
   - libreoffice
+  - terminal
+  - idiomas
 alternate: EN/LibreOffice/20261130-Launch-LibreOffice-Draw-in-English-from-Terminal/LibreOffice-Draw-in-English
 ---
 # Cómo lanzar LibreOffice Draw en inglés desde la terminal (y por qué te será útil)

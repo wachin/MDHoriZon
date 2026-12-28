@@ -1,10 +1,8 @@
 ---
 description: "Yo ya sé cocinar \"básico\" (pensar, hablar, razonar). Pero si me piden hacer sushi, igual no sé exactamente cómo."
 tags:
-  - python
-  - rust
-  - token
-  - pdf
+  - skill
+  - inteligencia artificial
 alternate: EN/Artificial-Intelligence/Skill/20260927-What-is-a-Skill/Skill-kitchen-analogy
 ---
 

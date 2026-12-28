@@ -1,10 +1,9 @@
 ---
 description: "If you are starting to publish your first program on GitHub, it is easy to fall into the trap of putting everything in the root, mixing code with data, and using names with uppercase letters…"
 tags:
-  - linux
   - python
   - github
-  - pdf
+  - project structure
 alternate: ES/Desarrollo/20260922-Python-Estructura-GitHub/Estructura_Python_GitHub
 ---
 # How to Structure a Python Project for GitHub Without Getting Lost

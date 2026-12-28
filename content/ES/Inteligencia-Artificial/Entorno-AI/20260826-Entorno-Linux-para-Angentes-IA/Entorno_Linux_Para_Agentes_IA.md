@@ -1,10 +1,9 @@
 ---
 description: "Guía definitiva para preparar un entorno Linux donde un agente de código de inteligencia artificial pueda investigar, analizar, compilar y documentar…"
 tags:
-  - appimage
-  - debian
-  - ubuntu
+  - inteligencia artificial
   - linux
+  - debian
 alternate: EN/Artificial-Intelligence/AI-Environment/20260826-artificial-intelligence-environment/AI-Environment
 ---
 # Guía Completa: Paquetes para que un Agente IA Trabaje en Linux (Debian 13)

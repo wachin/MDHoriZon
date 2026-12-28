@@ -1,10 +1,10 @@
 ---
 description: "y cada vez que enciendo la laptop y lo abro aparece el mensaje:"
 tags:
+  - vnote
+  - kwallet
   - linux
-  - apt
-  - github
-  - gpg
+  - kde
 alternate: EN/VNote/20261208-VNote-Asks-for-kdewallet-Wallet/VNote-Asks-for-kdewallet-Wallet
 ---
  # VNote pide cada vez que se lo abre en Linux la cartera kdewallet

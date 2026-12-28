@@ -1,10 +1,10 @@
 ---
 description: "I installed Qoder IDE on MX Linux 23 (based on Debian 12) and it opens, but since this one is based on VS Code: like Cursor and Kiro, in the latter I had to…"
 tags:
-  - debian
-  - mx-linux
-  - linux
+  - qoder
   - fluxbox
+  - mx-linux
+  - keyring
 alternate: ES/Inteligencia-Artificial/Qoder/20260918-Qoder-apliacar-el-fix-para-Fluxbox/Qoder_Fluxbox_Fix_Keyring
 ---
 # Qoder on Fluxbox: how to apply the keyring fix on MX Linux 23 XFCE (Debian 12)

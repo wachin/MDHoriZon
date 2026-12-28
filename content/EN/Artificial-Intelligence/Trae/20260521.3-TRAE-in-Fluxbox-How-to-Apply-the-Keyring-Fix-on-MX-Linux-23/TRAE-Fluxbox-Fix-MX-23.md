@@ -1,10 +1,10 @@
 ---
 description: "TRAE means “The Real AI Engineer” and is a modern fork of Visual Studio Code focused on AI-assisted development."
 tags:
-  - mx-linux
-  - linux
+  - trae
   - fluxbox
-  - gnome
+  - mx-linux
+  - keyring
 alternate: ES/Inteligencia-Artificial/Trae/20260521.3-TRAE-en-Fluxbox,-cómo-aplicar-el-fix-del-keyring-en-MX-Linux-23/TRAE-fix-Fluxbox-MX-23
 ---
 # TRAE on Fluxbox: how to apply the keyring fix on MX Linux

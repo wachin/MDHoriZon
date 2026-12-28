@@ -1,10 +1,9 @@
 ---
 description: "Cuando estás desarrollando un programa asistido por un agente de IA (como Claude Code, Copilot, Cursor, opencode u otros), y además mantienes en el mismo…"
 tags:
-  - linux
-  - qt
-  - pyqt
-  - thunar
+  - git
+  - submódulos
+  - inteligencia artificial
 alternate: EN/git/20260915-git-read-only-submodules-for-AI-Agents/submodules-for-ai-agents
 ---
 # git sub-módulos de solo consulta para Agente de IA

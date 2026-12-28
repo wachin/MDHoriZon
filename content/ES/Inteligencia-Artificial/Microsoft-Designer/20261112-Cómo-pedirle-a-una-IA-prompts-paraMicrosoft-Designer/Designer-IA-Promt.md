@@ -1,10 +1,9 @@
 ---
 description: "Si alguna vez le pediste a ChatGPT, Claude o cualquier IA que te escribiera un prompt para Microsoft Designer Image Creator…"
 tags:
-  - youtube
-  - deepseek
-  - chatgpt
-  - claude
+  - inteligencia artificial
+  - prompts
+  - microsoft designer
 alternate: EN/Artificial-Intelligence/Microsoft-Designer/20261112-Ask-an-AI-for-Microsoft-Designer-Prompts/Designer-AI-Prompts
 ---
 # Cómo pedirle a una IA que cree prompts para Microsoft Designer Image Creator (sin que se corten)

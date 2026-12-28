@@ -1,9 +1,8 @@
 ---
 description: "Marksman is an LSP server for Markdown with wiki-links support, ideal for Zettelkasten and note-taking."
 tags:
-  - linux
-  - python
-  - github
+  - marksman
+  - lsp
   - markdown
 alternate: ES/LSP-Server/20260910-Marksman-LSP-Server/marksman-lsp-server
 ---

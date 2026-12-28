@@ -1,10 +1,8 @@
 ---
 description: "MX Linux 19, 21, 32 antiX 19, 21, 23 Linux operating systems based on Debian 10, 11, 12 32 and 64 bits"
 tags:
-  - debian
-  - mx-linux
+  - ffmulticonverter
   - linux
-  - thunar
 alternate: ES/FFmulticonverter/20260123-guía-completa/FFm-guia
 ---
 # Welcome to this tutorial to install the file converter that is my favorite

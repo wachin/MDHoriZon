@@ -1,10 +1,9 @@
 ---
 description: "So you can also do it on Minka, the National Public Software Repository of Ecuador."
 tags:
+  - minka
   - git
   - github
-  - gitlab
-  - token
 alternate: ES/Varios/20260227-Minka-permisos-Token-como-Github/Minka-Token-como-en-Github
 ---
 # How to use Minka (National Public Software Repository) just like GitHub

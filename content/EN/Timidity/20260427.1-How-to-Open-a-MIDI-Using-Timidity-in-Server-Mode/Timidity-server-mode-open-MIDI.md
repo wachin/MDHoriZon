@@ -1,10 +1,9 @@
 ---
 description: "Today we will see how to use Timidity in server mode; in this mode we will not be able to use the simple way to open a midi, for example"
 tags:
-  - linux
-  - kernel
-  - apt
-  - github
+  - timidity
+  - midi
+  - audio
 alternate: ES/Timidity/20260427.1-Cómo-abrir-un-MIDI-usando-Timidity-en-modo-servidor/Timidity-server-mode-open-MIDI
 ---
 # Using Timidity in server mode to open and listen to a MIDI

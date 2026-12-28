@@ -2,6 +2,7 @@
 description: "When we work with logos or complex vectors in Inkscape, we sometimes run into this problem:"
 tags:
   - inkscape
+  - svg
 alternate: ES/Inkscape/20260320.2-Silueta-sólida-d-diseño-con-huecos-dentro-Inkscape/Crear-silueta
 ---
 # How to create a solid silhouette without holes in Inkscape (definitive solution)

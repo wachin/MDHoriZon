@@ -1,10 +1,11 @@
 ---
 description: "Important note about the command If you type and \"Distributed Shell / Dancer's shell\" appears, it is not DeepSeek Harness."
 tags:
+  - deepseek harness
+  - deepseek
+  - linux
   - debian
   - ubuntu
-  - linux
-  - kernel
 alternate: ES/Inteligencia-Artificial/DeepSeek/20260831-DeepSeek-Harness/DeepSeek-Harness-en-Linux,-API-gratis-y-de-pago
 ---
 # Manual: Install DeepSeek Harness on Linux (Debian/Ubuntu) and configure free and paid models

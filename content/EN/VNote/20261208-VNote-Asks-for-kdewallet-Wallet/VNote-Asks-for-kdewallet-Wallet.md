@@ -1,10 +1,10 @@
 ---
 description: "and every time I turn on the laptop and open it, the message appears:"
 tags:
+  - vnote
+  - kwallet
   - linux
-  - apt
-  - github
-  - gpg
+  - kde
 alternate: ES/VNote/20261208-VNote-solucita-cartera-kdewallet/VNote-pide-cartera-kdewallet
 ---
  # VNote asks for the kdewallet wallet every time it is opened on Linux

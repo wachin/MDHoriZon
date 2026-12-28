@@ -1,8 +1,9 @@
 ---
 description: "Si vienes de Windows, estás acostumbrado a programas como Bloc de notas o Word donde todo se hace con el mouse."
 tags:
+  - nano
   - linux
-  - macos
+  - windows
 alternate: EN/nano/20250807-How-to-Use-Nano-on-Linux/How-to-use-Nano-on-Linux,-improved
 ---
 # Cómo usar Nano en Linux (Pensado para usuarios de Windows)

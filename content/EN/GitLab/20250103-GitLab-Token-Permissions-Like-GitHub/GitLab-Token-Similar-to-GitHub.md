@@ -1,10 +1,9 @@
 ---
 description: "This tutorial will help you understand how to create a personal access token in GitLab with permissions equivalent to GitHub's repo permission, especially…"
 tags:
-  - git
-  - github
   - gitlab
   - token
+  - github
 alternate: ES/GitLab/20250103-Token-GitLab-permisos-como-en-GitHub/Gitlab-Token-similar-a-GitHub
 ---
 

@@ -1,8 +1,9 @@
 ---
 description: "En MX Linux viene una herramdienta llamada , allí buscando la palabra:"
 tags:
+  - deb
   - mx-linux
-  - linux
+  - paquetes de desarrollo
 alternate: EN/deb/20260917-Deb-MX-Linux-packaging-tools/deb-packaging
 ---
 

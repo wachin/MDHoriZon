@@ -1,10 +1,8 @@
 ---
 description: "Artificial intelligence is advancing rapidly and Google offers a platform called Google AI Studio, intended for experimenting with its models of…"
 tags:
-  - html
-  - css
-  - javascript
-  - youtube
+  - google ai studio
+  - artificial intelligence
 alternate: ES/Google/20260917-Google-AI-Studio/Google-AI-Studio
 ---
 # Google AI Studio: what it is, how it works, and why it can currently ask for a paid plan

@@ -1,10 +1,11 @@
 ---
 description: "I found MarkText, and the surprise was big: on my machine it runs as smoothly as Obsidian. I notice no difference."
 tags:
-  - appimage
-  - debian
-  - ubuntu
+  - marktext
+  - markdown
   - linux
+  - android
+  - obsidian
 alternate: ES/MarkText/20260920-MarkText-editor-markdown-en-Linux-y-Android/MarkText
 ---
 # MarkText, a Markdown editor that runs as fast as Obsidian on Linux (and that also lives on Android)

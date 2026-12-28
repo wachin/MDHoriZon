@@ -1,10 +1,11 @@
 ---
 description: "Node.js es un entorno de ejecución de JavaScript que permite ejecutar JavaScript fuera del navegador."
 tags:
-  - debian
+  - nodejs
+  - nodesource
   - ubuntu
+  - debian
   - mx-linux
-  - linux
 alternate: EN/node/20260920-Install-node-on-Linux/Install-node-on-Linux
 ---
 # Cómo instalar Node.js 24 en Ubuntu, Debian, MX Linux y derivados usando NodeSource

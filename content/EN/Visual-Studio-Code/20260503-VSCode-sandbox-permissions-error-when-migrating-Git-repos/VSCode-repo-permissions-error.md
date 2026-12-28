@@ -2,6 +2,7 @@
 description: "If you are a developer and work with Visual Studio Code, it is likely that you have faced this problem or a similar one."
 tags:
   - git
+  - visual studio code
 alternate: ES/Visual-Studio-Code/20260503-Error-permisos-sandbox--VSCode-al-migrar-repos-Git/Error-permisos-repo-VS-Code
 ---
 # Solved: VS Code sandbox permissions error when migrating Git repositories

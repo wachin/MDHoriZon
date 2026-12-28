@@ -1,10 +1,10 @@
 ---
 description: "Si trabajas con herramientas de desarrollo modernas —y especialmente con agentes de IA que corren en la terminal—, tarde o temprano necesitarás una…"
 tags:
-  - debian
+  - nodejs
   - ubuntu
-  - mx-linux
-  - linux
+  - debian
+  - codebuddy
 alternate: EN/Artificial-Intelligence/CodeBuddy/20261026-codebuddy-cli-how-to-install-on-linux/codebuddy-cli-linux
 ---
 # Cómo instalar Node.js 24 en Ubuntu, Debian y derivados, y cómo dejar a CodeBuddy CLI trabajando sin interrupciones

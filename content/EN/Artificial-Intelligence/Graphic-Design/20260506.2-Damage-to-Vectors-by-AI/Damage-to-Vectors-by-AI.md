@@ -1,10 +1,9 @@
 ---
 description: "During these months I have been using artificial intelligence tools quite a lot to generate SVG images, especially for:"
 tags:
-  - linux
-  - inkscape
-  - youtube
-  - blogger
+  - svg
+  - svgmaker
+  - artificial intelligence
 alternate: ES/Inteligencia-Artificial/Diseño-Grafico/20260506.2-daños-a-vector-por-IA/Daños-en-vector-por-IA
 ---
 # I discovered an online SVG editor [https://svgmaker.io/editor](https://svgmaker.io/editor) that helped me repair SVG files damaged by AI

@@ -1,7 +1,6 @@
 ---
 description: "Because GitHub has discontinued support for password authentication, using a Personal Access Token (PAT) has become a…"
 tags:
-  - linux
   - git
   - github
   - token

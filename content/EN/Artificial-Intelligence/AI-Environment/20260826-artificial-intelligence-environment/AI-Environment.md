@@ -1,10 +1,9 @@
 ---
 description: "Definitive guide to prepare a Linux environment where a code agent can investigate, analyze, compile, and document software projects."
 tags:
-  - appimage
-  - debian
+  - artificial intelligence
   - linux
-  - pyqt
+  - debian
 alternate: ES/Inteligencia-Artificial/Entorno-AI/20260826-Entorno-Linux-para-Angentes-IA/Entorno_Linux_Para_Agentes_IA
 ---
 ![](images/Portada.webp)

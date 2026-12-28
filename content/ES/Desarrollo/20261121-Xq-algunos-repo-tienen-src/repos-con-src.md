@@ -1,10 +1,8 @@
 ---
 description: "Si alguna vez has abierto un repositorio en GitHub y has visto esto:"
 tags:
-  - ubuntu
-  - python
-  - pip
-  - rust
+  - github
+  - estructura de proyecto
 alternate: EN/Development/20261121-Why-Some-GitHub-Repositories-Have-a-src-Folder/Repositories-with-src
 ---
 # ¿Por qué algunos repositorios de GitHub tienen una carpeta `src`?

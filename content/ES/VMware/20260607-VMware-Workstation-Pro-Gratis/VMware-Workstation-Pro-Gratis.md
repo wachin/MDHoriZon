@@ -1,10 +1,9 @@
 ---
 description: "Escuché en youtuve, en varias noticias, que vmware lo han hecho gratis para Linux, voy a instalarlo en Debian 12 (del cual está basado MX Linux 23, antiX…"
 tags:
-  - debian
-  - mx-linux
+  - vmware
   - linux
-  - kernel
+  - windows
 alternate: EN/VMware/20260607-VMware-Workstation-Pro-Free/VMware-Workstation-Pro-Free
 ---
 # VMware Workstation Pro gratis para Linux, Windows, desde access.broadcom.com

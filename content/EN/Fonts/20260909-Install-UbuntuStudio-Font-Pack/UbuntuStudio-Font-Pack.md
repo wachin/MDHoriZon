@@ -1,10 +1,8 @@
 ---
 description: "This tutorial is for Linux operating systems based on deb packaging such as Debian, MX Linux, Ubuntu, Mint, etc, etc, but it could also be adapted to…"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - fonts
+  - ubuntu studio
 alternate: ES/Fuentes/20260909-Instalar-Pack-de-Fuentes-de-UbuntuStudio/UbuntuStudio-PAck-de-Fuentes
 ---
 # UbuntuStudio Font Pack

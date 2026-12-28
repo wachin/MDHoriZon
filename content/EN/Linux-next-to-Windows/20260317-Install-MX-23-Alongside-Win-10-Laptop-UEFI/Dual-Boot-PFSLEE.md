@@ -2,9 +2,9 @@
 description: "If you have a computer with Windows 10 and want to try Linux without removing your current system, this tutorial will guide you step by step to install MX Linux 23…"
 tags:
   - mx-linux
-  - linux
-  - grub
-  - github
+  - windows
+  - dual boot
+  - uefi
 alternate: ES/Linux-junto-a-Windows/20260317-Instalar-MX-23-a-Win-10-Laptop-UEFI/Dual-Boot-PFSLEE
 ---
 

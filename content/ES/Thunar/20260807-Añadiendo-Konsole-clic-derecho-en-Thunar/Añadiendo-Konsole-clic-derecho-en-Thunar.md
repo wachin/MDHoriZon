@@ -1,10 +1,9 @@
 ---
 description: "Thunar es el administrador de archivos del escritorio Xfce y dispone de una característica muy útil llamada Acciones personalizadas (Custom Actions), que…"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - thunar
+  - konsole
+  - menú contextual
 alternate: EN/Thunar/20260807-Adding-Konsole-Right-Click-in-Thunar/Adding-Konsole-Right-Click-in-Thunar
 ---
 # Cómo añadir «Abrir Konsole aquí» al menú de clic derecho de Thunar

@@ -1,7 +1,10 @@
 ---
 description: "Llevo en el mundo de GNU/Linux desde el año 2007 y, a pesar del tiempo y la experiencia, la tecnología siempre encuentra formas de darnos sorpresas sobre…"
 tags:
+  - usb
+  - pendrive
   - linux
+  - terminal
 alternate: EN/USB/20260925-Does-Your-USB-3.0-Flash-Drive-Run-at-SuperSpeed-on-Linux/USB3-a-SS
 ---
 # ¿Tu pendrive USB 3.0 realmente funciona a velocidad SuperSpeed en Linux? Cómo comprobarlo desde la terminal

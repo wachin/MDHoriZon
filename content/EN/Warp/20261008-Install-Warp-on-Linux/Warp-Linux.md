@@ -1,10 +1,10 @@
 ---
 description: "If you are looking for a modern terminal for Linux that combines the power of the command line with artificial intelligence features, Warp is a…"
 tags:
-  - appimage
-  - debian
-  - ubuntu
+  - warp
+  - terminal
   - linux
+  - deb
 alternate: ES/Warp/20261008-Instalar-Warp-en-Linux/Warp-Linux
 ---
 # How to install Warp Terminal on Linux from the `.deb` package and leave it ready to use

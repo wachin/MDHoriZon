@@ -1,10 +1,10 @@
 ---
 description: "and when you log out you select another language in the login manager, but when you enter the desktop the system keeps using the language…"
 tags:
-  - debian
-  - mx-linux
+  - lightdm
+  - fluxbox
   - av-linux
-  - linux
+  - languages
 alternate: ES/AV-Linux/20260807-LightDM-Idioma-Fluxbox/AV-Linux-no-cambia-idioma
 ---
 # LightDM does not change AV Linux MXe 25 language when logging in to Fluxbox

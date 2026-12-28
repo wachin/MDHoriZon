@@ -1,9 +1,8 @@
 ---
 description: "In the Kate text editor it is possible to enable features such as automatic formatting or code autocompletion while typing, similar to what happens in…"
 tags:
-  - debian
-  - kde
-  - apt
+  - kate
+  - lsp
   - python
 alternate: ES/Kate/20250102-Activar-formato-automático-Cliente-LSP-en-Kate,-Esquema-de-Símbolos/Cliente-LSP
 ---

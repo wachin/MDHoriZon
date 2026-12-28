@@ -1,9 +1,9 @@
 ---
 description: "To create an API key in Zhipu AI (Z.AI), you must register on its official platform and generate the access token from the key administration section…"
 tags:
-  - linux
-  - github
-  - token
+  - zhipu
+  - api
+  - artificial intelligence
 alternate: ES/Inteligencia-Artificial/Z.AI/20260918-Crear-una-Api-en-Z.AI/Z-API
 ---
 # How to create an API in Zhipu Z.AI

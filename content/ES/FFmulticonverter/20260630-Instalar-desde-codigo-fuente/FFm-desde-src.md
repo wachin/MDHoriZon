@@ -1,10 +1,8 @@
 ---
 description: "Este tutorial es si alguien lo desea instalar desde código fuente puesto que así se puede instalar en una variedad más amplia de Linux, pero si lo quiere…"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - ffmulticonverter
+  - código fuente
 alternate: EN/FFmulticonverter/20260630-Install-from-Source-Code/FFm-from-source
 ---
 # Cómo instalar FFmulticonverter desde código fuente

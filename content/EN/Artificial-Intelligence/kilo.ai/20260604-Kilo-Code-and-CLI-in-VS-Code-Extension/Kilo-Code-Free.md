@@ -1,10 +1,10 @@
 ---
 description: "Kilo Code is an Artificial Intelligence agent for programming that we can use directly from Visual Studio Code, other IDEs and also from…"
 tags:
-  - linux
-  - pyqt
-  - nodejs
-  - npm
+  - kilo code
+  - visual studio code
+  - qwen code
+  - terminal
 alternate: ES/Inteligencia-Artificial/kilo.ai/20260604-Kilo-Code-y CLI-en-VS-Studio-Extension/Kilo-Code-Free
 ---
 # How to use Kilo Code for free in Visual Studio Code and from the terminal (Qwen Code Free and others)

@@ -1,10 +1,10 @@
 ---
 description: "It always works well when used because before entering that command I close Kate if it is open."
 tags:
-  - debian
-  - mx-linux
+  - qt6ct
+  - qt
   - av-linux
-  - linux
+  - dark theme
 alternate: ES/KDE/20261125-en-AV-Linux-MXe-al-usar-el-tema-oscuro-en-qt6ct-no-funciona/qt6ct-no-funciona-en-Debian-13
 ---
 # In AV Linux MXe, with the dark theme, qt6ct does not work

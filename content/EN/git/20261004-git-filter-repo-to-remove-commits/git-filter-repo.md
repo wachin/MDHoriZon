@@ -1,10 +1,8 @@
 ---
 description: "You accidentally uploaded heavy binaries, video files, datasets, or any large file to your Git repository. Now:"
 tags:
-  - debian
-  - ubuntu
-  - apt
-  - python
+  - git
+  - git-filter-repo
 alternate: ES/git/20261004-git-filter-repo-para-eliminar-commits/git-filter-repo
 ---
 # How to clean large files from Git history with `git-filter-repo`

@@ -1,10 +1,8 @@
 ---
 description: "Este tutorial es para instalar fuentes gratuitas en Linux que sean una alternativa a las fuentes tipográficas privativas de microsoft, algunas de ellas se…"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - fuentes tipográficas
+  - microsoft
 alternate: EN/Fonts/20250730-Alternative-to-Microsoft-Proprietary-Fonts/Alternative-fonts-to-Microsoft
 ---
 ## Instalación de las fuentes libres desde repositorios Linux (Debian/MX Linux/Ubuntu, etc)

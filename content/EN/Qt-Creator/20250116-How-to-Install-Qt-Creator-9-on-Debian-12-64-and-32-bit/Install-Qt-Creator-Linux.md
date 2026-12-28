@@ -1,10 +1,8 @@
 ---
 description: "I was installing Qt Creator and this message appeared:"
 tags:
+  - qt creator
   - debian
-  - ubuntu
-  - mx-linux
-  - linux
 alternate: ES/Qt-Creator/20250116-Como-instalar-Qt-Creator-9-en-Debian-12-de-64-y-32-bit/Instalar-Qt-Creator-Linux
 ---
 # How to install Qt Creator 9 on Debian 12 64 and 32 bit

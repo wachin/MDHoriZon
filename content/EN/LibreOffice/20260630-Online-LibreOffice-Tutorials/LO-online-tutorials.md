@@ -2,6 +2,7 @@
 description: "The LibreOffice tutorials from The Document Foundation are at the following address:"
 tags:
   - libreoffice
+  - tutorials
 alternate: ES/LibreOffice/20260630-Tutoriales-online-de-LibreOffice/LO-tutos-online
 ---
 # Online LibreOffice tutorials

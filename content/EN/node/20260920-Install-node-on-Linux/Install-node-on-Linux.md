@@ -1,10 +1,11 @@
 ---
 description: "Node.js is a JavaScript runtime environment that lets you run JavaScript outside the browser."
 tags:
-  - debian
+  - nodejs
+  - nodesource
   - ubuntu
+  - debian
   - mx-linux
-  - linux
 alternate: ES/node/20260920-Instalar-node-en-Linux/Instalar-node-en-Linux
 ---
 # How to Install Node.js 24 on Ubuntu, Debian, MX Linux and Derivatives Using NodeSource

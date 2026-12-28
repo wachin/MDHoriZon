@@ -1,10 +1,9 @@
 ---
 description: "This is especially interesting if we want to experiment with different free AI models from OpenCode without depending on a single provider."
 tags:
-  - linux
-  - npm
-  - github
-  - openai
+  - xkiro
+  - api
+  - opencode
 alternate: ES/Inteligencia-Artificial/xkiro/20260917-Cómo-usar-la-API-gratuita-de-xKiro-con-OpenCode/como-usar-xkiro
 ---
 # How to use xKiro's free API with OpenCode

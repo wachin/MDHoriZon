@@ -1,8 +1,9 @@
 ---
 description: "Before starting, we need to understand a few terms. I did not understand them either, but over time I learned them:"
 tags:
-  - token
   - deepseek
+  - api
+  - artificial intelligence
 alternate: ES/Inteligencia-Artificial/DeepSeek/20260911.1-DeepSeek-guía-API/Guía-completa-de-DeepSeek-API-desde-cero-v0
 ---
 # Complete DeepSeek API Guide from Scratch

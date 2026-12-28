@@ -1,10 +1,8 @@
 ---
 description: "Este tutorial es para sistemas operativos Linux basados en paquetería deb como Debian, MX Linux, Ubuntu, Mint, etc, etc, pero también se podría adaptar a…"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - fuentes tipográficas
+  - ubuntu studio
 alternate: EN/Fonts/20260909-Install-UbuntuStudio-Font-Pack/UbuntuStudio-Font-Pack
 ---
 # UbuntuStudio Pack de Fuentes

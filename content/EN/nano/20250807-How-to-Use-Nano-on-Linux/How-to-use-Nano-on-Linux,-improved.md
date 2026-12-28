@@ -1,8 +1,9 @@
 ---
 description: "If you come from Windows, you are used to programs like Notepad or Word where everything is done with the mouse."
 tags:
+  - nano
   - linux
-  - macos
+  - windows
 alternate: ES/nano/20250807-Cómo-usar-nano-en-Linux/Cómo-usar-nano-en-Linux,-mejorado
 ---
 # How to use Nano on Linux (Designed for Windows users)

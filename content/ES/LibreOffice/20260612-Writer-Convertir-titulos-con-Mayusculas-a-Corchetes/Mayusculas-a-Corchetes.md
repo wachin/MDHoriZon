@@ -2,7 +2,8 @@
 description: "Si trabajas con canciones cristianas, cancioneros, archivos de acordes o letras para grupos de alabanza, seguramente te has encontrado con documentos como…"
 tags:
   - libreoffice
-  - html
+  - macros
+  - acordes
 alternate: EN/LibreOffice/20260612-Writer-Convert-Section-Titles-from-Uppercase-to-Brackets/Uppercase-to-Brackets
 ---
 

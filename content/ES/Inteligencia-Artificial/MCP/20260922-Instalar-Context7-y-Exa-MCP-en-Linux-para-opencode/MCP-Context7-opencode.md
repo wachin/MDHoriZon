@@ -1,10 +1,11 @@
 ---
 description: "Si utilizas un agente de inteligencia artificial para programar, probablemente ya has visto el término MCP (Model Context Protocol)."
 tags:
+  - context7
+  - exa
+  - mcp
+  - opencode
   - linux
-  - pyqt
-  - nodejs
-  - git
 alternate: EN/Artificial-Intelligence/MCP/20260922-Install-Context7-and-Exa-MCP-on-Linux-for-opencode/MCP-Context7-opencode
 ---
 # Cómo instalar Context7 y Exa MCP en Linux para usarlo con OpenCode

@@ -1,10 +1,11 @@
 ---
 description: "En antiX y MX Linux no se instala automáticamente el paquete del idioma, y diccionarios de corrección ortográfica, este tutorial es para hacer eso"
 tags:
+  - firefox
+  - idiomas
+  - corrección ortográfica
+  - antix
   - mx-linux
-  - linux
-  - apt
-  - html
 alternate: EN/Firefox/20200617-Firefox-Languages-Dictionaries-Spellcheck/Firefox-lang
 ---
 

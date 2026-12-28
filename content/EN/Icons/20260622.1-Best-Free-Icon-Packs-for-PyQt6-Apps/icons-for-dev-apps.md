@@ -1,10 +1,11 @@
 ---
 description: "When we develop modern applications in PyQt6, one of the most important aspects is visual consistency."
 tags:
-  - appimage
-  - debian
+  - iconos
+  - pyqt
   - linux
-  - qt
+  - windows
+  - macos
 alternate: ES/Iconos/20260622.1-Los-3-Mejores-Packs-de-Iconos-Gratuitos-para-Aplicaciones-PyQt6/iconos-para-dev-Apps
 ---
 # The 3 Best Free Icon Packs for PyQt6 Applications on Linux, Windows and macOS

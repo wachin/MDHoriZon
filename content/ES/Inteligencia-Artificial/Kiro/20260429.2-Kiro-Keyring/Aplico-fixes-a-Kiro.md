@@ -1,10 +1,10 @@
 ---
 description: "Instalé Kiro en MX Linux 23 (basado en Debian 12) y abre, pero como este está basado en VS Code así como Cursor y en este ultimo tuve que aplicar un fix:"
 tags:
-  - debian
-  - mx-linux
-  - linux
+  - kiro
   - fluxbox
+  - mx-linux
+  - keyring
 alternate: EN/Artificial-Intelligence/Kiro/20260429.2-Kiro-Keyring/Apply-fixes-to-Kiro
 ---
 # Kiro en Fluxbox: cómo aplicar el fix del keyring en MX Linux 23 XFCE (Debian 12)

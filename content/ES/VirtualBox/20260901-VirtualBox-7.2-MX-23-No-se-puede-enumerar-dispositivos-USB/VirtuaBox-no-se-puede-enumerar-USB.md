@@ -2,8 +2,8 @@
 description: "Cuando instalé VirtualBox 7.2 en MX Linux 23 (basado en Debian 12), me encontré con un mensaje bastante extraño al abrir la configuración USB de una…"
 tags:
   - debian
-  - ubuntu
-  - mx-linux
+  - virtualbox
+  - dispositivos usb
   - linux
 alternate: EN/VirtualBox/20260901-VirtualBox-7.2-MX-23-Cannot-Enumerate-USB-Devices/VirtualBox-cannot-enumerate-USB
 ---

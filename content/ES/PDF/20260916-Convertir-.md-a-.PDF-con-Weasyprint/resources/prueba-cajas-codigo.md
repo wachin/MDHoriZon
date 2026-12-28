@@ -1,10 +1,9 @@
 ---
 description: "Este párrafo contiene un para comparar con las cajas."
 tags:
-  - apt
-  - python
-  - pip
-  - pandoc
+  - cajas de código
+  - markdown
+  - pdf
 draft: true
 ---
 # Prueba de cajas de código

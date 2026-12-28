@@ -1,10 +1,8 @@
 ---
 description: "This tutorial is for installing free fonts on Linux that are an alternative to Microsoft's proprietary fonts; some of them can be found in the Linux repositories or on Google Fonts and others"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - fonts
+  - microsoft
 alternate: ES/Fuentes/20250730-Alternativa-a-fuentes-tipográficas-privativas-de-microsoft/Fuentes-alternativas-a-Microsoft
 ---
 ## Installing free fonts from Linux repositories (Debian/MX Linux/Ubuntu, etc.)

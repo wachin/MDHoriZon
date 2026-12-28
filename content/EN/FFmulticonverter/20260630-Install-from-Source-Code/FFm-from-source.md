@@ -1,10 +1,8 @@
 ---
 description: "This tutorial is for anyone who wants to install it from source code, since that way it can be installed on a wider variety of Linux systems, but if you want…"
 tags:
-  - debian
-  - ubuntu
-  - mx-linux
-  - linux
+  - ffmulticonverter
+  - source code
 alternate: ES/FFmulticonverter/20260630-Instalar-desde-codigo-fuente/FFm-desde-src
 ---
 # How to install FFmulticonverter from source code

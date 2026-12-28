@@ -1,10 +1,10 @@
 ---
 description: "Si utilizas un agente de inteligencia artificial para programar, probablemente ya has visto el término MCP (Model Context Protocol)."
 tags:
+  - context7
+  - mcp
+  - qwen code
   - linux
-  - qt
-  - pyqt
-  - nodejs
 alternate: EN/Artificial-Intelligence/MCP/20260901-Install-Context7-MCP-on-Linux-for-Qwen-Code/Context7-MCP-QwenCode
 ---
 # Cómo instalar Context7 MCP en Linux para usarlo con Qwen Code

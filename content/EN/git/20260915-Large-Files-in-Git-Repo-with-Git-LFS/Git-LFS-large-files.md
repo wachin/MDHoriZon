@@ -2,9 +2,7 @@
 description: "When we work with Git, sooner or later we can come across files too large to comfortably upload to a remote repository such as…"
 tags:
   - git
-  - github
-  - pdf
-  - css
+  - git lfs
 alternate: ES/git/20260915-Archivos-grandes-en-repo-Git-con-Git-LFS/Git-LFS-archivos-grandes
 ---
 # How to upload large files to a Git repository using Git LFS

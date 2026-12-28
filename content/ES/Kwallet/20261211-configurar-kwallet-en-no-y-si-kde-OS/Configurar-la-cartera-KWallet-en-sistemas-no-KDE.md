@@ -1,9 +1,7 @@
 ---
 description: "Le puse el título a esta entrada basado en dos circunstancias que me han sucedido:"
 tags:
-  - debian
-  - mx-linux
-  - linux
+  - kwallet
   - kde
 alternate: EN/KWallet/20261211-Configure-KWallet-in-Non-KDE-and-KDE-Systems/Configure-KWallet-in-Non-KDE-Systems
 ---

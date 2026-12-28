@@ -1,8 +1,8 @@
 ---
 description: "En algún momento antes del 2024 estaba disponible WPS Office en la siguiente dirección de ubuntukylin:"
 tags:
+  - wps office
   - linux
-  - deb
 alternate: EN/WPS-Office/20260614-Where-to-Download-WPS-Office-for-Linux/Download-WPS-Linux
 ---
 # De dónde descargar WPS Office para Linux

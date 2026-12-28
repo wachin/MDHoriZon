@@ -1,10 +1,8 @@
 ---
 description: "I already know how to cook \"basic\" (think, talk, reason). But if I am asked to make sushi, maybe I don't know exactly how."
 tags:
-  - python
-  - rust
-  - token
-  - pdf
+  - skill
+  - artificial intelligence
 alternate: ES/Inteligencia-Artificial/Skill/20260927-Que-es-Skill/Skill-analogia-de-cocina
 ---
 

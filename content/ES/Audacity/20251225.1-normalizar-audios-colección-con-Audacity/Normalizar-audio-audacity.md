@@ -2,6 +2,8 @@
 description: "Este tutorial te enseña cómo igualar el volumen de muchos archivos de audio (por ejemplo alabanzas, prédicas o música) sin perder calidad y sin distorsión."
 tags:
   - audacity
+  - audio
+  - mp3
 alternate: EN/Audacity/20251225.1-Normalize-Audio-Collection-with-Audacity/Normalize-audio-audacity
 ---
 # 🎧 Cómo normalizar una colección de audios MP3 usando Audacity (método profesional)

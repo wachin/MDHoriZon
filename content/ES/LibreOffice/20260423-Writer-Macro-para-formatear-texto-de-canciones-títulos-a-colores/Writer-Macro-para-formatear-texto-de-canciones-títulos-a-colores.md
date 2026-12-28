@@ -2,6 +2,8 @@
 description: "Aquí tengo una canción (muy conocida) con acordes:"
 tags:
   - libreoffice
+  - macros
+  - acordes
 alternate: EN/LibreOffice/20260423-Writer-Macro-to-Format-Chord-Song-Text-Colored-Titles/Writer-Macro-Format-Chord-Song-Text
 ---
 

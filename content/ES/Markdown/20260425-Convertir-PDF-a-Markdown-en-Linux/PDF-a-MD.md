@@ -1,10 +1,10 @@
 ---
 description: "Usando los paquetes instalados ( , , ), puedes convertir un PDF a Markdown manualmente."
 tags:
-  - debian
+  - pdf
+  - markdown
   - mx-linux
-  - linux
-  - apt
+  - debian
 alternate: EN/Markdown/20260425-Convert-PDF-to-Markdown-on-Linux/PDF-to-MD
 ---
 

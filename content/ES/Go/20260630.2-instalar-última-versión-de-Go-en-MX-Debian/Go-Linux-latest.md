@@ -1,10 +1,9 @@
 ---
 description: "Una de las limitaciones de MX Linux 23, al estar basado en Debian 12 Stable, es que los paquetes incluidos en sus repositorios no siempre contienen las…"
 tags:
-  - debian
+  - golang
   - mx-linux
-  - linux
-  - apt
+  - debian
 alternate: EN/Go/20260630.2-Install-Latest-Go-Version-on-MX-Debian/Go-Linux-latest
 ---
 # Cómo instalar la última versión de Go (Golang) en MX Linux 23 (Debian 12)

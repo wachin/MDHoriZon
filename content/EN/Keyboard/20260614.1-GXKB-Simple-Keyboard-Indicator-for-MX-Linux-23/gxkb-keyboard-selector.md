@@ -1,10 +1,9 @@
 ---
 description: "If you use more than one keyboard layout in Linux, surely you have needed to constantly switch between Spanish, English or other…"
 tags:
-  - debian
+  - gxkb
+  - keyboard
   - mx-linux
-  - linux
-  - fluxbox
 alternate: ES/Teclado/20260614.1-GXKB-Un-sencillo-indicador-de-teclado-para-MX-Linux-23/gxkb-selector-de-teclado
 ---
 # GXKB: A simple keyboard indicator for MX Linux 23

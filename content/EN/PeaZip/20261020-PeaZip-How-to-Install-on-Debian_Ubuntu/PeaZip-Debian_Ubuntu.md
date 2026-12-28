@@ -1,9 +1,7 @@
 ---
 description: "PeaZip is a free and cross-platform archiver that stands out for its support for more than 200 file formats, its focus on security, and its…"
 tags:
-  - appimage
-  - debian
-  - ubuntu
+  - peazip
   - linux
 alternate: ES/PeaZip/20261020-PeaZip-como-instalar-en-Debian_Ubuntu/PeaZip-Debian_Ubuntu
 ---

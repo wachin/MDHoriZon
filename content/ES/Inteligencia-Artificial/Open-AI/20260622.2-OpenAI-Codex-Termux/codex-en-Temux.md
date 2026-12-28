@@ -1,10 +1,11 @@
 ---
 description: "Este tutorial explica cómo instalar Codex en Termux sobre Android y cómo habilitar el MCP Filesystem para que Codex pueda leer y analizar proyectos…"
 tags:
-  - python
-  - nodejs
-  - npm
-  - git
+  - codex
+  - openai
+  - termux
+  - android
+  - mcp
 alternate: EN/Artificial-Intelligence/Open-AI/20260622.2-OpenAI-Codex-Termux/codex-in-Termux
 ---
 # Cómo instalar OpenAI Codex en Termux (Android) con soporte MCP Filesystem

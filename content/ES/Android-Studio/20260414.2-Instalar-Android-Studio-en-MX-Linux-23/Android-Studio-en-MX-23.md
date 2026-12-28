@@ -1,10 +1,9 @@
 ---
 description: "Si usas MX Linux y quieres comenzar a desarrollar aplicaciones Android, en esta guía aprenderás a instalar correctamente Android Studio paso a paso…"
 tags:
-  - debian
-  - ubuntu
+  - android studio
   - mx-linux
-  - av-linux
+  - linux
 alternate: EN/Android-Studio/20260414.2-Install-Android-Studio-on-MX-Linux-23/Android-Studio-on-MX-23
 ---
 # Cómo instalar Android Studio en MX Linux - Guía paso a paso

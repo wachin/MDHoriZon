@@ -2,8 +2,7 @@
 description: "This tutorial uses only the commands we used to save PDFAR's performance achievement in a Git branch and publish it on GitHub."
 tags:
   - git
-  - github
-  - pdf
+  - branches
 alternate: ES/git/20261009-Como-crear-y-cambiar-de-rama-en-git/Crear-cambiar-rama
 ---
 # Tutorial: How to create and switch branches with Git

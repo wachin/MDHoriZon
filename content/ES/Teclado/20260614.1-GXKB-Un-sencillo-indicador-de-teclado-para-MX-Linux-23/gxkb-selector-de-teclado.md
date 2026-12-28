@@ -1,10 +1,9 @@
 ---
 description: "Si utilizas más de una distribución de teclado en Linux, seguramente te ha pasado que necesitas cambiar constantemente entre español, inglés u otros…"
 tags:
-  - debian
+  - gxkb
+  - teclado
   - mx-linux
-  - linux
-  - fluxbox
 alternate: EN/Keyboard/20260614.1-GXKB-Simple-Keyboard-Indicator-for-MX-Linux-23/gxkb-keyboard-selector
 ---
 # GXKB: Un sencillo indicador de teclado para MX Linux 23

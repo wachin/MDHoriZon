@@ -2,6 +2,8 @@
 description: "Here I have a (very well-known) song with chords:"
 tags:
   - libreoffice
+  - macros
+  - chords
 alternate: ES/LibreOffice/20260423-Writer-Macro-para-formatear-texto-de-canciones-títulos-a-colores/Writer-Macro-para-formatear-texto-de-canciones-títulos-a-colores
 ---
 

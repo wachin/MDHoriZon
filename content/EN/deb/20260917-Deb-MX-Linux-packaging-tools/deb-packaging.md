@@ -1,8 +1,9 @@
 ---
 description: "MX Linux comes with a tool called , there looking for the word:"
 tags:
+  - deb
   - mx-linux
-  - linux
+  - development packages
 alternate: ES/deb/20260917-Deb-MX-Linux-packaging-tools/deb-packaging
 ---
 

@@ -1,10 +1,9 @@
 ---
 description: "When you use a code assistant or AI agent working locally on your Git repository, it is very common for the process to stop suddenly…"
 tags:
-  - debian
-  - mx-linux
-  - linux
-  - apt
+  - git
+  - artificial intelligence
+  - auditing
 alternate: ES/git/20261102-Medir-codigo-creado-por-Agentes-IA-herrmientas-terminal/git-tools-IA-medir
 ---
 
