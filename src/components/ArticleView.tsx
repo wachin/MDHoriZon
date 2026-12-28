@@ -12,6 +12,7 @@ import { HeadingNavigator } from './HeadingNavigator'
 import { MarkdownRenderer } from './MarkdownRenderer'
 import { RelatedArticles } from './RelatedArticles'
 import { ArticlePager } from './ArticlePager'
+import { Comments } from './Comments'
 import { HistoryBlock } from './HistoryBlock'
 import { TagCloud } from './TagCloud'
 import { relatedCards } from './relatedCards'
@@ -163,6 +164,8 @@ export function ArticleView({
         {history !== undefined && history.id !== article.id && (
           <HistoryBlock history={history} base={base} />
         )}
+
+        <Comments identifier={article.id} />
 
         <ArticlePager
           article={article}

@@ -1026,3 +1026,10 @@ mark {
 .history-more:focus-visible {
   background: var(--surface);
 }
+
+/* Phase 27: Disqus comments under the history of the site. */
+.comments {
+  margin-block-start: 2rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border-color);
+}

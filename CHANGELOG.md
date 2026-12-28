@@ -77,6 +77,7 @@ not part of this release.
 - **Language separation (Phase 24)** — `/es/` and `/en/` homes and article sets, language from the URL, es/en interface dictionary and dates, ES | EN selector (to the translation via `alternate`, else the other home), search and every list filtered by active language; `/` stays Spanish with canonical `/es/`, root out of the sitemap.
 - **Article tags panel (Phase 25)** — every article shows the site's tag cloud (the same as the home page, active language: first 45 tags plus "See more…") in the right-hand panel on wide screens, and under the article on narrower ones.
 - **History of the site under every article (Phase 26)** — the history as an article in Spanish and English, shown after the related articles with a marked excerpt and an inline 'Leer más…' / 'Read more…' button right after the text that reveals the rest and its images in place.
+- **Comments (Phase 27)** — Disqus under the history block on every article, in both languages, loaded only when the Disqus shortname is configured (`VITE_DISQUS_SHORTNAME`); the thread follows the article and its language.
 
 Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
 (offline library) are next; see `ROADMAP.md`.

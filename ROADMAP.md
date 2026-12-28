@@ -1442,6 +1442,17 @@ What this changes:
 
 ---
 
+## Phase 27 — Comments with Disqus
+
+- [x] Every article has a Disqus comment thread under the history of the site, in Spanish and in English.
+- [x] The thread is identified by the article (its id and URL) and its interface follows the active language.
+- [x] Disqus loads only when the build provides the site's shortname (`VITE_DISQUS_SHORTNAME`, a repository
+      variable); without it nothing is rendered and nothing is requested.
+- [x] Tests: nothing without the shortname; the thread container, the embed script and the per-article
+      configuration with the shortname; the thread is reset on client-side navigation.
+
+---
+
 **Final principle.** MDHoriZon is a Markdown **reading and publishing engine**: one core, every target, offline when
 the user asks for it, and untrusted content that cannot escape its rendering boundary. Success is that a document
 looks and behaves the same everywhere it is opened — and that a reader can be trusted with anything they did not
