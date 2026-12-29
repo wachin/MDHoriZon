@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { readArticle } from '../core/content/article'
 import { buildRoutes } from '../core/content/urls'
+import { LanguageProvider } from '../i18n/provider'
 import { HeaderSearch } from './HeaderSearch'
 
 const articles = [
@@ -67,5 +68,26 @@ describe('the header search', () => {
 
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.queryByText(/How to search/)).toBeNull()
+  })
+
+  it('names PFSLE in the placeholder and the label, in both languages', () => {
+    const { unmount } = render(
+      <HeaderSearch articles={articles} routes={routes} base={base} />,
+    )
+    const english = screen.getByRole('searchbox')
+
+    expect(english.getAttribute('placeholder')).toBe('Search on PFSLE…')
+    expect(english.getAttribute('aria-label')).toBe('Search on PFSLE')
+    unmount()
+
+    render(
+      <LanguageProvider language="es">
+        <HeaderSearch articles={articles} routes={routes} base={base} />
+      </LanguageProvider>,
+    )
+    const spanish = screen.getByRole('searchbox')
+
+    expect(spanish.getAttribute('placeholder')).toBe('Buscar en PFSLE…')
+    expect(spanish.getAttribute('aria-label')).toBe('Buscar en PFSLE')
   })
 })
