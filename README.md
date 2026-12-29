@@ -205,6 +205,11 @@ the ids in `src/core/content/history.ts`, or change those two ids.
 
 ### 3. How the content is organised
 
+> **Step by step:** [Publishing a new entry](docs/publishing-a-new-entry/README.md) (English) ·
+> [Publicar una nueva entrada](docs/publishing-a-new-entry/README.es.md) (español) is the complete
+> walkthrough: the folders, the cover and images, the metadata, the English translation and the
+> commands to publish.
+
 ```text
 content/
   ES/                                 ← language: ES (Spanish) or EN (English)
@@ -802,6 +807,7 @@ MDHoriZon/
 │   ├── architecture/                # ADRs 0001–0028 + index (why the project is built this way)
 │   ├── content-metadata.md          # generated drafts of the author's metadata (not written to content)
 │   ├── continuing-development.md    # prompt for handing the project to an AI agent
+│   ├── publishing-a-new-entry/      # step-by-step guide to writing and publishing an entry (EN + ES)
 │   └── references.md                # curated third-party sources, pinned revisions
 ├── public/                          # served as-is: favicon, PWA icons, default cover, .nojekyll
 ├── scripts/
@@ -1154,6 +1160,8 @@ Copy this into your PR description:
 | [`docs/architecture/0004-editor-out-of-scope.md`](docs/architecture/0004-editor-out-of-scope.md)                                             | Why the Markdown editor ambition was withdrawn, and what that changes.                                                                          |
 | [`docs/architecture/0005-phase-2-security-policy.md`](docs/architecture/0005-phase-2-security-policy.md)                                     | The explicit element, attribute and URL-scheme lists, and the reviews behind them.                                                              |
 | [`docs/continuing-development.md`](docs/continuing-development.md)                                                                           | Ready-to-paste prompt for handing the project to an AI agent, and why it is written that way.                                                   |
+| [`docs/publishing-a-new-entry/README.md`](docs/publishing-a-new-entry/README.md)                                                             | Step-by-step guide to adding a new entry — cover, images, metadata, English translation — and publishing it on GitHub Pages.                    |
+| [`docs/publishing-a-new-entry/README.es.md`](docs/publishing-a-new-entry/README.es.md)                                                       | Spanish version of the publishing guide.                                                                                                        |
 | [`docs/references.md`](docs/references.md)                                                                                                   | What to read in each study project, the pinned revision, what was verified and what is still unread.                                            |
 | [`tests/fixtures/Golden-Test-Document.md`](tests/fixtures/Golden-Test-Document.md)                                                           | Rendering specification and regression fixture.                                                                                                 |
 | [`tests/assets/README.md`](tests/assets/README.md)                                                                                           | Fixture asset inventory and how to regenerate `example.png`.                                                                                    |

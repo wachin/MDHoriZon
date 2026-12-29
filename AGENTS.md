@@ -183,6 +183,7 @@ public/                       static files copied verbatim into dist/, including
 .github/dependabot.yml        monthly grouped minor/patch updates; majors are reviewed by hand
 docs/architecture/            decision records (why, not what) — see its README for the template
 docs/continuing-development.md  ready-to-paste prompt for an agent starting work here
+docs/publishing-a-new-entry/  step-by-step guide to adding and publishing an entry (English + Spanish)
 docs/references.md            curated third-party sources, pinned revisions and what was found
 tests/*.test.ts               fixture and cross-cutting guards (node environment)
 src/**/*.test.ts(x)           unit and component tests, colocated with the code (jsdom)
