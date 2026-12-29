@@ -246,6 +246,13 @@ describe('readability in both themes', () => {
       '--text-secondary',
       '--blockquote-background',
     ],
+    [
+      'notice text, on the notice panel',
+      '--text-primary',
+      '--notice-background',
+    ],
+    ['notice link, on the notice panel', '--link-color', '--notice-background'],
+    ['notice button text, on its accent', '--background', '--link-color'],
   ]
 
   const TOKENS = [

@@ -31,11 +31,16 @@
    reading progress (recent, position, bookmarks) and the offline content. `noticeLabel`,
    `noticeText`, `noticeMore` and `noticeOk` live in `src/i18n/texts.ts`. The privacy page lists the
    new `mdhorizon:notice-accepted` flag and its date was updated.
-5. **Styling** is in `src/index.css` with the theme variables and one new token, `--shadow-color`,
-   defined for light and dark in `src/styles/theme.css` (the only file allowed to name a colour). The
-   card is up to 50 rem wide, centred, with the text and link on the left and the button on the
-   right from 40 rem; on phones it stacks with the button at the end. `Más información` /
-   `More information` never wraps across lines.
+5. **Styling** is in `src/index.css` with the theme variables and three tokens defined for light and
+   dark in `src/styles/theme.css` (the only file allowed to name a colour): `--shadow-color` and the
+   panel's own `--notice-background` and `--notice-border`. After a first version was too thin to be
+   told apart from the page, the author asked for something like ubuntu.com's cookie banner, so the
+   notice is a large panel: up to 72 rem wide, centred, with 1.5 rem of padding, a title
+   (`privacyLink`), a divider, 16 px text, a 48 px-tall button and a shadow. It uses `#f6f8fa` on
+   white and `#23262e` on the dark page, so the panel and its text stand out in both schemes;
+   `theme.test.ts` now measures the notice text, link and button contrast against that background.
+   From 40 rem the text and button share a row; on phones the card stacks with the button at the
+   end. `Más información` / `More information` never wraps across lines.
 
 ## Verification
 
@@ -45,9 +50,11 @@
 - `App.test.tsx`: shown on the home page (Spanish), hidden on `/es/privacy/`, shown in English on
   `/en/` with `/en/privacy/`, and dismissed for a later render.
 - `PrivacyPage.test.tsx` includes `mdhorizon:notice-accepted` among the stored keys the policy names.
-- Headless Chromium on the built site: first visit at 1360×628 shows the card at the bottom centre
-  (50 rem wide, 76 px tall, two lines), `Más información` opens `/es/privacy/` with no card over it,
-  returning shows it again, `Entendido` stores the flag and a reload hides it; English shows
-  «Search on PFSLE…» plus the English notice and link; an article shows it; dark theme uses the dark
-  card; 390×844 stacks text and button without overflow; no console errors.
+- `theme.test.ts` measures the text, link and button contrast of the notice panel in both schemes.
+- Headless Chromium on the built site: first visit at 1360×628 shows the panel at the bottom centre
+  (1152×156 px: title, divider, two lines of 16 px text and a 131×48 button) on `#f6f8fa`; in dark
+  mode it is `#23262e` with a 30 % white border; `Más información` opens `/es/privacy/` with no panel
+  over it, returning shows it again, `Entendido` stores the flag and a reload hides it; English
+  shows the English text, link and button; an article shows it; 390×844 stacks the panel (366 px
+  wide) without overflow; no console errors.
 - `npm run format:check`, `lint`, `typecheck`, `test` (574) and `build` (996 pages) pass.

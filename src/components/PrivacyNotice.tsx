@@ -68,18 +68,21 @@ export function PrivacyNotice({ base }: { base: string }) {
 
   return (
     <div role="region" aria-label={t('noticeLabel')} className="privacy-notice">
-      <p className="privacy-notice-text">
-        {t('noticeText')}{' '}
-        <AppLink
-          className="privacy-notice-link"
-          href={languagePrivacyPath(language, base)}
-        >
-          {t('noticeMore')}
-        </AppLink>
-      </p>
-      <button type="button" className="privacy-notice-ok" onClick={accept}>
-        {t('noticeOk')}
-      </button>
+      <h2 className="privacy-notice-title">{t('privacyLink')}</h2>
+      <div className="privacy-notice-body">
+        <p className="privacy-notice-text">
+          {t('noticeText')}{' '}
+          <AppLink
+            className="privacy-notice-link"
+            href={languagePrivacyPath(language, base)}
+          >
+            {t('noticeMore')}
+          </AppLink>
+        </p>
+        <button type="button" className="privacy-notice-ok" onClick={accept}>
+          {t('noticeOk')}
+        </button>
+      </div>
     </div>
   )
 }
