@@ -51,6 +51,20 @@ not part of this release.
 - Nine entries that rendered without a title or with dead links were corrected in the content.
 - Two folders whose date prefix had nine digits were renamed to their intended dates.
 
+## [Unreleased]
+
+### Added
+
+- README: a «Dependency updates (Dependabot)» subsection of the reuse guide — what Dependabot is,
+  where the versions and alerts come from (GitHub, the npm registry, the actions' repositories, the
+  GitHub Advisory Database), the monthly schedule, what it does to the repository, that a fork must
+  enable it in its settings, and how to change or disable it.
+
+### Changed
+
+- Dependabot checks for dependency updates once a month instead of weekly
+  (`schedule.interval: monthly` in `.github/dependabot.yml`).
+
 ## [1.0.0] — 2026-12-29
 
 The first stable release: **the site is live** at <https://wachin.github.io/MDHoriZon/> — the real

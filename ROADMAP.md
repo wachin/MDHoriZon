@@ -1529,6 +1529,9 @@ What this changes:
       repository or a custom domain publish canonical URLs, `hreflang`, the sitemap and `robots.txt` for their
       own address.
 - [x] The full gate stays green.
+- [x] README: the reuse guide's «Dependency updates (Dependabot)» subsection — what Dependabot is, where the
+      versions and alerts come from, the monthly schedule, how it behaves on a fork and how to change or
+      disable it; the repository's Dependabot now checks monthly.
 
 ---
 

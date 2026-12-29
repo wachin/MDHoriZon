@@ -180,7 +180,7 @@ tests/articles/               relative-link targets used by the fixtures
 public/                       static files copied verbatim into dist/, including .nojekyll
 .github/workflows/            ci.yml (PR verification) and deploy-pages.yml (GitHub Pages)
 .github/ISSUE_TEMPLATE/       issue forms; .github/pull_request_template.md is the PR checklist
-.github/dependabot.yml        grouped minor/patch updates; majors are reviewed by hand
+.github/dependabot.yml        monthly grouped minor/patch updates; majors are reviewed by hand
 docs/architecture/            decision records (why, not what) — see its README for the template
 docs/continuing-development.md  ready-to-paste prompt for an agent starting work here
 docs/references.md            curated third-party sources, pinned revisions and what was found

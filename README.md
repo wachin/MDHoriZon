@@ -352,6 +352,49 @@ articles live only in your repository. If you want to take engine updates later,
 If you prefer an AI coding agent to do the site-specific changes and checks, use the
 [prompt template](#do-it-with-an-ai-agent-prompt-template).
 
+### 9. Dependency updates (Dependabot)
+
+The repository carries a Dependabot configuration, [`.github/dependabot.yml`](.github/dependabot.yml).
+**Dependabot is part of GitHub itself** — it is not an external service and not a program in this
+repository, and it needs no secret or key: it runs on GitHub's servers under your GitHub account and
+appears as the `dependabot[bot]` user.
+
+What it looks at:
+
+- the npm packages the engine uses, listed in `package.json` and `package-lock.json`;
+- the GitHub Actions used by the workflows, in `.github/workflows/`.
+
+Where the information comes from:
+
+- new versions of the npm packages come from the **npm registry** (`registry.npmjs.org`);
+- new versions of the actions come from each action's own repository on GitHub (for example
+  `actions/checkout` and `actions/setup-node`);
+- the **security alerts** come from the **GitHub Advisory Database**, the known vulnerabilities that
+  GitHub collects.
+
+How it behaves in this repository: it checks **once a month** (the first day of the month), and when it
+finds updates it opens **pull requests** — at most five at a time — and nothing else:
+
+- minor and patch updates of development packages arrive in one grouped pull request, those of
+  production packages in another, and the actions in a third group;
+- **major versions are deliberately ignored**: a new major can break things, so it is upgraded by hand
+  after reading its migration guide;
+- each pull request runs the CI (format, lint, types, tests and build). If you do not merge it, `main`
+  and the live site stay exactly as they are; merging it deploys like any other change;
+- the security alerts are listed in the repository's **Security → Dependabot alerts**, and GitHub
+  notifies you through your GitHub account (email or the notification bell, according to your
+  notification settings). Nothing is sent by the site itself and no visitor is involved.
+
+**On a fork**, Dependabot version updates are **not enabled automatically**: the fork owner has to turn
+them on in _Settings → Code security → Dependabot version updates_ (GitHub then follows the
+`dependabot.yml` that arrived with the fork). The Dependabot alerts and security updates are separate
+switches in the same settings area. To change the schedule, edit the `schedule` of the two entries in
+`dependabot.yml` (`monthly`, `weekly` or `daily`; `day:` only applies to weekly); to stop version
+updates altogether, delete that file. Keeping dependencies current matters: an outdated library is one
+of the ways a site gets compromised, and the monthly pull requests are a cheap way to keep the engine
+up to date without upgrading blindly. See the GitHub documentation on
+[configuring Dependabot version updates](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates).
+
 ---
 
 ## Do it with an AI agent (prompt template)
@@ -747,7 +790,7 @@ What this means in practice:
 MDHoriZon/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/              # bug report and feature/roadmap proposal forms
-│   ├── dependabot.yml               # grouped minor/patch updates; majors reviewed by hand
+│   ├── dependabot.yml               # monthly grouped minor/patch updates; majors reviewed by hand
 │   ├── pull_request_template.md     # the checklist reviewers expect
 │   └── workflows/
 │       ├── ci.yml                   # format, lint, types, tests, build on every push
