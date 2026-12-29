@@ -3,8 +3,9 @@
 All notable changes to MDHoriZon are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html). The version number tracks the roadmap:
-`0.9.0` is the reading core with Phases 0–9 complete, before the content reader (Phase 10) lands.
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). `0.9.0` is the reading core with Phases 0–9
+complete; `1.0.0` is the first live site — the reader with its real library, bilingual, prerendered and
+published to GitHub Pages.
 
 ## [0.9.0] — 2026-12-21
 
@@ -50,7 +51,14 @@ not part of this release.
 - Nine entries that rendered without a title or with dead links were corrected in the content.
 - Two folders whose date prefix had nine digits were renamed to their intended dates.
 
-## [Unreleased]
+## [1.0.0] — 2026-12-29
+
+The first stable release: **the site is live** at <https://wachin.github.io/MDHoriZon/> — the real
+library in Spanish (`/es/`) and English (`/en/`), prerendered to HTML, searchable, tagged, with light and
+dark themes, a PWA, the history and byline, the footer, the privacy page, optional Disqus comments and
+AdSense, deployed to GitHub Pages by GitHub Actions. The changes below are everything added since
+0.9.0. The remaining work (the offline library, Phase 17, and Android/iOS packaging, Phases 18–20) is
+in [`ROADMAP.md`](ROADMAP.md).
 
 ### Added
 
@@ -86,8 +94,7 @@ not part of this release.
 - **Author byline (Phase 32)** — every article's meta line ends with «- Por Washington Indacochea Delgado» («- By …» in English), the name linking to the history of the page in the active language.
 - **Documentation for reusing the engine (Phase 33)** — a complete README guide to clone the engine for your own tutorial site, replace `content/ES` and `content/EN`, write the frontmatter, place images, translate, and publish on GitHub Pages; the features/status/repository sections refreshed; the deploy workflow now takes the Pages origin for canonical URLs, hreflang, sitemap and robots.txt.
 - **AI-agent prompt template (Phase 34)** — README: a fill-in English prompt (with `<…>` placeholders) for an AI agent to adapt a forked copy of the site after the user has already replaced `content/ES` and `content/EN`, covering metadata, branding, footer, privacy, tests, the full gate and the manual GitHub steps.
-- **Move announcement and migration prompt (Phase 35)** — `Anuncio-cambio-a-MDHoriZon.md` (blog post for Blogger) and `Prompt-copiar-y-traducir-entradas-8vo.md` (agent prompt to copy the non-duplicate blog entries into `content/ES/` and translate them into `content/EN/`).
+- **Move announcement and migration prompt (Phase 35)** — the move announcement for the blog (delivered to Blogger) and the migration prompt for an AI agent (kept by the author) to copy the non-duplicate blog entries into `content/ES/` and translate them into `content/EN/`.
 - **Content: tags rewritten from the titles** — all 132 article pairs (ES and EN) re-tagged with concrete, title-derived tags (multi-word tags included, e.g. `visual studio code`, `dispositivos usb`, `inteligencia artificial` / `artificial intelligence`); generic leftovers (`apt`, `token`, unrelated distros) removed, and the English side mirrors the Spanish one.
 
-Phase 12 (search-engine publishing), Phase 13 (search and navigation interfaces) and Phase 17
-(offline library) are next; see `ROADMAP.md`.
+Phase 17 (offline library) and the Android/iOS packaging (Phases 18–20) are next; see `ROADMAP.md`.

@@ -1548,11 +1548,11 @@ What this changes:
 
 ## Phase 35 — Announcement of the Move and the Migration Prompt
 
-- [x] Root Markdown announcement for the blog «Facilitar el Software Libre en el Ecuador» (Spanish):
+- [x] Markdown announcement written for the blog «Facilitar el Software Libre en el Ecuador» (Spanish; delivered to the blog, no longer in the repository):
       the move to https://wachin.github.io/MDHoriZon/, all new posts and the blog's entries moving
       there, the reasons (AI answers in Markdown; no Markdown → HTML conversion; tables, code,
       formulas and Mermaid now render) and the link to Spanish/English and to the source.
-- [x] Root prompt for an AI agent to copy the non-duplicate entries from
+- [x] Prompt for an AI agent (delivered to the author, no longer in the repository) to copy the non-duplicate entries from
       `8vo/facilitarelsoftwarelibre/` (638 folders with README.md + images/ in WebP) into
       `content/ES/` with programme/date folders, descriptions and tags, and then translate them into
       `content/EN/` with their metadata and `alternate`; duplicates first, batches with a progress log,
