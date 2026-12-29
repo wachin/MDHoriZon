@@ -37,8 +37,11 @@
    told apart from the page, the author asked for something like ubuntu.com's cookie banner, so the
    notice is a large panel: up to 72 rem wide, centred, with 1.5 rem of padding, a title
    (`privacyLink`), a divider, 16 px text, a 48 px-tall button and a shadow. It uses `#f6f8fa` on
-   white and `#23262e` on the dark page, so the panel and its text stand out in both schemes;
-   `theme.test.ts` now measures the notice text, link and button contrast against that background.
+   white and `#23262e` on the dark page, so the panel and its text stand out in both schemes. The
+   author then asked for thick black borders (white in dark mode), so the panel border and the title
+   rule are both 3 px solid: `#000000` in light, `#ffffff` in dark, through `--notice-border`.
+   `theme.test.ts` measures the notice text, link and button contrast against that background and
+   checks the border colour and thickness.
    From 40 rem the text and button share a row; on phones the card stacks with the button at the
    end. `Más información` / `More information` never wraps across lines.
 
@@ -50,7 +53,8 @@
 - `App.test.tsx`: shown on the home page (Spanish), hidden on `/es/privacy/`, shown in English on
   `/en/` with `/en/privacy/`, and dismissed for a later render.
 - `PrivacyPage.test.tsx` includes `mdhorizon:notice-accepted` among the stored keys the policy names.
-- `theme.test.ts` measures the text, link and button contrast of the notice panel in both schemes.
+- `theme.test.ts` measures the text, link and button contrast of the notice panel in both schemes,
+  and checks its 3 px black (light) / white (dark) border and title rule.
 - Headless Chromium on the built site: first visit at 1360×628 shows the panel at the bottom centre
   (1152×156 px: title, divider, two lines of 16 px text and a 131×48 button) on `#f6f8fa`; in dark
   mode it is `#23262e` with a 30 % white border; `Más información` opens `/es/privacy/` with no panel

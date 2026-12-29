@@ -1159,8 +1159,9 @@ mark {
    fixed at the bottom of the page, with a title, the explanation, a link to the privacy page and an
    OK button. It asks for no consent — the site has no tracking cookies of its own — so there is
    nothing to reject; it informs and can be dismissed for good. The panel has its own background,
-   border and generous padding so it stands out from the page in both themes (like ubuntu.com's
-   cookie banner); it is hidden on the privacy page itself (see App.tsx). */
+   generous padding and a thick black border (white in dark mode) — the title rule is just as thick —
+   so it stands out from the page in both themes (like ubuntu.com's cookie banner); it is hidden on
+   the privacy page itself (see App.tsx). */
 .privacy-notice {
   position: fixed;
   inset-inline: 0.75rem;
@@ -1173,7 +1174,7 @@ mark {
   max-inline-size: 72rem;
   margin-inline: auto;
   padding: 1.25rem;
-  border: 1px solid var(--notice-border);
+  border: 3px solid var(--notice-border);
   border-radius: 0.75rem;
   background: var(--notice-background);
   color: var(--text-primary);
@@ -1185,7 +1186,7 @@ mark {
 .privacy-notice-title {
   margin: 0;
   padding-block-end: 0.85rem;
-  border-block-end: 1px solid var(--notice-border);
+  border-block-end: 3px solid var(--notice-border);
   font-size: 1.125rem;
   line-height: 1.3;
 }

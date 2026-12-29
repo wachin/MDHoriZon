@@ -314,6 +314,23 @@ describe('readability in both themes', () => {
   })
 })
 
+describe('the first-visit notice panel', () => {
+  it('has a thick solid black border and title rule in light, and white ones in dark', () => {
+    expect(LIGHT.get('--notice-border')).toBe('#000000')
+    expect(DARK_BY_SYSTEM.get('--notice-border')).toBe('#ffffff')
+    expect(DARK_BY_CHOICE.get('--notice-border')).toBe('#ffffff')
+
+    const css = read('src/index.css')
+
+    expect(css).toMatch(
+      /\.privacy-notice\s*\{[^}]*border:\s*3px solid var\(--notice-border\)/,
+    )
+    expect(css).toMatch(
+      /\.privacy-notice-title\s*\{[^}]*border-block-end:\s*3px solid var\(--notice-border\)/,
+    )
+  })
+})
+
 describe('the colours the phone reported', () => {
   it('draws the table cell borders with the theme variable, at a hairline width', () => {
     const rule = /\.markdown-body :is\(th, td\)\s*\{([\s\S]*?)\n\}/.exec(

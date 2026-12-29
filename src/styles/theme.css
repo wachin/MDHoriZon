@@ -54,7 +54,7 @@
   --math-error: #cf222e;
   --shadow-color: rgb(0 0 0 / 18%);
   --notice-background: #f6f8fa;
-  --notice-border: rgb(0 0 0 / 22%);
+  --notice-border: #000000;
 
   --token-comment: #65707c;
   --token-keyword: #cf222e;
@@ -88,7 +88,7 @@
     --math-error: #ff7b72;
     --shadow-color: rgb(0 0 0 / 55%);
     --notice-background: #23262e;
-    --notice-border: rgb(255 255 255 / 30%);
+    --notice-border: #ffffff;
 
     --token-comment: #8b949e;
     --token-keyword: #ff7b72;
@@ -117,7 +117,7 @@
   --math-error: #ff7b72;
   --shadow-color: rgb(0 0 0 / 55%);
   --notice-background: #23262e;
-  --notice-border: rgb(255 255 255 / 30%);
+  --notice-border: #ffffff;
 
   --token-comment: #8b949e;
   --token-keyword: #ff7b72;
