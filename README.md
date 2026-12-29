@@ -25,6 +25,7 @@ project is, how to run it, how to contribute, and how to avoid destroying the re
 - [What is MDHoriZon?](#what-is-mdhorizon)
 - [Quick start](#quick-start)
 - [Use MDHoriZon for your own tutorial site](#use-mdhorizon-for-your-own-tutorial-site)
+  - [Publishing a new entry: step-by-step guide](#publishing-a-new-entry-step-by-step-guide)
 - [Do it with an AI agent (prompt template)](#do-it-with-an-ai-agent-prompt-template)
 - [Available npm scripts](#available-npm-scripts)
 - [Where to edit the site's own text and links](#where-to-edit-the-sites-own-text-and-links)
@@ -144,6 +145,32 @@ have to be touched, and nothing outside `content/` is needed to write a new tuto
   byline and history block.
 - Optional **Disqus comments** and an optional **Google AdSense** slot (both off unless configured).
 - Deployment to **GitHub Pages** through GitHub Actions.
+
+### Publishing a new entry: step-by-step guide
+
+Ready to write? The complete walkthrough is available in two languages:
+
+- [Publishing a new entry](docs/publishing-a-new-entry/README.md) — **English**.
+- [Publicar una nueva entrada](docs/publishing-a-new-entry/README.es.md) — **español**, para la
+  comunidad hispanohablante.
+
+Both guides explain, step by step and with terminal commands:
+
+- where a new entry goes: `content/ES/<Programme>/<YYYYMMDD-topic>/<article>.md` — reusing an existing
+  programme/theme or creating a new one — and its English version under `content/EN/`;
+- how to prepare the **cover and the other images** in the entry's `images/` folder (the first image or
+  video is the cover; the default cover is used when there is no media), and how to convert them to WebP;
+- which **metadata** to write in the frontmatter: `description`, `tags`, `alternate`, and the optional
+  `title`, `date`, `order` and `draft`;
+- how to **translate the entry into English** and set the `alternate` links in both directions;
+- how to **preview locally** with `npm run dev` and run the checks before publishing
+  (`format:check`, `lint`, `typecheck`, `test`, `build`, `preview`);
+- the `git` commands to **commit and push**, how to follow **CI** and **Deploy to GitHub Pages**, and how
+  to verify the published URLs and their `hreflang` links;
+- plus a checklist, optional helpers (`images-to-webp`, `metadata-drafts`) and common problems.
+
+The same two guides are listed in the [Documentation map](#documentation-map) and in the repository tree
+below.
 
 ### 1. Make your copy
 
