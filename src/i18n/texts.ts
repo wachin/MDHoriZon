@@ -25,6 +25,11 @@ const en = {
   privacyLink: 'Privacy and cookies',
   privacyDescription:
     'What MDHoriZon stores in your browser and which third-party services, such as Disqus, Google AdSense and GitHub Pages, may process data.',
+  noticeLabel: 'Cookie and local storage notice',
+  noticeText:
+    'This site uses no tracking or analytics cookies of its own. It only stores in your browser your preferences, your reading progress and the content for offline reading.',
+  noticeMore: 'More information',
+  noticeOk: 'Got it',
   remainingLeft: '({count} left)',
   searchTitle: 'Search',
   searchPlaceholder: 'Search on PFSLE…',
@@ -104,6 +109,11 @@ const es: Record<TextKey, string> = {
   privacyLink: 'Privacidad y cookies',
   privacyDescription:
     'Qué guarda MDHoriZon en tu navegador y qué servicios de terceros, como Disqus, Google AdSense y GitHub Pages, pueden tratar datos.',
+  noticeLabel: 'Aviso de cookies y almacenamiento local',
+  noticeText:
+    'Esta web no usa cookies propias de seguimiento ni analítica. Solo guarda en tu navegador tus preferencias, tu progreso de lectura y el contenido para leer sin conexión.',
+  noticeMore: 'Más información',
+  noticeOk: 'Entendido',
   remainingLeft: '(quedan {count})',
   searchTitle: 'Buscar',
   searchPlaceholder: 'Buscar en PFSLE…',

@@ -52,6 +52,7 @@
   --code-chrome: rgb(0 0 0 / 4%);
   --blockquote-background: rgb(0 0 0 / 3%);
   --math-error: #cf222e;
+  --shadow-color: rgb(0 0 0 / 18%);
 
   --token-comment: #65707c;
   --token-keyword: #cf222e;
@@ -83,6 +84,7 @@
     --code-chrome: rgb(255 255 255 / 6%);
     --blockquote-background: rgb(255 255 255 / 5%);
     --math-error: #ff7b72;
+    --shadow-color: rgb(0 0 0 / 55%);
 
     --token-comment: #8b949e;
     --token-keyword: #ff7b72;
@@ -109,6 +111,7 @@
   --code-chrome: rgb(255 255 255 / 6%);
   --blockquote-background: rgb(255 255 255 / 5%);
   --math-error: #ff7b72;
+  --shadow-color: rgb(0 0 0 / 55%);
 
   --token-comment: #8b949e;
   --token-keyword: #ff7b72;

@@ -7,6 +7,7 @@ import { NotFound } from './components/NotFound'
 import { OfflineStatus } from './components/OfflineStatus'
 import { Footer } from './components/Footer'
 import { SiteTitle } from './components/SiteTitle'
+import { PrivacyNotice } from './components/PrivacyNotice'
 import { PrivacyPage } from './components/PrivacyPage'
 import { ReadingProgress } from './components/ReadingProgress'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
@@ -167,6 +168,8 @@ function Shell({
       </main>
 
       <Footer base={base} />
+
+      {route.kind !== 'privacy' && <PrivacyNotice base={base} />}
     </>
   )
 }

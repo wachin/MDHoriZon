@@ -21,6 +21,7 @@ The site uses your browser's local storage only for what you ask it to do:
 - **Theme** (light or dark), stored in `mdhorizon:theme`.
 - **Reading**: recently read articles, reading position and bookmarks, stored in `mdhorizon:reading`.
 - **Offline**: the service worker stores pages and images so you can read without a connection; that content stays in the browser's cache.
+- **First-visit notice**: when you close the cookie and local storage notice with “Got it”, a flag is stored in `mdhorizon:notice-accepted` so the notice is not shown again.
 
 You can delete all of it from your browser settings (clear site data for this site) or by using a private/incognito window.
 
@@ -32,4 +33,4 @@ We use no analytics tools of our own, we do not measure visits, we do not sell d
 
 Questions or data requests: [linuxfrontier@proton.me](mailto:linuxfrontier@proton.me). The source code is on [GitHub](https://github.com/wachin/MDHoriZon), under the GPL-3.0 licence.
 
-_Last updated: 28 December 2026._
+_Last updated: 29 December 2026._

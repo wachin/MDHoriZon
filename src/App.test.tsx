@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { resetReadingState } from './core/navigation/reading-state'
@@ -149,5 +149,60 @@ describe('App', { timeout: 30_000 }, () => {
     expect(main.id).toBe('main-content')
     const header = document.querySelector('header.page-header')!
     expect(main.contains(header)).toBe(false)
+  })
+
+  it('shows the first-visit privacy notice on the site, but not on the privacy page', () => {
+    render(<App />)
+
+    expect(
+      screen.getByRole('region', {
+        name: 'Aviso de cookies y almacenamiento local',
+      }),
+    ).toBeDefined()
+
+    go('/es/privacy/')
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Privacidad y cookies/ }),
+    ).toBeDefined()
+    expect(
+      screen.queryByRole('region', {
+        name: 'Aviso de cookies y almacenamiento local',
+      }),
+    ).toBeNull()
+  })
+
+  it('shows the notice in English on the English site and remembers the dismissal', () => {
+    window.history.replaceState(null, '', '/en/')
+    render(<App />)
+
+    expect(
+      screen.getByRole('region', {
+        name: 'Cookie and local storage notice',
+      }),
+    ).toBeDefined()
+    expect(
+      screen
+        .getByRole('link', { name: 'More information' })
+        .getAttribute('href'),
+    ).toBe('/en/privacy/')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Got it' }))
+
+    expect(
+      screen.queryByRole('region', {
+        name: 'Cookie and local storage notice',
+      }),
+    ).toBeNull()
+    expect(window.localStorage.getItem('mdhorizon:notice-accepted')).toBe('1')
+
+    // A later visit in the same browser does not show it again.
+    cleanup()
+    render(<App />)
+    expect(
+      screen.queryByRole('region', {
+        name: 'Cookie and local storage notice',
+      }),
+    ).toBeNull()
   })
 })

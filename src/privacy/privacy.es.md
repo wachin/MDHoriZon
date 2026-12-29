@@ -21,6 +21,7 @@ El sitio usa el almacenamiento local de tu navegador solo para lo que le pides:
 - **Tema** (claro u oscuro), guardado en `mdhorizon:theme`.
 - **Lectura**: las entradas leídas recientemente, la posición de lectura y los marcadores, guardados en `mdhorizon:reading`.
 - **Sin conexión**: el service worker guarda páginas e imágenes para que puedas leer sin conexión; ese contenido queda en la caché del navegador.
+- **Aviso de primera visita**: al pulsar «Entendido» en el aviso de cookies y almacenamiento local, se guarda una marca en `mdhorizon:notice-accepted` para no volver a mostrarlo.
 
 Puedes borrarlo todo desde los ajustes de tu navegador (borrar datos del sitio) o usando una ventana privada/incógnito.
 
@@ -32,4 +33,4 @@ No usamos herramientas de analítica propias, no medimos visitas, no vendemos da
 
 Preguntas o solicitudes de datos: [linuxfrontier@proton.me](mailto:linuxfrontier@proton.me). El código fuente está en [GitHub](https://github.com/wachin/MDHoriZon), con licencia GPL-3.0.
 
-_Última actualización: 28 de diciembre de 2026._
+_Última actualización: 29 de diciembre de 2026._

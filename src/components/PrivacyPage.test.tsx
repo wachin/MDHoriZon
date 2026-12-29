@@ -19,6 +19,7 @@ describe('the privacy page', () => {
       'GitHub Pages',
       'mdhorizon:theme',
       'mdhorizon:reading',
+      'mdhorizon:notice-accepted',
       'GPL-3.0',
     ]) {
       expect(text).toContain(word)
