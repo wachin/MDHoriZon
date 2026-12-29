@@ -140,6 +140,13 @@ export function firstMedia(body: string): Cover | undefined {
     if (cover !== undefined) candidates.push({ index: match.index, cover })
   }
 
+  // Angle-bracket autolinks (`<https://…>`), the other form Markdown turns into a link by itself.
+  for (const match of prose.matchAll(/<(https?:\/\/[^>\s]+)>/g)) {
+    const cover = videoCover(match[1])
+
+    if (cover !== undefined) candidates.push({ index: match.index, cover })
+  }
+
   candidates.sort((left, right) => left.index - right.index)
 
   return candidates[0]?.cover

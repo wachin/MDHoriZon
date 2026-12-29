@@ -92,6 +92,15 @@ describe('finding the first media in a document', () => {
     )
   })
 
+  it('takes a video inside an angle-bracket autolink', () => {
+    expect(
+      firstMedia('Mira:\n\n<https://www.youtube.com/watch?v=k5A12buZ8To>'),
+    ).toMatchObject({
+      kind: 'video',
+      videoId: 'k5A12buZ8To',
+    })
+  })
+
   it('picks whichever comes first, image or video', () => {
     const image = firstMedia(
       '![](images/a.png)\n\n[text](https://youtu.be/abcdef)',

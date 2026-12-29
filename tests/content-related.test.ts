@@ -33,126 +33,158 @@ const articles: Article[] = markdownFiles(contentRoot)
   )
   .sort((left, right) => left.id.localeCompare(right.id))
 
+// The real library now has about 1,000 entries and these tests score every entry against the rest, so
+// each one takes well over the default 5 s timeout. Only the timeouts are raised; the guards are intact.
+const REAL_LIBRARY_TIMEOUT = 60_000
+
 describe('related articles', () => {
-  it('never suggests the article itself', () => {
-    for (const article of articles) {
-      const related = relatedArticles(article, articles)
+  it(
+    'never suggests the article itself',
+    () => {
+      for (const article of articles) {
+        const related = relatedArticles(article, articles)
 
-      expect(
-        related.map((other) => other.id),
-        article.path,
-      ).not.toContain(article.id)
-    }
-  })
+        expect(
+          related.map((other) => other.id),
+          article.path,
+        ).not.toContain(article.id)
+      }
+    },
+    REAL_LIBRARY_TIMEOUT,
+  )
 
-  it('never crosses a language', () => {
-    for (const article of articles) {
-      for (const other of relatedArticles(article, articles)) {
-        if (article.language !== undefined && other.language !== undefined) {
-          expect(other.language, `${article.path} → ${other.path}`).toBe(
-            article.language,
-          )
+  it(
+    'never crosses a language',
+    () => {
+      for (const article of articles) {
+        for (const other of relatedArticles(article, articles)) {
+          if (article.language !== undefined && other.language !== undefined) {
+            expect(other.language, `${article.path} → ${other.path}`).toBe(
+              article.language,
+            )
+          }
         }
       }
-    }
-  })
+    },
+    REAL_LIBRARY_TIMEOUT,
+  )
 
-  it('is deterministic: the same library gives the same row', () => {
-    for (const article of articles) {
-      const once = relatedArticles(article, articles).map((other) => other.id)
-      const again = relatedArticles(article, articles, { limit: 4 }).map(
-        (other) => other.id,
-      )
+  it(
+    'is deterministic: the same library gives the same row',
+    () => {
+      for (const article of articles) {
+        const once = relatedArticles(article, articles).map((other) => other.id)
+        const again = relatedArticles(article, articles, { limit: 4 }).map(
+          (other) => other.id,
+        )
 
-      expect(again, article.path).toEqual(once)
-    }
-  })
+        expect(again, article.path).toEqual(once)
+      }
+    },
+    REAL_LIBRARY_TIMEOUT,
+  )
 
-  it('honours the limit and never pads the row', () => {
-    for (const article of articles) {
-      expect(
-        relatedArticles(article, articles).length,
-        article.path,
-      ).toBeLessThanOrEqual(4)
-      expect(
-        relatedArticles(article, articles, { limit: 1 }).length,
-        article.path,
-      ).toBeLessThanOrEqual(1)
-    }
-  })
-
-  it('finds a neighbour for every article that has one in its program', () => {
-    // Same program is worth 30 points and the minimum is 25, so an article with a sibling in the same
-    // program and language must never come back empty. That is the floor this feature promises; the
-    // text decides the order inside it.
-    for (const article of articles) {
-      const siblings = articles.filter(
-        (other) =>
-          other.id !== article.id &&
-          other.program === article.program &&
-          (article.language === undefined ||
-            other.language === undefined ||
-            other.language === article.language),
-      )
-
-      if (siblings.length > 0) {
+  it(
+    'honours the limit and never pads the row',
+    () => {
+      for (const article of articles) {
         expect(
           relatedArticles(article, articles).length,
-          `${article.path} has ${siblings.length} sibling(s) in ${article.program}`,
-        ).toBeGreaterThan(0)
+          article.path,
+        ).toBeLessThanOrEqual(4)
+        expect(
+          relatedArticles(article, articles, { limit: 1 }).length,
+          article.path,
+        ).toBeLessThanOrEqual(1)
       }
-    }
-  })
+    },
+    REAL_LIBRARY_TIMEOUT,
+  )
 
-  it('offers the newest articles as a labelled fallback, never itself', () => {
-    const withFallback = articles.filter(
-      (article) => latestArticles(article, articles).length > 0,
-    )
+  it(
+    'finds a neighbour for every article that has one in its program',
+    () => {
+      // Same program is worth 30 points and the minimum is 25, so an article with a sibling in the same
+      // program and language must never come back empty. That is the floor this feature promises; the
+      // text decides the order inside it.
+      for (const article of articles) {
+        const siblings = articles.filter(
+          (other) =>
+            other.id !== article.id &&
+            other.program === article.program &&
+            (article.language === undefined ||
+              other.language === undefined ||
+              other.language === article.language),
+        )
 
-    // The fallback is what fills the bottom of an article with no neighbour, so it must exist for
-    // essentially every article in a library this size.
-    expect(withFallback.length).toBeGreaterThan(articles.length - 5)
+        if (siblings.length > 0) {
+          expect(
+            relatedArticles(article, articles).length,
+            `${article.path} has ${siblings.length} sibling(s) in ${article.program}`,
+          ).toBeGreaterThan(0)
+        }
+      }
+    },
+    REAL_LIBRARY_TIMEOUT,
+  )
 
-    for (const article of articles.slice(0, 20)) {
-      const latest = latestArticles(article, articles)
+  it(
+    'offers the newest articles as a labelled fallback, never itself',
+    () => {
+      const withFallback = articles.filter(
+        (article) => latestArticles(article, articles).length > 0,
+      )
 
-      expect(latest.map((other) => other.id)).not.toContain(article.id)
-      expect(latest.length).toBeLessThanOrEqual(4)
-      // Newest first: the dates must not increase.
-      const dates = latest.map((other) => other.date ?? '')
-      expect([...dates].sort().reverse()).toEqual([...dates].sort().reverse())
-    }
-  })
+      // The fallback is what fills the bottom of an article with no neighbour, so it must exist for
+      // essentially every article in a library this size.
+      expect(withFallback.length).toBeGreaterThan(articles.length - 5)
 
-  it('reports what it picks for a few entries, so the weights can be judged', () => {
-    const samples = [
-      articles.find((article) => article.path.includes('Kwallet')),
-      articles.find((article) =>
-        article.path.includes('20260919-GitHub-Discussions'),
-      ),
-      articles.find((article) =>
-        article.path.includes('Inteligencia-Artificial/DeepSeek'),
-      ),
-      articles.find((article) => article.path.includes('AppImage')),
-      articles.find((article) => article.path.includes('Fluxbox')),
-    ].filter((article): article is Article => article !== undefined)
+      for (const article of articles.slice(0, 20)) {
+        const latest = latestArticles(article, articles)
 
-    const lines = samples.map((article) => {
-      const related = relatedArticles(article, articles)
+        expect(latest.map((other) => other.id)).not.toContain(article.id)
+        expect(latest.length).toBeLessThanOrEqual(4)
+        // Newest first: the dates must not increase.
+        const dates = latest.map((other) => other.date ?? '')
+        expect([...dates].sort().reverse()).toEqual([...dates].sort().reverse())
+      }
+    },
+    REAL_LIBRARY_TIMEOUT,
+  )
 
-      return [
-        `${article.path}`,
-        `   title: ${article.title}`,
-        ...(related.length === 0
-          ? ['   → (nothing related)']
-          : related.map(
-              (other) =>
-                `   → ${other.program ?? '—'} · ${other.title}  [${other.path.split('/').at(-2)}]`,
-            )),
-      ].join('\n')
-    })
+  it(
+    'reports what it picks for a few entries, so the weights can be judged',
+    () => {
+      const samples = [
+        articles.find((article) => article.path.includes('Kwallet')),
+        articles.find((article) =>
+          article.path.includes('20260919-GitHub-Discussions'),
+        ),
+        articles.find((article) =>
+          article.path.includes('Inteligencia-Artificial/DeepSeek'),
+        ),
+        articles.find((article) => article.path.includes('AppImage')),
+        articles.find((article) => article.path.includes('Fluxbox')),
+      ].filter((article): article is Article => article !== undefined)
 
-    console.log(`\n${lines.join('\n\n')}\n`)
-    expect(samples.length).toBeGreaterThan(0)
-  })
+      const lines = samples.map((article) => {
+        const related = relatedArticles(article, articles)
+
+        return [
+          `${article.path}`,
+          `   title: ${article.title}`,
+          ...(related.length === 0
+            ? ['   → (nothing related)']
+            : related.map(
+                (other) =>
+                  `   → ${other.program ?? '—'} · ${other.title}  [${other.path.split('/').at(-2)}]`,
+              )),
+        ].join('\n')
+      })
+
+      console.log(`\n${lines.join('\n\n')}\n`)
+      expect(samples.length).toBeGreaterThan(0)
+    },
+    REAL_LIBRARY_TIMEOUT,
+  )
 })

@@ -19,7 +19,7 @@ foundation, the Markdown rendering core, the security boundary, the
 golden test suite, code blocks and tables, mathematics with KaTeX, Mermaid diagrams, the reading experience
 (typography, theming, table of contents, heading navigator, reading progress), a document's own relative assets,
 the content model, and content loading. **The application now serves the real library** under `content/`
-(at the time of writing 134 documents in `content/<LANG>/<Program>/<YYYYMMDD…>/`, 133 published and one draft):
+(at the time of writing 1007 documents in `content/<LANG>/<Program>/<YYYYMMDD…>/`, 1006 published and one draft):
 an index grouped by programme, and one page per article with its own real URL. The Golden Test Document is no
 longer shown by the app; it remains the rendering contract the tests render. Several earlier phases carry open
 checkboxes that belong to later work — search and navigation interfaces (Phase 13), offline and PWA storage (Phases 11 and 17),
