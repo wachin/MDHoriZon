@@ -890,6 +890,10 @@ mark {
   .index-sidebar {
     position: sticky;
     inset-block-start: 1rem;
+    /* The same scrollable panel as the article's tag sidebar: it never grows taller than the screen,
+       and gets its own scrollbar so every tag can be reached while the mosaic stays in place. */
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
   }
 }
 
