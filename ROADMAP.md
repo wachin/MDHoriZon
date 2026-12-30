@@ -616,7 +616,7 @@ Use CSS variables for the visual system:
 - [x] Table of contents.
 - [x] Heading anchors.
 - [ ] Article navigation.
-- [ ] Scroll position handling.
+- [x] Scroll position handling.
 - [ ] Back navigation on mobile.
 
 ---
