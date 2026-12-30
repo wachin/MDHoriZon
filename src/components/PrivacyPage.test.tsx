@@ -17,13 +17,20 @@ describe('the privacy page', () => {
       'Disqus',
       'Google AdSense',
       'GitHub Pages',
+      'Reject all',
+      'Cookie settings',
       'mdhorizon:theme',
       'mdhorizon:reading',
-      'mdhorizon:notice-accepted',
+      'mdhorizon:consent',
+      'FCCDCF',
+      'dsq__u',
+      'google_ama_config',
       'GPL-3.0',
     ]) {
       expect(text).toContain(word)
     }
+    // The old notice flag was replaced by the consent record.
+    expect(text).not.toContain('mdhorizon:notice-accepted')
 
     expect(
       screen
@@ -42,7 +49,11 @@ describe('the privacy page', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: /Privacidad y cookies/ }),
     ).toBeDefined()
-    expect(document.body.textContent).toContain('Analítica')
+    expect(document.body.textContent).toContain('Tu elección')
+    expect(document.body.textContent).toContain('Aceptar todo')
+    expect(document.body.textContent).toContain('Configurar cookies')
+    expect(document.body.textContent).toContain('analítica')
     expect(document.body.textContent).toContain('sin conexión')
+    expect(document.body.textContent).toContain('mdhorizon:consent')
   })
 })

@@ -5,11 +5,33 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-adsense-account" content="ca-pub-4863216121197821" />
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4863216121197821"
-      crossorigin="anonymous"
-    ></script>
+    <script>
+      // Google AdSense is requested only after the visitor allows advertising (ADR 0030). This early
+      // check mirrors the stored consent so the script loads at the top of the page — as it used to —
+      // only on visits where that choice already exists; otherwise nothing third-party is requested.
+      // Keep the key, version and six-month window in sync with src/core/consent/consent.ts.
+      try {
+        var consent = JSON.parse(
+          localStorage.getItem('mdhorizon:consent') || 'null',
+        )
+        if (
+          consent &&
+          consent.version === 1 &&
+          consent.ads === true &&
+          typeof consent.decidedAt === 'number' &&
+          Date.now() - consent.decidedAt < 180 * 24 * 60 * 60 * 1000
+        ) {
+          var adsense = document.createElement('script')
+          adsense.async = true
+          adsense.crossOrigin = 'anonymous'
+          adsense.src =
+            'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4863216121197821'
+          document.head.appendChild(adsense)
+        }
+      } catch (error) {
+        // No storage or invalid JSON: no consent, so no script.
+      }
+    </script>
     <title>MDHoriZon</title>
   </head>
   <body>

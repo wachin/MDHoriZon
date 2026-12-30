@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { AppLink } from './AppLink'
 import { useLanguage, useText } from '../i18n/context'
 import { languageHomePath, languagePrivacyPath } from '../i18n/language'
+import { openConsent } from '../core/consent/consent'
 
 /**
  * The footer of every page (Phase 29): the author's social networks, contact and repository as icon
@@ -176,7 +177,15 @@ export function Footer({ base }: { base: string }) {
         {t('footerCopyright')} |{' '}
         <AppLink href={languagePrivacyPath(language, base)}>
           {t('privacyLink')}
-        </AppLink>
+        </AppLink>{' '}
+        |{' '}
+        <button
+          type="button"
+          className="footer-legal-button"
+          onClick={openConsent}
+        >
+          {t('cookieSettings')}
+        </button>
       </p>
     </footer>
   )

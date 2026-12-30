@@ -25,11 +25,32 @@ const en = {
   privacyLink: 'Privacy and cookies',
   privacyDescription:
     'What MDHoriZon stores in your browser and which third-party services, such as Disqus, Google AdSense and GitHub Pages, may process data.',
-  noticeLabel: 'Cookie and local storage notice',
+  noticeLabel: 'Cookie consent',
   noticeText:
-    'This site uses no tracking or analytics cookies of its own. It only stores in your browser your preferences, your reading progress and the content for offline reading.',
+    'This site keeps in your browser only what it needs to work (your theme, your reading progress and offline content). With your permission it also loads third-party services that may set cookies and process data: Google AdSense advertising and Disqus comments. You can accept all, reject all or choose what you allow.',
   noticeMore: 'More information',
-  noticeOk: 'Got it',
+  noticeAcceptAll: 'Accept all',
+  noticeRejectAll: 'Reject all',
+  noticeConfigure: 'Configure',
+  consentSettingsTitle: 'Cookie settings',
+  consentSettingsIntro:
+    'Choose which third-party services you allow. Necessary storage is always active because the site cannot work without it.',
+  consentNecessaryTitle: 'Necessary storage (always active)',
+  consentNecessaryText:
+    'Theme, reading progress, offline content and this decision.',
+  consentAdsTitle: 'Advertising — Google AdSense',
+  consentAdsText: 'May set cookies to show and measure ads.',
+  consentCommentsTitle: 'Comments — Disqus',
+  consentCommentsText:
+    'May set cookies and share data with its advertising partners.',
+  noticeSave: 'Save preferences',
+  noticeBack: 'Back',
+  noticeCancel: 'Cancel',
+  consentServices: 'Services',
+  cookieSettings: 'Cookie settings',
+  commentsConsent:
+    'Comments use Disqus, a third-party service that may set cookies. They only load if you allow them.',
+  commentsEnable: 'Load comments',
   remainingLeft: '({count} left)',
   searchTitle: 'Search',
   searchPlaceholder: 'Search on PFSLE…',
@@ -109,11 +130,32 @@ const es: Record<TextKey, string> = {
   privacyLink: 'Privacidad y cookies',
   privacyDescription:
     'Qué guarda MDHoriZon en tu navegador y qué servicios de terceros, como Disqus, Google AdSense y GitHub Pages, pueden tratar datos.',
-  noticeLabel: 'Aviso de cookies y almacenamiento local',
+  noticeLabel: 'Consentimiento de cookies',
   noticeText:
-    'Esta web no usa cookies propias de seguimiento ni analítica. Solo guarda en tu navegador tus preferencias, tu progreso de lectura y el contenido para leer sin conexión.',
+    'Esta web solo guarda en tu navegador lo necesario para funcionar (tu tema, tu progreso de lectura y el contenido sin conexión). Con tu permiso carga también servicios de terceros que pueden instalar cookies y tratar datos: publicidad de Google AdSense y comentarios de Disqus. Puedes aceptar todo, rechazar todo o elegir qué permites.',
   noticeMore: 'Más información',
-  noticeOk: 'Entendido',
+  noticeAcceptAll: 'Aceptar todo',
+  noticeRejectAll: 'Rechazar todo',
+  noticeConfigure: 'Configurar',
+  consentSettingsTitle: 'Configurar cookies',
+  consentSettingsIntro:
+    'Elige qué servicios de terceros permites. El almacenamiento necesario está siempre activo porque la web no funciona sin él.',
+  consentNecessaryTitle: 'Almacenamiento necesario (siempre activo)',
+  consentNecessaryText:
+    'Tema, progreso de lectura, contenido sin conexión y esta decisión.',
+  consentAdsTitle: 'Publicidad — Google AdSense',
+  consentAdsText: 'Puede instalar cookies para mostrar y medir anuncios.',
+  consentCommentsTitle: 'Comentarios — Disqus',
+  consentCommentsText:
+    'Puede instalar cookies y compartir datos con sus socios publicitarios.',
+  noticeSave: 'Guardar preferencias',
+  noticeBack: 'Volver',
+  noticeCancel: 'Cancelar',
+  consentServices: 'Servicios',
+  cookieSettings: 'Configurar cookies',
+  commentsConsent:
+    'Los comentarios usan Disqus, un servicio de terceros que puede instalar cookies. Solo se cargan si lo permites.',
+  commentsEnable: 'Cargar comentarios',
   remainingLeft: '(quedan {count})',
   searchTitle: 'Buscar',
   searchPlaceholder: 'Buscar en PFSLE…',

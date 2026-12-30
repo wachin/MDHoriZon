@@ -1,6 +1,6 @@
 # 0029. The first-visit privacy notice
 
-- **Status:** accepted — implemented after Phase 35
+- **Status:** accepted — amended by [ADR 0030](0030-cookie-consent-and-declaration.md): the notice became the cookie consent panel; the history below is kept as written
 - **Date:** 2026-12-29
 - **Context:** the author asked for the first-visit notice of strings-of-heaven to appear on
   MDHoriZon too. That site's `PrivacyNotice` shows a fixed card at the bottom on a first visit and

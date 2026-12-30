@@ -1155,13 +1155,12 @@ mark {
   color: var(--text-secondary);
 }
 
-/* First-visit privacy notice (the same system strings-of-heaven uses): a large informational panel
-   fixed at the bottom of the page, with a title, the explanation, a link to the privacy page and an
-   OK button. It asks for no consent — the site has no tracking cookies of its own — so there is
-   nothing to reject; it informs and can be dismissed for good. The panel has its own background,
-   generous padding and a thick black border (white in dark mode) — the title rule is just as thick —
-   so it stands out from the page in both themes (like ubuntu.com's cookie banner); it is hidden on
-   the privacy page itself (see App.tsx). */
+/* Cookie consent panel. It is a real consent manager (ADR 0030), not only a notice: the visitor
+   can accept all, reject all or configure advertising (Google AdSense) and comments (Disqus) per
+   service, and can reopen it from "Cookie settings" in the footer. The look is the large
+   high-contrast panel the author asked for: title, thick black (white in dark mode) border and
+   title rule, 16 px text and large buttons. Hidden from the prerendered HTML and, on a first visit,
+   from the privacy page (the policy is shown first; the footer button can still open the panel). */
 .privacy-notice {
   position: fixed;
   inset-inline: 0.75rem;
@@ -1172,8 +1171,12 @@ mark {
   flex-direction: column;
   gap: 1rem;
   max-inline-size: 72rem;
+  max-block-size: calc(100vh - 1.5rem);
+  max-block-size: calc(100dvh - 1.5rem);
   margin-inline: auto;
   padding: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: 3px solid var(--notice-border);
   border-radius: 0.75rem;
   background: var(--notice-background);
@@ -1210,17 +1213,27 @@ mark {
   white-space: nowrap;
 }
 
-.privacy-notice-ok {
-  align-self: flex-end;
+.privacy-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.privacy-notice-button {
   flex-shrink: 0;
-  padding: 0.65rem 1.5rem;
-  border: 1px solid var(--link-color);
+  padding: 0.65rem 1.25rem;
   border-radius: 0.5rem;
-  background: var(--link-color);
-  color: var(--background);
   font: inherit;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
+}
+
+.privacy-notice-ok {
+  border: 1px solid var(--link-color);
+  background: var(--link-color);
+  color: var(--background);
 }
 
 .privacy-notice-ok:hover,
@@ -1228,6 +1241,91 @@ mark {
   border-color: var(--text-primary);
   background: var(--text-primary);
   color: var(--background);
+}
+
+/* The refusal is a real button next to the acceptance, same size and weight: no dark pattern. */
+.privacy-notice-secondary {
+  border: 1px solid var(--link-color);
+  background: var(--notice-background);
+  color: var(--link-color);
+}
+
+.privacy-notice-secondary:hover,
+.privacy-notice-secondary:focus-visible {
+  border-color: var(--text-primary);
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.privacy-notice-config {
+  padding: 0.65rem 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--link-color);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.privacy-notice-config:hover,
+.privacy-notice-config:focus-visible {
+  color: var(--text-primary);
+}
+
+/* The per-service switches of the settings view. */
+.consent-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.consent-options-legend {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.consent-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  cursor: pointer;
+}
+
+.consent-option-fixed {
+  cursor: default;
+}
+
+.consent-option input {
+  flex-shrink: 0;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--link-color);
+}
+
+.consent-option-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.consent-option-description {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
 @media (min-width: 40rem) {
@@ -1248,7 +1346,80 @@ mark {
     gap: 2rem;
   }
 
-  .privacy-notice-ok {
-    align-self: center;
+  .privacy-notice-body > .privacy-notice-text {
+    flex: 1 1 auto;
   }
+
+  .privacy-notice-actions {
+    flex-shrink: 0;
+    justify-content: flex-end;
+  }
+
+  .privacy-notice-settings {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .privacy-notice-settings .privacy-notice-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* "Cookie settings" in the footer: a button that looks like the privacy link next to it. */
+.footer-legal a,
+.footer-legal-button {
+  color: var(--link-color);
+}
+
+.footer-legal-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+/* Disqus is only loaded after the visitor allows comments; until then the article explains it. */
+.comments-consent p {
+  margin: 0 0 0.75rem;
+  color: var(--text-secondary);
+}
+
+.comments-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.comments-consent-button {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--link-color);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--link-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comments-consent-button:hover,
+.comments-consent-button:focus-visible {
+  border-color: var(--text-primary);
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.comments-consent-link {
+  padding: 0.45rem 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--link-color);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
 }

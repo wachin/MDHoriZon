@@ -141,9 +141,11 @@ have to be touched, and nothing outside `content/` is needed to write a new tuto
 - Light and dark themes, a reading-progress bar, a table of contents and a heading navigator.
 - Every page **prerendered to HTML** with its own title, description, canonical, Open Graph and
   `hreflang`; `sitemap.xml`, `robots.txt` and a 404 page that boots the app.
-- An installable **PWA** (offline reading), a footer, a privacy and cookies page with a first-visit
-  notice, an optional author byline and history block.
-- Optional **Disqus comments** and an optional **Google AdSense** slot (both off unless configured).
+- An installable **PWA** (offline reading), a footer, a privacy and cookies page with the full cookie
+  declaration and a cookie consent panel (accept all / reject all / configure; AdSense and Disqus load
+  only after consent), an optional author byline and history block.
+- Optional **Disqus comments** and an optional **Google AdSense** slot (both off unless configured and
+  both behind the consent panel).
 - Deployment to **GitHub Pages** through GitHub Actions.
 
 ### Publishing a new entry: step-by-step guide
@@ -212,17 +214,17 @@ two folders.)
 
 These parts belong to the original author — replace them before publishing:
 
-| Part                                                 | Where                                                                                                                                                                                      |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Site name in the header                              | [`src/components/SiteTitle.tsx`](src/components/SiteTitle.tsx)                                                                                                                             |
-| Name in page titles, `og:site_name` and the PWA      | [`src/seo/head.ts`](src/seo/head.ts) (`SITE_NAME`), [`src/pwa/manifest.ts`](src/pwa/manifest.ts) (`APP_NAME`), [`index.html`](index.html)                                                  |
-| Footer links, email, copyright line and privacy link | [`src/components/Footer.tsx`](src/components/Footer.tsx), [`src/i18n/texts.ts`](src/i18n/texts.ts)                                                                                         |
-| Privacy and cookies text                             | [`src/privacy/privacy.es.md`](src/privacy/privacy.es.md), [`src/privacy/privacy.en.md`](src/privacy/privacy.en.md)                                                                         |
-| History block shown under every article              | it only appears when the two articles named in [`src/core/content/history.ts`](src/core/content/history.ts) exist; delete them with the sample content, or write your own at those two ids |
-| Default cover, favicon and PWA icons                 | [`public/images/default-cover.webp`](public/images/default-cover.webp), [`public/favicon.svg`](public/favicon.svg), [`public/icons/`](public/icons/)                                       |
-| AdSense verification and publisher                   | the `google-adsense-account` meta and the `adsbygoogle.js` script in [`index.html`](index.html); delete [`public/google28242c9a5701a052.html`](public/google28242c9a5701a052.html)         |
-| Colours                                              | [`src/styles/theme.css`](src/styles/theme.css)                                                                                                                                             |
-| Optional services                                    | repository variables `VITE_ADSENSE_SLOT` and `VITE_DISQUS_SHORTNAME` (leave both unset for no ads and no comments)                                                                         |
+| Part                                                                  | Where                                                                                                                                                                                                |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site name in the header                                               | [`src/components/SiteTitle.tsx`](src/components/SiteTitle.tsx)                                                                                                                                       |
+| Name in page titles, `og:site_name` and the PWA                       | [`src/seo/head.ts`](src/seo/head.ts) (`SITE_NAME`), [`src/pwa/manifest.ts`](src/pwa/manifest.ts) (`APP_NAME`), [`index.html`](index.html)                                                            |
+| Footer links, email, copyright line, privacy link and cookie settings | [`src/components/Footer.tsx`](src/components/Footer.tsx), [`src/i18n/texts.ts`](src/i18n/texts.ts)                                                                                                   |
+| Privacy and cookies text (with the cookie declaration)                | [`src/privacy/privacy.es.md`](src/privacy/privacy.es.md), [`src/privacy/privacy.en.md`](src/privacy/privacy.en.md)                                                                                   |
+| History block shown under every article                               | it only appears when the two articles named in [`src/core/content/history.ts`](src/core/content/history.ts) exist; delete them with the sample content, or write your own at those two ids           |
+| Default cover, favicon and PWA icons                                  | [`public/images/default-cover.webp`](public/images/default-cover.webp), [`public/favicon.svg`](public/favicon.svg), [`public/icons/`](public/icons/)                                                 |
+| AdSense verification and publisher                                    | the `google-adsense-account` meta and the early conditional `adsbygoogle.js` loader in [`index.html`](index.html); delete [`public/google28242c9a5701a052.html`](public/google28242c9a5701a052.html) |
+| Colours                                                               | [`src/styles/theme.css`](src/styles/theme.css)                                                                                                                                                       |
+| Optional services                                                     | repository variables `VITE_ADSENSE_SLOT` and `VITE_DISQUS_SHORTNAME` (leave both unset for no ads and no comments; both load only after consent)                                                     |
 
 More details about each of those files are in
 [Where to edit the site's own text and links](#where-to-edit-the-site-own-text-and-links). If the two
@@ -365,11 +367,11 @@ VITE_BASE=/my-tutorials/ npm run build && npm run preview
 
 Optional repository variables (**Settings → Secrets and variables → Actions → Variables**):
 
-| Variable                | Effect                                                                                                                                                                       |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_ADSENSE_SLOT`     | Shows the AdSense unit in the home sidebar with that slot id. Leave it unset for no ads — and remove the AdSense lines in `index.html`, which belong to the original author. |
-| `VITE_DISQUS_SHORTNAME` | Loads Disqus comments under the articles for that forum shortname. Leave it unset for no comments.                                                                           |
-| `VITE_SITE_ORIGIN`      | Normally supplied by the workflow from GitHub Pages. Set it only for a local build or a special domain, for example `https://your-domain.example`.                           |
+| Variable                | Effect                                                                                                                                                                                                                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_ADSENSE_SLOT`     | Shows the AdSense unit in the home sidebar with that slot id, and only after the visitor allows advertising. Leave it unset for no ads — and if you do not use AdSense at all, remove the meta and early loader in `index.html`, `AdSenseScript`/`AdSlot` and the advertising category. |
+| `VITE_DISQUS_SHORTNAME` | Loads Disqus comments under the articles for that forum shortname, and only after the visitor allows comments. Leave it unset for no comments (and remove the comments category if unused).                                                                                             |
+| `VITE_SITE_ORIGIN`      | Normally supplied by the workflow from GitHub Pages. Set it only for a local build or a special domain, for example `https://your-domain.example`.                                                                                                                                      |
 
 Continuous integration: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `format:check`,
 `lint`, `typecheck`, the tests and the build on every push.
@@ -481,9 +483,11 @@ My data (this list is the source of truth for the changes):
   text in Spanish and in English (and I will put the images in their images/ folders):
     Spanish: <TEXT OR "see the attached file">
     English: <TEXT OR "see the attached file">
-- Do I use Google AdSense? <no / yes, slot id: ...>. If no, remove the AdSense meta tag, the
-  adsbygoogle script from index.html and public/google28242c9a5701a052.html.
-- Do I use Disqus comments? <no / yes, shortname: ...>
+- Do I use Google AdSense? <no / yes, slot id: ...>. If no, remove the AdSense meta tag, the early
+  adsbygoogle loader from index.html, the AdSense components and the advertising category (panel,
+  texts and cookie tables), and public/google28242c9a5701a052.html.
+- Do I use Disqus comments? <no / yes, shortname: ...>. If no, remove the comments category and its
+  rows too.
 - Other branding I want: <default cover, favicon/icons, colours, anything else; or NONE>
 
 Tasks:
@@ -505,21 +509,32 @@ Tasks:
 2. Make the site mine, following the README section "Where to edit the site's own text and links":
    - set the header name and initials in src/components/SiteTitle.tsx;
    - set SITE_NAME in src/seo/head.ts, APP_NAME and the manifest description in src/pwa/manifest.ts,
-     and the <title> and AdSense-independent metadata in index.html, to my site and name;
-   - update the footer links, the email, the copyright line and the privacy link text in
-     src/components/Footer.tsx and src/i18n/texts.ts (the English and Spanish entries);
-   - adapt the first-visit privacy notice text in src/i18n/texts.ts (keys noticeLabel, noticeText,
-     noticeMore, noticeOk) and in src/components/PrivacyNotice.tsx if your site stores different data;
+     and the <title> and metadata in index.html, to my site and name (leave the AdSense loader alone
+     unless you answered no above);
+   - update the footer links, the email, the copyright line, the privacy link text and the
+     "cookie settings" text in src/components/Footer.tsx and src/i18n/texts.ts (the English and
+     Spanish entries);
+   - adapt the cookie consent panel and its explanation in src/i18n/texts.ts (keys noticeLabel,
+     noticeText, noticeAcceptAll, noticeRejectAll, noticeConfigure, noticeSave, noticeBack,
+     noticeCancel, consentSettingsTitle, consentSettingsIntro, consentNecessaryTitle,
+     consentNecessaryText, consentAdsTitle, consentAdsText, consentCommentsTitle,
+     consentCommentsText, consentServices, cookieSettings, commentsConsent, commentsEnable) and in
+     src/components/PrivacyNotice.tsx if your site stores different data or offers different
+     services; keep the consent store in src/core/consent/consent.ts (key mdhorizon:consent,
+     six-month window) and the early AdSense loader in index.html in sync;
    - rewrite the privacy and cookies page in src/privacy/privacy.es.md and
-     src/privacy/privacy.en.md so it describes this site: mention only the third parties that are
-     really used (read the code: Disqus, Google AdSense, the YouTube facade, GitHub Pages, the
-     browser localStorage keys) and use my contact email; keep both languages in step;
+     src/privacy/privacy.en.md so it describes this site: the cookie declaration must match what the
+     site really uses (read the code and measure the live site: own localStorage keys, service-worker
+     caches, Google AdSense cookies, Disqus and its partners, the YouTube facade, GitHub Pages) and
+     use my contact email; mention only the third parties that are really used, update the tables if
+     you add or remove a service, and keep both languages in step;
    - handle the history block according to my answer: if "no", delete the two history articles from
      content/ and make sure nothing else refers to them; if "yes", replace their text and images with
      mine at the ids in src/core/content/history.ts, keeping the <!-- leer-mas --> marker in both
      languages;
-   - remove author-specific files that I do not use (the AdSense meta/script/verification file, the
-     old history, the old default cover or icons if I gave you my own), keep LICENSE (GPL-3.0), and
+   - remove author-specific files that I do not use (the AdSense meta/loader/verification file if
+     unused, the old history, the old default cover or icons if I gave you my own), keep LICENSE
+     (GPL-3.0), and
      leave the engine behaviour, routes, language logic and security layer untouched.
 
 3. Update the tests that hard-code the original author's content (article paths in the App tests, the
@@ -530,8 +545,9 @@ Tasks:
 
 4. Run and fix until all of these pass: npm run format:check, npm run lint, npm run typecheck,
    npm test and npm run build. Then serve the build with npm run preview and check the home page
-   (/es/ and /en/), one article, a tag list, the privacy page and a phone-sized viewport; fix what
-   looks broken.
+   (/es/ and /en/), one article, a tag list, the privacy page, the consent panel (first visit,
+   reject, configure, accept, reopen from the footer) and a phone-sized viewport; confirm that no
+   third-party request is made before a choice; fix what looks broken.
 
 5. Do not commit secrets. You may commit locally on a branch, but do not push and do not change the
    repository settings. At the end tell me:
@@ -539,7 +555,9 @@ Tasks:
    - what I still have to do by hand on GitHub: Settings → Pages → Build and deployment → Source:
      GitHub Actions; any optional repository variable (VITE_ADSENSE_SLOT, VITE_DISQUS_SHORTNAME,
      VITE_SITE_ORIGIN) — the base path and the site origin are taken from GitHub Pages
-     automatically;
+     automatically; if you keep AdSense, check AdSense → Privacy & messaging that the EEA/UK consent
+     message (Google's certified CMP) is configured, because the site only loads AdSense after the
+     visitor accepts advertising and its own panel is not Google's CMP;
    - every content problem you found but did not fix (missing translations, broken images, drafts),
      with the file and what I should write.
 ```
@@ -577,19 +595,21 @@ produce large unrelated diffs that obscure real changes.
 Some parts of the site are not articles under `content/`: the privacy page, the footer's social links and the
 footer's copyright line. This is where each one lives, for editing by hand:
 
-| What                                                  | Where                                                                                                                                                                       | Notes                                                                                                                                                          |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| History of the page (Spanish)                         | [`content/ES/Varios/20190801-Historia-de-esta-pagina/Historia-de-esta-pagina.md`](content/ES/Varios/20190801-Historia-de-esta-pagina/Historia-de-esta-pagina.md)            | Markdown; its images are in `images/` beside it. Also an article at `/es/varios/20190801-historia-de-esta-pagina/historia-de-esta-pagina/`.                    |
-| History of the page (English)                         | [`content/EN/Miscellaneous/20190801-History-of-this-page/History-of-this-page.md`](content/EN/Miscellaneous/20190801-History-of-this-page/History-of-this-page.md)          | Markdown; its images are in `images/` beside it. Keep both languages in step; `alternate` links them.                                                          |
-| Privacy and cookies page (Spanish)                    | [`src/privacy/privacy.es.md`](src/privacy/privacy.es.md)                                                                                                                    | Markdown; published at `/es/privacy/`.                                                                                                                         |
-| Privacy and cookies page (English)                    | [`src/privacy/privacy.en.md`](src/privacy/privacy.en.md)                                                                                                                    | Markdown; published at `/en/privacy/`.                                                                                                                         |
-| The page that renders them                            | [`src/components/PrivacyPage.tsx`](src/components/PrivacyPage.tsx)                                                                                                          | A fixed page, not an article: no comments, no history block, not in the index, tags or search. `/privacy/` is the Spanish alias (canonical to `/es/privacy/`). |
-| First-visit privacy notice                            | [`src/components/PrivacyNotice.tsx`](src/components/PrivacyNotice.tsx), [`src/i18n/texts.ts`](src/i18n/texts.ts) keys `noticeLabel`, `noticeText`, `noticeMore`, `noticeOk` | Shown on a first visit on every page except the privacy page; «Entendido»/«Got it» stores `mdhorizon:notice-accepted` so it is not shown again.                |
-| Footer links: X, Facebook, Instagram, YouTube, GitHub | [`src/components/Footer.tsx`](src/components/Footer.tsx), the `OUTSIDE` list                                                                                                | Each entry has a `label` (the name shown on hover and read by screen readers) and an `href` (the address).                                                     |
-| Contact email                                         | [`src/components/Footer.tsx`](src/components/Footer.tsx), the `EMAIL` constant                                                                                              | It feeds the footer's `mailto:` link and its label. The privacy page also names the address in its own Markdown.                                               |
-| The "site" icon (globe)                               | [`src/components/Footer.tsx`](src/components/Footer.tsx)                                                                                                                    | It always links to the active language's home (`/es/` or `/en/`); there is no address to edit.                                                                 |
-| Footer copyright line                                 | [`src/i18n/texts.ts`](src/i18n/texts.ts), key `footerCopyright`                                                                                                             | There is an English entry and a Spanish entry; change both.                                                                                                    |
-| "Privacy and cookies" link text                       | [`src/i18n/texts.ts`](src/i18n/texts.ts), key `privacyLink`                                                                                                                 | Also in both dictionaries.                                                                                                                                     |
+| What                                                  | Where                                                                                                                                                                                                                                          | Notes                                                                                                                                                                                                                                                                                                                  |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| History of the page (Spanish)                         | [`content/ES/Varios/20190801-Historia-de-esta-pagina/Historia-de-esta-pagina.md`](content/ES/Varios/20190801-Historia-de-esta-pagina/Historia-de-esta-pagina.md)                                                                               | Markdown; its images are in `images/` beside it. Also an article at `/es/varios/20190801-historia-de-esta-pagina/historia-de-esta-pagina/`.                                                                                                                                                                            |
+| History of the page (English)                         | [`content/EN/Miscellaneous/20190801-History-of-this-page/History-of-this-page.md`](content/EN/Miscellaneous/20190801-History-of-this-page/History-of-this-page.md)                                                                             | Markdown; its images are in `images/` beside it. Keep both languages in step; `alternate` links them.                                                                                                                                                                                                                  |
+| Privacy and cookies page (Spanish)                    | [`src/privacy/privacy.es.md`](src/privacy/privacy.es.md)                                                                                                                                                                                       | Markdown, including the cookie declaration; published at `/es/privacy/`.                                                                                                                                                                                                                                               |
+| Privacy and cookies page (English)                    | [`src/privacy/privacy.en.md`](src/privacy/privacy.en.md)                                                                                                                                                                                       | Markdown, including the cookie declaration; published at `/en/privacy/`.                                                                                                                                                                                                                                               |
+| The page that renders them                            | [`src/components/PrivacyPage.tsx`](src/components/PrivacyPage.tsx)                                                                                                                                                                             | A fixed page, not an article: no comments, no history block, not in the index, tags or search. `/privacy/` is the Spanish alias (canonical to `/es/privacy/`).                                                                                                                                                         |
+| Cookie consent panel                                  | [`src/components/PrivacyNotice.tsx`](src/components/PrivacyNotice.tsx), [`src/core/consent/consent.ts`](src/core/consent/consent.ts), [`src/i18n/texts.ts`](src/i18n/texts.ts) keys `notice*`, `consent*`, `cookieSettings`                    | First visit and again after six months or a `CONSENT_VERSION` change: Accept all / Reject all / Configure; `mdhorizon:consent` stores the choices and date. «Configurar cookies»/«Cookie settings» in the footer reopens it in settings; the panel is hidden from prerender and, automatically, from the privacy page. |
+| Consent-gated third parties                           | [`src/components/AdSenseScript.tsx`](src/components/AdSenseScript.tsx), [`src/components/AdSlot.tsx`](src/components/AdSlot.tsx), [`src/components/Comments.tsx`](src/components/Comments.tsx), the early loader in [`index.html`](index.html) | No third-party script is requested before consent. Keep the early loader's key, version and six-month window in sync with [`src/core/consent/consent.ts`](src/core/consent/consent.ts).                                                                                                                                |
+| Footer links: X, Facebook, Instagram, YouTube, GitHub | [`src/components/Footer.tsx`](src/components/Footer.tsx), the `OUTSIDE` list                                                                                                                                                                   | Each entry has a `label` (the name shown on hover and read by screen readers) and an `href` (the address).                                                                                                                                                                                                             |
+| Contact email                                         | [`src/components/Footer.tsx`](src/components/Footer.tsx), the `EMAIL` constant                                                                                                                                                                 | It feeds the footer's `mailto:` link and its label. The privacy page also names the address in its own Markdown.                                                                                                                                                                                                       |
+| The "site" icon (globe)                               | [`src/components/Footer.tsx`](src/components/Footer.tsx)                                                                                                                                                                                       | It always links to the active language's home (`/es/` or `/en/`); there is no address to edit.                                                                                                                                                                                                                         |
+| Footer copyright line                                 | [`src/i18n/texts.ts`](src/i18n/texts.ts), key `footerCopyright`                                                                                                                                                                                | There is an English entry and a Spanish entry; change both.                                                                                                                                                                                                                                                            |
+| "Privacy and cookies" link text                       | [`src/i18n/texts.ts`](src/i18n/texts.ts), key `privacyLink`                                                                                                                                                                                    | Also in both dictionaries.                                                                                                                                                                                                                                                                                             |
+| "Cookie settings" link text                           | [`src/i18n/texts.ts`](src/i18n/texts.ts), key `cookieSettings`                                                                                                                                                                                 | The footer button that reopens the consent panel; also in both dictionaries.                                                                                                                                                                                                                                           |
 
 The **history of the page** that appears under every article is those two Markdown files (Spanish and
 English): the excerpt shown by default goes from the top down to the line `<!-- leer-mas -->`; everything below
@@ -599,7 +619,9 @@ renders them is [`src/components/HistoryBlock.tsx`](src/components/HistoryBlock.
 on its own page.
 
 After changing any of these, run `npm run build` (or `npm run dev` / `npm run preview`) to see the result, and
-`npm test` — the privacy page, the history block and the footer are covered by tests.
+`npm test` — the privacy page, the consent panel and its store, the ad slot, comments, the history block and the
+footer are covered by tests. If you add or remove a third-party service, update the consent panel texts and the
+cookie declaration tables together, and check that no script loads before consent.
 
 ---
 
@@ -653,8 +675,10 @@ The last point matters, and it is stronger than "deferred": the editor is **out 
   Open Graph, `hreflang`); `sitemap.xml`, `robots.txt`, a `404.html` that boots the app; GitHub Pages
   deployment with the base path and origin reported by Pages.
 - **PWA**: installable web manifest and a service worker that precaches the shell for offline reading.
-- **Fixed pages and footer**: privacy and cookies in both languages, a footer with icon links and a
-  copyright line, a history block that can be removed with its two articles.
+- **Fixed pages and footer**: privacy and cookies in both languages with the full cookie declaration,
+  a consent panel (accept all / reject all / configure; AdSense and Disqus only load after consent,
+  remembered for six months and reopened from the footer), a footer with icon links and a copyright
+  line, a history block that can be removed with its two articles.
 - **Tests and CI**: Vitest over the rendering core, security, content model, routes, accessibility,
   PWA and the site's features; GitHub Actions runs format, lint, types, tests and build on every push.
 - **Golden Test Document** and its fixtures remain the rendering contract.
@@ -847,13 +871,14 @@ MDHoriZon/
 │   ├── assets/                      # relative-URL resolution for document assets
 │   ├── components/                  # MarkdownRenderer, ArticleView, HeaderSearch, Footer, PrivacyPage, ...
 │   ├── core/
+│   │   ├── consent/                 # cookie consent store (mdhorizon:consent, six-month window)
 │   │   ├── content/                 # content model: article, frontmatter, manifest, search, URLs, history
 │   │   ├── markdown/                # unified/remark/rehype pipeline and the sanitizer
 │   │   ├── mermaid/                 # the Mermaid boundary
 │   │   ├── navigation/              # reading state, headings, heading navigator data
 │   │   └── theme/                   # theme preference
 │   ├── i18n/                        # es/en dictionary, language helpers, dates
-│   ├── privacy/                     # privacy page Markdown (privacy.es.md, privacy.en.md)
+│   ├── privacy/                     # privacy page Markdown with the cookie declaration (ES + EN)
 │   ├── pwa/                         # web manifest, service worker, registration
 │   ├── seo/                         # page head, sitemap, robots
 │   ├── styles/                      # theme.css (the only file that names colours), markdown.css

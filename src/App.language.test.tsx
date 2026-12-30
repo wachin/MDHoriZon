@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 import { resetReadingState } from './core/navigation/reading-state'
+import { resetConsentState } from './core/consent/consent'
 import { loadBundledContent } from './core/content/bundled'
 import { normalizeForSearch } from './core/content/search'
 
@@ -28,6 +29,7 @@ beforeEach(() => {
   window.history.replaceState(null, '', '/')
   localStorage.clear()
   resetReadingState()
+  resetConsentState()
 })
 
 describe('the language-separated site', { timeout: 30_000 }, () => {

@@ -1,7 +1,17 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { currentConsentState, resetConsentState } from '../core/consent/consent'
 import { LanguageProvider } from '../i18n/provider'
 import { Footer } from './Footer'
+
+beforeEach(() => {
+  localStorage.clear()
+  resetConsentState()
+})
+
+afterEach(() => {
+  resetConsentState()
+})
 
 describe('the footer', () => {
   it('links each social network and the repository as icons, in a new tab', () => {
@@ -76,5 +86,17 @@ describe('the footer', () => {
         .getByRole('link', { name: 'Privacy and cookies' })
         .getAttribute('href'),
     ).toBe('/MDHoriZon/en/privacy/')
+  })
+
+  it('offers "Cookie settings" next to the privacy link and opens the consent panel', () => {
+    render(<Footer base="/MDHoriZon/" />)
+
+    const button = screen.getByRole('button', { name: 'Cookie settings' })
+
+    expect(document.querySelector('.footer-legal')?.contains(button)).toBe(true)
+
+    fireEvent.click(button)
+
+    expect(currentConsentState().panel).toBe('choice')
   })
 })

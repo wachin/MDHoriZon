@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { resetReadingState } from './core/navigation/reading-state'
+import { resetConsentState } from './core/consent/consent'
 
 /**
  * Mermaid is mocked here for the same reason as in the golden document test: `mermaid.render` needs
@@ -26,6 +27,7 @@ beforeEach(() => {
   window.history.replaceState(null, '', '/')
   localStorage.clear()
   resetReadingState()
+  resetConsentState()
 })
 
 afterEach(() => {
@@ -151,13 +153,11 @@ describe('App', { timeout: 30_000 }, () => {
     expect(main.contains(header)).toBe(false)
   })
 
-  it('shows the first-visit privacy notice on the site, but not on the privacy page', () => {
+  it('asks for cookie consent on the site, but leaves the privacy page readable', () => {
     render(<App />)
 
     expect(
-      screen.getByRole('region', {
-        name: 'Aviso de cookies y almacenamiento local',
-      }),
+      screen.getByRole('region', { name: 'Consentimiento de cookies' }),
     ).toBeDefined()
 
     go('/es/privacy/')
@@ -166,43 +166,37 @@ describe('App', { timeout: 30_000 }, () => {
       screen.getByRole('heading', { level: 1, name: /Privacidad y cookies/ }),
     ).toBeDefined()
     expect(
-      screen.queryByRole('region', {
-        name: 'Aviso de cookies y almacenamiento local',
-      }),
+      screen.queryByRole('region', { name: 'Consentimiento de cookies' }),
     ).toBeNull()
+
+    // The footer opens the panel on the privacy page too, so consent can be changed there.
+    fireEvent.click(screen.getByRole('button', { name: 'Configurar cookies' }))
+    expect(
+      screen.getByRole('region', { name: 'Consentimiento de cookies' }),
+    ).toBeDefined()
   })
 
-  it('shows the notice in English on the English site and remembers the dismissal', () => {
+  it('offers the choice in English, accepts a rejection and remembers it', () => {
     window.history.replaceState(null, '', '/en/')
     render(<App />)
 
-    expect(
-      screen.getByRole('region', {
-        name: 'Cookie and local storage notice',
-      }),
-    ).toBeDefined()
+    expect(screen.getByRole('region', { name: 'Cookie consent' })).toBeDefined()
     expect(
       screen
         .getByRole('link', { name: 'More information' })
         .getAttribute('href'),
     ).toBe('/en/privacy/')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Got it' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reject all' }))
 
+    expect(screen.queryByRole('region', { name: 'Cookie consent' })).toBeNull()
     expect(
-      screen.queryByRole('region', {
-        name: 'Cookie and local storage notice',
-      }),
-    ).toBeNull()
-    expect(window.localStorage.getItem('mdhorizon:notice-accepted')).toBe('1')
+      JSON.parse(window.localStorage.getItem('mdhorizon:consent') ?? 'null'),
+    ).toMatchObject({ ads: false, comments: false })
 
-    // A later visit in the same browser does not show it again.
+    // A later visit in the same browser is not asked again.
     cleanup()
     render(<App />)
-    expect(
-      screen.queryByRole('region', {
-        name: 'Cookie and local storage notice',
-      }),
-    ).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Cookie consent' })).toBeNull()
   })
 })
