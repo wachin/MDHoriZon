@@ -176,6 +176,37 @@ describe('App', { timeout: 30_000 }, () => {
     ).toBeDefined()
   })
 
+  it('opens the privacy policy at the top when its link is followed from the notice', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    render(<App />)
+
+    // First visit: the notice is open; follow its "More information" link.
+    scrollTo.mockClear()
+    fireEvent.click(screen.getByRole('link', { name: 'Más información' }))
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Privacidad y cookies/ }),
+    ).toBeDefined()
+    expect(scrollTo).toHaveBeenCalledWith({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    })
+    scrollTo.mockRestore()
+  })
+
+  it('leaves the reading position to the article, without a jump to the top', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    render(<App />)
+
+    scrollTo.mockClear()
+    fireEvent.click(document.querySelector('.index-more')!)
+
+    expect(screen.getByRole('heading', { level: 1 })).toBeDefined()
+    expect(scrollTo).not.toHaveBeenCalled()
+    scrollTo.mockRestore()
+  })
+
   it('offers the choice in English, accepts a rejection and remembers it', () => {
     window.history.replaceState(null, '', '/en/')
     render(<App />)

@@ -31,3 +31,13 @@ into directly, with a panel dropping down below it instead of a separate page ta
 - The query gained the `tag:<name>` operator (`searchArticles`), accent- and case-insensitive like the
   rest; `tag:debian gimp` combines it with words.
 - Escape and a click outside close the panel; the layout uses only theme variables.
+
+## Update — scroll position handling (29 December 2026)
+
+- **A page that opens starts at its top** (`scrollToTop` in `src/core/navigation/scroll.ts`, called from
+  `App` on every pathname change whose route is not an article) — instant, never animated. Following
+  "More information" in the cookie notice from the bottom of a phone screen now shows the privacy
+  policy from its beginning.
+- **An article is the exception**: `ArticleView` restores the saved reading position of that article
+  (and opens at the top when there is none), so the general scroll never fights the reader's own one.
+  Only the pathname is watched, so typing `?q=` in the header search does not move the page.

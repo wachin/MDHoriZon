@@ -77,9 +77,8 @@ export function ArticleView({
     setHeadings(readHeadings(element.current))
     rememberRead(article.id)
 
-    // Where the reader stopped last time, in this browser only.
-    const saved = positionOf(article.id)
-    if (saved > 0) document.documentElement.scrollTop = saved
+    // Where the reader stopped last time, in this browser only; a new read starts at the top.
+    document.documentElement.scrollTop = positionOf(article.id)
   }, [article.id, bodyVersion])
 
   // Remember the position while reading; the scroll is passive and the write is throttled to a timer.

@@ -13,6 +13,7 @@ import { PrivacyPage } from './components/PrivacyPage'
 import { ReadingProgress } from './components/ReadingProgress'
 import { ThemeSwitcher } from './components/ThemeSwitcher'
 import { usePathname } from './components/router'
+import { scrollToTop } from './core/navigation/scroll'
 import { SearchView } from './components/SearchView'
 import type { Article } from './core/content/article'
 import { loadBundledContent } from './core/content/bundled'
@@ -96,6 +97,15 @@ function App({ initialPathname }: { initialPathname?: string } = {}) {
               : notFoundHead(origins, language),
     )
   }, [pathname, route, language, alternate])
+
+  // A page opens at its top (Phase 7 — Navigation, "Scroll position handling"): the cookie notice's
+  // "More information" link must show the privacy policy from its beginning even when the reader was
+  // at the bottom of an article. Articles are the exception: ArticleView restores the reader's saved
+  // position for that article — and the top when there is none — so this effect leaves them alone.
+  useEffect(() => {
+    if (route.kind === 'article') return
+    scrollToTop()
+  }, [pathname, route.kind])
 
   return (
     <LanguageProvider language={language}>
