@@ -85,8 +85,12 @@ We use no analytics tools of our own, no own advertising, no own tracking across
 - For advertising and comments, use the links above ([Google Ad Settings](https://adssettings.google.com), [Disqus privacy](https://disqus.com/privacy-policy/)) to manage those providers' data.
 - For cookies on their own domains (for example `.doubleclick.net` or `.disqus.com`), use your browser's cookie controls or the providers' tools; this site cannot read or delete them.
 
+## Your rights
+
+You can ask for access to, rectification of, erasure of, restriction of, objection to or portability of your data, and withdraw your consent at any time, by writing to [linuxfrontier@proton.me](mailto:linuxfrontier@proton.me). You can also complain to the data-protection authority of your country. Withdrawing consent does not affect processing that happened before; some data (for example the site's own storage or cookies already installed by third parties) is only in your browser and can be deleted there.
+
 ## Contact
 
-Questions or data requests: [linuxfrontier@proton.me](mailto:linuxfrontier@proton.me). The source code is on [GitHub](https://github.com/wachin/MDHoriZon), under the GPL-3.0 licence.
+Data controller and contact: Washington Indacochea Delgado — [linuxfrontier@proton.me](mailto:linuxfrontier@proton.me). The source code is on [GitHub](https://github.com/wachin/MDHoriZon), under the GPL-3.0 licence.
 
 _Last updated: 29 December 2026._

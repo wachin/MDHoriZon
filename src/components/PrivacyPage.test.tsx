@@ -32,11 +32,15 @@ describe('the privacy page', () => {
     // The old notice flag was replaced by the consent record.
     expect(text).not.toContain('mdhorizon:notice-accepted')
 
-    expect(
-      screen
-        .getByRole('link', { name: 'linuxfrontier@proton.me' })
-        .getAttribute('href'),
-    ).toBe('mailto:linuxfrontier@proton.me')
+    // The policy names the controller and links the contact address in the rights and contact sections.
+    const mails = screen.getAllByRole('link', {
+      name: 'linuxfrontier@proton.me',
+    })
+
+    expect(mails.length).toBeGreaterThanOrEqual(2)
+    for (const mail of mails) {
+      expect(mail.getAttribute('href')).toBe('mailto:linuxfrontier@proton.me')
+    }
   })
 
   it('renders the Spanish policy', () => {

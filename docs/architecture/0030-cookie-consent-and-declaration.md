@@ -81,5 +81,14 @@
   the privacy page opens with no panel, contains the tables, and the footer button opens settings;
   English and dark mode; at 390×600 the settings view scrolls inside the panel and its last button
   is reachable; no console errors or warnings.
-- `npm run format:check`, `lint`, `typecheck`, `test` and `build` (996 pages) pass; the published
-  site is verified after deploy (see the commit that introduced this ADR).
+- `npm run format:check`, `lint`, `typecheck`, `test` (65 files, 602 tests) and `build` (996
+  pages) pass.
+- Published site (fresh profile at 1360×628, 29 December 2026): the first visit and a rejected visit
+  make **no** third-party request and set **no** cookie (`__tcfapi` and `googlefc` are absent and no
+  AdSense/Disqus script exists); accepting all reloads the page, loads AdSense and, on the HTTPS
+  site, Google's own Funding Choices CMP (`__tcfapi` and `googlefc` present,
+  `fundingchoicesmessages.google.com` requested); an article then loads Disqus; withdrawing
+  comments reloads, stops Disqus and shows the placeholder while Google stays; the privacy page
+  opens with no panel, contains the declaration (own storage, Google, Disqus and its partners), and
+  the footer's "Configurar cookies" opens settings; English, dark mode and 390×844 render; no
+  console errors or warnings. The policy also names the data controller and the visitor's rights.
