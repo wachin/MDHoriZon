@@ -782,15 +782,26 @@ body {
   color: var(--text-secondary);
   font-size: 0.75rem;
 }
-/* How many times the searched words appear in the entry; the same badge in the header's results. */
-.search-result-count,
-.header-search-result-count {
-  display: inline-block;
-  padding: 0.05rem 0.45rem;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--link-color);
+/* The per-word breakdown of a result: `palabra (n)  tag (n)`, one line per searched word. Shared by
+   the full search screen and the header dropdown (SearchWordCounts). */
+.search-word-counts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  margin-block-start: 0.1rem;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.search-word-count {
+  white-space: normal;
+}
+.search-word-count-word {
+  color: var(--text-primary);
   font-weight: 600;
+}
+.search-word-count-tags {
+  margin-inline-start: 0.6rem;
   white-space: nowrap;
 }
 .search-result-link:hover .search-result-title {

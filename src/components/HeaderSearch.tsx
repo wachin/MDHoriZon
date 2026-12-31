@@ -6,6 +6,7 @@ import { searchArticles } from '../core/content/search'
 import type { ContentRoutes } from '../core/content/urls'
 import { articleHref } from '../core/content/urls'
 import { AppLink } from './AppLink'
+import { SearchWordCounts } from './SearchWordCounts'
 import { navigate } from './router'
 import { useLanguage, useText } from '../i18n/context'
 import { formatDate } from '../i18n/date'
@@ -129,7 +130,7 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
           ) : (
             <>
               <ul className="header-search-results">
-                {results.map(({ article, occurrences }) => (
+                {results.map(({ article, wordCounts }) => (
                   <li key={article.id}>
                     <AppLink
                       className="header-search-result"
@@ -146,20 +147,8 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
                             ),
                         )}
                       </span>
+                      <SearchWordCounts counts={wordCounts} />
                       <span className="header-search-result-meta">
-                        {occurrences > 0 && (
-                          <>
-                            <span className="header-search-result-count">
-                              {t(
-                                occurrences === 1
-                                  ? 'occurrencesOne'
-                                  : 'occurrencesMany',
-                                { count: occurrences },
-                              )}
-                            </span>
-                            {' · '}
-                          </>
-                        )}
                         {[article.program, formatDate(article.date, language)]
                           .filter(Boolean)
                           .join(' · ')}

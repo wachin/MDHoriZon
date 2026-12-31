@@ -7,6 +7,7 @@ import type { SearchResult } from '../core/content/search'
 import type { ContentRoutes } from '../core/content/urls'
 import { articleHref, coverUrl } from '../core/content/urls'
 import { AppLink } from './AppLink'
+import { SearchWordCounts } from './SearchWordCounts'
 import { useSearch } from './router'
 import { useLanguage, useText } from '../i18n/context'
 import { formatDate } from '../i18n/date'
@@ -56,7 +57,7 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
           article,
           score: 0,
           matchedIn: [],
-          occurrences: 0,
+          wordCounts: [],
         }))
   const words = query.trim().split(/\s+/).filter(Boolean)
 
@@ -112,7 +113,7 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
       </header>
 
       <ul className="search-results">
-        {results.map(({ article, matchedIn, occurrences }) => {
+        {results.map(({ article, matchedIn, wordCounts }) => {
           const summary = snippetAround(article.description ?? '', query)
 
           return (
@@ -149,20 +150,8 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
                       )}
                     </span>
                   )}
+                  <SearchWordCounts counts={wordCounts} />
                   <span className="search-result-meta">
-                    {occurrences > 0 && (
-                      <>
-                        <span className="search-result-count">
-                          {t(
-                            occurrences === 1
-                              ? 'occurrencesOne'
-                              : 'occurrencesMany',
-                            { count: occurrences },
-                          )}
-                        </span>
-                        {' · '}
-                      </>
-                    )}
                     {[
                       article.program,
                       formatDate(article.date, language),

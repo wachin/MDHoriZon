@@ -225,62 +225,93 @@ describe('search', () => {
     expect(results[1].article.title).toBe('Otro')
   })
 
-  it('counts every occurrence of the searched word in the entry, and counts the title once', () => {
-    // Title (the H1) + tag + description + four in the body: the heading is not counted twice.
+  it('breaks the counts down per word: occurrences in the text, and tags containing it', () => {
+    // H1 (the title, once) + description + four in the body = 6 in the text; one tag contains it.
     const entry = readArticle({
       path: 'ES/Texto/20260101-hunspell/hunspell.md',
-      text: '---\ntags:\n  - hunspell\ndescription: Hunspell\n---\n\n# Hunspell\n\nHunspell ... hunspell ... HUNSPELL ... hunspell.\n',
+      text: '---\ntags:\n  - hunspell\n  - linux\ndescription: Hunspell\n---\n\n# Hunspell\n\nHunspell ... hunspell ... HUNSPELL ... hunspell.\n',
     })
 
-    const [result] = searchArticles([entry], 'hunspell')
+    expect(searchArticles([entry], 'hunspell')[0].wordCounts).toEqual([
+      { word: 'hunspell', text: 6, tags: 1 },
+    ])
+  })
 
-    expect(result.occurrences).toBe(7)
+  it('shows every searched word in the order typed, with its own text and tag counts', () => {
+    const entry = readArticle({
+      path: 'ES/Texto/20260101-tags/tags.md',
+      text: '---\ntags:\n  - hunspell\n  - diccionario\n  - diseño gráfico\n---\n\n# Entrada\n\nhunspell aparece aquí.\n',
+    })
+
+    expect(
+      searchArticles([entry], 'Hunspell DICCIONARIO diseño')[0].wordCounts,
+    ).toEqual([
+      { word: 'Hunspell', text: 1, tags: 1 },
+      { word: 'DICCIONARIO', text: 0, tags: 1 },
+      { word: 'diseño', text: 0, tags: 1 },
+    ])
+  })
+
+  it('reports tag (0) when no tag contains the word, and counts every tag that does', () => {
+    const entry = readArticle({
+      path: 'ES/Texto/20260101-linux/linux.md',
+      text: '---\ntags:\n  - linux\n  - linux mint\n  - debian\n---\n\n# Entrada\n\nlinux en el texto.\n',
+    })
+
+    expect(searchArticles([entry], 'linux')[0].wordCounts).toEqual([
+      { word: 'linux', text: 1, tags: 2 },
+    ])
+
+    const plain = readArticle({
+      path: 'ES/Texto/20260101-plain/plain.md',
+      text: '# Entrada\n\notra palabra.\n',
+    })
+
+    expect(searchArticles([plain], 'palabra')[0].wordCounts).toEqual([
+      { word: 'palabra', text: 1, tags: 0 },
+    ])
   })
 
   it('counts a title that is not in the body (the title comes from the file name)', () => {
-    // No H1: the title comes from the file name, so it is added to the body count.
+    // No H1: the title comes from the file name, so it is added to the text count.
     const entry = readArticle({
       path: 'ES/Texto/20260101-hunspell/hunspell.md',
       text: 'Texto con hunspell y Hunspell.\n',
     })
 
-    expect(searchArticles([entry], 'hunspell')[0].occurrences).toBe(3)
+    expect(searchArticles([entry], 'hunspell')[0].wordCounts).toEqual([
+      { word: 'hunspell', text: 3, tags: 0 },
+    ])
   })
 
-  it('ignores accents and case when counting', () => {
+  it('ignores accents and case when counting, and keeps the typed word for the label', () => {
     const entry = readArticle({
       path: 'ES/Texto/20260101-guia/guia.md',
       text: '# Guía\n\nGuia GUÍA guía.\n',
     })
 
     // The H1 counts once (as the title), plus the three in the body.
-    expect(searchArticles([entry], 'guia')[0].occurrences).toBe(4)
+    expect(searchArticles([entry], 'GUÍA')[0].wordCounts).toEqual([
+      { word: 'GUÍA', text: 4, tags: 0 },
+    ])
   })
 
-  it('adds up the occurrences of every searched word', () => {
-    const entry = readArticle({
-      path: 'ES/Texto/20260101-linux/linux.md',
-      text: '---\ntags:\n  - varios\n---\n\n# Entrada\n\nlinux debian linux Debian linux.\n',
-    })
-
-    // linux ×3 + debian ×2 (Debian counts, the title and tag have neither word).
-    expect(searchArticles([entry], 'linux debian')[0].occurrences).toBe(5)
-  })
-
-  it('counts a repeated query word only once', () => {
+  it('lists a repeated query word only once', () => {
     const entry = readArticle({
       path: 'ES/Texto/20260101-linux/linux.md',
       text: '# Linux\n\nlinux linux.\n',
     })
 
-    expect(searchArticles([entry], 'linux linux')[0].occurrences).toBe(
-      searchArticles([entry], 'linux')[0].occurrences,
+    expect(searchArticles([entry], 'linux linux')[0].wordCounts).toEqual(
+      searchArticles([entry], 'linux')[0].wordCounts,
     )
   })
 
-  it('does not count tag: filters as text words, and counts nothing on a tag-only query', () => {
-    expect(searchArticles(library, 'tag:linux')[0].occurrences).toBe(0)
-    expect(searchArticles(library, 'tag:linux appimage')[0].occurrences).toBe(1)
+  it('does not list tag: filters as words, and lists nothing on a tag-only query', () => {
+    expect(searchArticles(library, 'tag:linux')[0].wordCounts).toEqual([])
+    expect(searchArticles(library, 'tag:linux appimage')[0].wordCounts).toEqual(
+      [{ word: 'appimage', text: 1, tags: 0 }],
+    )
   })
 
   it('counts inside longer words, as the search matches them', () => {
@@ -289,8 +320,12 @@ describe('search', () => {
       text: '# AppImage\n\nUna AppImage.\n',
     })
 
-    expect(searchArticles([entry], 'app')[0].occurrences).toBe(2)
-    expect(searchArticles([entry], 'image')[0].occurrences).toBe(2)
+    expect(searchArticles([entry], 'app')[0].wordCounts).toEqual([
+      { word: 'app', text: 2, tags: 0 },
+    ])
+    expect(searchArticles([entry], 'image')[0].wordCounts).toEqual([
+      { word: 'image', text: 2, tags: 0 },
+    ])
   })
 
   it('returns nothing for an empty query, rather than everything', () => {

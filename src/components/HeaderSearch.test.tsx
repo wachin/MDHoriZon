@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { readArticle } from '../core/content/article'
 import { buildRoutes } from '../core/content/urls'
@@ -22,6 +22,11 @@ afterEach(() => {
   window.history.replaceState(null, '', '/')
 })
 
+const rowsOf = (link: HTMLElement): string[] =>
+  [...link.querySelectorAll('.search-word-count')].map((node) =>
+    (node.textContent ?? '').replace(/\s+/g, ' ').trim(),
+  )
+
 describe('the header search', () => {
   it('shows how to search when focused, without leaving the page', () => {
     render(<HeaderSearch articles={articles} routes={routes} base={base} />)
@@ -41,32 +46,27 @@ describe('the header search', () => {
     expect(link.querySelector('mark')?.textContent).toBe('GIMP')
   })
 
-  it('shows how many times the searched words appear in each result', () => {
+  it('lists every searched word with its text occurrences and tag count', () => {
     render(<HeaderSearch articles={articles} routes={routes} base={base} />)
     const input = screen.getByRole('searchbox')
 
     fireEvent.change(input, { target: { value: 'gimp' } })
-    // GIMP is in the title and in the tag; the body does not contain it.
+    // GIMP is in the title (the text) and in the tag.
     expect(
-      within(screen.getByRole('link', { name: /GIMP sin fondo/ })).getByText(
-        '2 times',
-      ),
-    ).toBeDefined()
+      rowsOf(screen.getByRole('link', { name: /GIMP sin fondo/ })),
+    ).toEqual(['gimp (1) tag (1)'])
 
     fireEvent.change(input, { target: { value: 'go' } })
-    expect(
-      within(screen.getByRole('link', { name: /Instalar Go/ })).getByText(
-        '1 time',
-      ),
-    ).toBeDefined()
+    expect(rowsOf(screen.getByRole('link', { name: /Instalar Go/ }))).toEqual([
+      'go (1) tag (0)',
+    ])
 
     fireEvent.change(input, { target: { value: 'go texto' } })
-    // go in the title + texto in the body.
-    expect(
-      within(screen.getByRole('link', { name: /Instalar Go/ })).getByText(
-        '2 times',
-      ),
-    ).toBeDefined()
+    // go in the title + texto in the body, one row per word.
+    expect(rowsOf(screen.getByRole('link', { name: /Instalar Go/ }))).toEqual([
+      'go (1) tag (0)',
+      'texto (1) tag (0)',
+    ])
   })
 
   it('filters with the tag operator', () => {

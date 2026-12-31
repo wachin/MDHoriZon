@@ -1,6 +1,6 @@
 # 0031. Occurrence counts in search results
 
-- **Status:** accepted — implemented after Phase 35, requested by the author
+- **Status:** accepted — amended by [ADR 0032](0032-search-per-word-and-tag-counts.md): the single total became a per-word breakdown with tag counts; the history below is kept as written
 - **Date:** 2026-12-31
 - **Context:** the author asked that each search result show, in numbers, how many times the
   searched word (or words) appear in the entry: searching `hunspell` should show how many times it

@@ -12,11 +12,13 @@
  * - Matching ignores case and accents, because a Spanish library is searched by people who type
  *   `guia` as often as `guía`.
  * - Fields are weighted: a title match beats a tag, a tag beats the summary, the summary beats the body.
- * - Every result also says how many times the query's text words occur in the entry: the same
- *   accent- and case-insensitive matching as the search, over the title, tags, description and
- *   body. The title is the page's level-one heading, so it is counted once (not once as the title
- *   and again as the heading inside the body). A repeated query word (`linux linux`) is counted
- *   once, `tag:` filters are not text words and add nothing, and the count never changes the order.
+ * - Every result breaks the query's text words down, one entry per distinct word and in the order
+ *   they were typed: how many times the word occurs in the entry's text (title, description and
+ *   body, with the title counted once — not again as the level-one heading inside the body) and in
+ *   how many tags it appears (`tag (n)`). The matching is the search's own: accent- and
+ *   case-insensitive, as a substring (`unspell` is in `hunspell`). A repeated query word (`linux
+ *   linux`) is listed once; `tag:` filters are not text words and add no row; a word that matches
+ *   only a tag reports `text: 0` with its tag count. The breakdown never changes the order.
  * - Results keep the manifest's order when scores tie, so the same search always returns the same list.
  */
 
@@ -25,16 +27,25 @@ import type { Article } from './article'
 
 export type SearchField = 'title' | 'tag' | 'description' | 'body'
 
+export type SearchWordCount = {
+  /** The word as the visitor typed it (the first time it appears in the query). */
+  word: string
+  /** Occurrences in the entry's text: title (once), description and body. */
+  text: number
+  /** How many of the entry's tags contain the word. */
+  tags: number
+}
+
 export type SearchResult = {
   article: Article
   score: number
   /** The fields at least one query word was found in, in weighting order. */
   matchedIn: SearchField[]
   /**
-   * How many times the query's text words appear in the entry, with the same accent- and
-   * case-insensitive matching as the search. Zero when the query only has a `tag:` filter.
+   * One entry per distinct text word of the query, in the order they were typed. Empty when the
+   * query only has a `tag:` filter (or is a tag list).
    */
-  occurrences: number
+  wordCounts: SearchWordCount[]
 }
 
 /** Weights are relative, not absolute: only their order matters. */
@@ -53,29 +64,49 @@ export function normalizeForSearch(value: string): string {
     .toLowerCase()
 }
 
+type QueryToken = { raw: string; word: string }
+
 export function searchArticles(
   articles: Article[],
   query: string,
   options: { limit?: number } = {},
 ): SearchResult[] {
-  const tokens = normalizeForSearch(query)
-    .split(/\s+/)
-    .filter((word) => word !== '')
-
   // `tag:linux` restricts the query to articles carrying that tag; the rest of the words are searched
   // as usual, and a tag filter on its own lists every article with it.
-  const tagFilters = tokens
-    .filter((token) => token.startsWith('tag:') && token.length > 4)
-    .map((token) => token.slice(4))
-  const words = tokens.filter(
-    (token) => !(token.startsWith('tag:') && token.length > 4),
-  )
+  const textTokens: QueryToken[] = []
+  const tagFilters: string[] = []
+
+  for (const raw of query.trim().split(/\s+/)) {
+    if (raw === '') continue
+
+    const word = normalizeForSearch(raw)
+
+    if (word === '') continue
+
+    if (word.startsWith('tag:') && word.length > 4) {
+      tagFilters.push(word.slice(4))
+    } else {
+      textTokens.push({ raw, word })
+    }
+  }
+
+  // Every word is still required, duplicates included (as before); the breakdown lists each word once.
+  const words = textTokens.map((token) => token.word)
+  const distinctWords: QueryToken[] = []
+  const seen = new Set<string>()
+
+  for (const token of textTokens) {
+    if (seen.has(token.word)) continue
+
+    seen.add(token.word)
+    distinctWords.push(token)
+  }
 
   if (words.length === 0 && tagFilters.length === 0) return []
 
-  // Occurrences are counted after slicing: a common word can match hundreds of articles, and only
-  // the returned ones need the number.
-  const results: Array<Omit<SearchResult, 'occurrences'>> = []
+  // Word counts are computed after slicing: a common word can match hundreds of articles, and only
+  // the returned ones need the breakdown.
+  const results: Array<Omit<SearchResult, 'wordCounts'>> = []
 
   for (const article of articles) {
     if (!tagFilters.every((tag) => article.tags.some((own) => normalizeForSearch(own) === tag))) {
@@ -131,8 +162,13 @@ export function searchArticles(
 
   return shown.map((result) => ({
     ...result,
-    occurrences:
-      words.length === 0 ? 0 : countOccurrences(result.article, words),
+    wordCounts:
+      distinctWords.length === 0
+        ? []
+        : distinctWords.map((token) => ({
+            word: token.raw,
+            ...countWord(result.article, token.word),
+          })),
   }))
 }
 
@@ -168,7 +204,6 @@ function countableText(article: Article): string[] {
     heading !== undefined &&
     normalizeForSearch(heading) === normalizeForSearch(article.title)
   const texts = [
-    normalizeForSearch(article.tags.join(' ')),
     normalizeForSearch(article.description ?? ''),
     normalizeForSearch(article.body),
   ]
@@ -178,30 +213,32 @@ function countableText(article: Article): string[] {
   return texts
 }
 
-/**
- * Counts non-overlapping occurrences of each distinct query word across the entry, with the same
- * accent- and case-insensitive substring matching the search uses (`unspell` finds `hunspell`).
- */
-function countOccurrences(article: Article, words: readonly string[]): number {
+/** Counts text occurrences and containing tags for one normalised word. */
+function countWord(
+  article: Article,
+  word: string,
+): { text: number; tags: number } {
   const texts = countableText(article)
-  let total = 0
+  let text = 0
 
-  for (const word of new Set(words)) {
-    for (const text of texts) {
-      let from = 0
+  for (const field of texts) {
+    let from = 0
 
-      for (;;) {
-        const at = text.indexOf(word, from)
+    for (;;) {
+      const at = field.indexOf(word, from)
 
-        if (at === -1) break
+      if (at === -1) break
 
-        total += 1
-        from = at + word.length
-      }
+      text += 1
+      from = at + word.length
     }
   }
 
-  return total
+  const tags = article.tags.filter((tag) =>
+    normalizeForSearch(tag).includes(word),
+  ).length
+
+  return { text, tags }
 }
 
 /** How well one word matches one field: a whole word beats a prefix, which beats a substring. */
