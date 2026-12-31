@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { readArticle } from '../core/content/article'
 import { buildRoutes } from '../core/content/urls'
@@ -39,6 +39,34 @@ describe('the header search', () => {
 
     const link = screen.getByRole('link', { name: /GIMP sin fondo/ })
     expect(link.querySelector('mark')?.textContent).toBe('GIMP')
+  })
+
+  it('shows how many times the searched words appear in each result', () => {
+    render(<HeaderSearch articles={articles} routes={routes} base={base} />)
+    const input = screen.getByRole('searchbox')
+
+    fireEvent.change(input, { target: { value: 'gimp' } })
+    // GIMP is in the title and in the tag; the body does not contain it.
+    expect(
+      within(screen.getByRole('link', { name: /GIMP sin fondo/ })).getByText(
+        '2 times',
+      ),
+    ).toBeDefined()
+
+    fireEvent.change(input, { target: { value: 'go' } })
+    expect(
+      within(screen.getByRole('link', { name: /Instalar Go/ })).getByText(
+        '1 time',
+      ),
+    ).toBeDefined()
+
+    fireEvent.change(input, { target: { value: 'go texto' } })
+    // go in the title + texto in the body.
+    expect(
+      within(screen.getByRole('link', { name: /Instalar Go/ })).getByText(
+        '2 times',
+      ),
+    ).toBeDefined()
   })
 
   it('filters with the tag operator', () => {

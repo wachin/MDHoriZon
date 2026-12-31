@@ -782,6 +782,17 @@ body {
   color: var(--text-secondary);
   font-size: 0.75rem;
 }
+/* How many times the searched words appear in the entry; the same badge in the header's results. */
+.search-result-count,
+.header-search-result-count {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--link-color);
+  font-weight: 600;
+  white-space: nowrap;
+}
 .search-result-link:hover .search-result-title {
   color: var(--link-color);
   text-decoration: underline;

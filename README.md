@@ -668,7 +668,8 @@ The last point matters, and it is stronger than "deferred": the editor is **out 
 - **Tags**: a tag cloud (45 tags plus “See more…”), a list of exactly the articles carrying a tag, and
   the article's own tags in its header.
 - **Search**: accent- and case-insensitive AND search over title, tags, description and body, a `tag:`
-  operator, marked matches, and separate results per language.
+  operator, marked matches, a count of how many times the searched words occur in each result (in
+  the search page and the header dropdown), and separate results per language.
 - **Each article**: byline linked to the history of the page in its language, the history block with
   “Leer más…”, related articles, previous/next pager, optional Disqus comments.
 - **Publishing**: every route prerendered to HTML with its own head (title, description, canonical,

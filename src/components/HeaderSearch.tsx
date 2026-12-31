@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Article } from '../core/content/article'
 import { highlightText, snippetAround } from '../core/content/highlight'
 import { loadAllBodies } from '../core/content/bundled'
@@ -33,8 +33,10 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
   const [, setBodiesVersion] = useState(0)
   const root = useRef<HTMLDivElement>(null)
 
-  // The body text is a separate, lazily-loaded chunk: fetch it once when the reader starts a search,
-  // then the results gain body matches on the next render. Dev/tests already have every body.
+  // The body text is a separate, lazily-loaded chunk: fetch it once when the reader starts a search.
+  // `loadAllBodies` fills the articles in place, so the state bump re-renders and the search below
+  // runs again with them: the results gain body matches and the occurrence counts include the body.
+  // Dev/tests already have every body.
   const ensureBodies = (): void => {
     if (!articles.some((article) => article.body === '')) return
 
@@ -43,10 +45,7 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
     )
   }
 
-  const results = useMemo(
-    () => searchArticles(articles, query, { limit: 6 }),
-    [articles, query],
-  )
+  const results = searchArticles(articles, query, { limit: 6 })
 
   const trimmed = query.trim()
 
@@ -130,7 +129,7 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
           ) : (
             <>
               <ul className="header-search-results">
-                {results.map(({ article }) => (
+                {results.map(({ article, occurrences }) => (
                   <li key={article.id}>
                     <AppLink
                       className="header-search-result"
@@ -148,6 +147,19 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
                         )}
                       </span>
                       <span className="header-search-result-meta">
+                        {occurrences > 0 && (
+                          <>
+                            <span className="header-search-result-count">
+                              {t(
+                                occurrences === 1
+                                  ? 'occurrencesOne'
+                                  : 'occurrencesMany',
+                                { count: occurrences },
+                              )}
+                            </span>
+                            {' · '}
+                          </>
+                        )}
                         {[article.program, formatDate(article.date, language)]
                           .filter(Boolean)
                           .join(' · ')}

@@ -12,9 +12,15 @@
  * - Matching ignores case and accents, because a Spanish library is searched by people who type
  *   `guia` as often as `guía`.
  * - Fields are weighted: a title match beats a tag, a tag beats the summary, the summary beats the body.
+ * - Every result also says how many times the query's text words occur in the entry: the same
+ *   accent- and case-insensitive matching as the search, over the title, tags, description and
+ *   body. The title is the page's level-one heading, so it is counted once (not once as the title
+ *   and again as the heading inside the body). A repeated query word (`linux linux`) is counted
+ *   once, `tag:` filters are not text words and add nothing, and the count never changes the order.
  * - Results keep the manifest's order when scores tie, so the same search always returns the same list.
  */
 
+import { firstHeading } from './article'
 import type { Article } from './article'
 
 export type SearchField = 'title' | 'tag' | 'description' | 'body'
@@ -24,6 +30,11 @@ export type SearchResult = {
   score: number
   /** The fields at least one query word was found in, in weighting order. */
   matchedIn: SearchField[]
+  /**
+   * How many times the query's text words appear in the entry, with the same accent- and
+   * case-insensitive matching as the search. Zero when the query only has a `tag:` filter.
+   */
+  occurrences: number
 }
 
 /** Weights are relative, not absolute: only their order matters. */
@@ -62,7 +73,9 @@ export function searchArticles(
 
   if (words.length === 0 && tagFilters.length === 0) return []
 
-  const results: SearchResult[] = []
+  // Occurrences are counted after slicing: a common word can match hundreds of articles, and only
+  // the returned ones need the number.
+  const results: Array<Omit<SearchResult, 'occurrences'>> = []
 
   for (const article of articles) {
     if (!tagFilters.every((tag) => article.tags.some((own) => normalizeForSearch(own) === tag))) {
@@ -113,7 +126,14 @@ export function searchArticles(
   // A stable sort keeps the manifest's order for equal scores.
   results.sort((left, right) => right.score - left.score)
 
-  return options.limit === undefined ? results : results.slice(0, options.limit)
+  const shown =
+    options.limit === undefined ? results : results.slice(0, options.limit)
+
+  return shown.map((result) => ({
+    ...result,
+    occurrences:
+      words.length === 0 ? 0 : countOccurrences(result.article, words),
+  }))
 }
 
 /** The articles of the given list that carry a tag (whole tag, accent- and case-insensitive). */
@@ -135,6 +155,53 @@ function fieldsOf(article: Article): Array<[SearchField, string]> {
     ['description', normalizeForSearch(article.description ?? '')],
     ['body', normalizeForSearch(article.body)],
   ]
+}
+
+/**
+ * The entry's text for counting, normalised. The body usually starts with the same heading as the
+ * title (`firstHeading` takes the title from it), so the title is only added separately when the
+ * body does not already carry it: the page shows that heading once.
+ */
+function countableText(article: Article): string[] {
+  const heading = firstHeading(article.body)
+  const titleInBody =
+    heading !== undefined &&
+    normalizeForSearch(heading) === normalizeForSearch(article.title)
+  const texts = [
+    normalizeForSearch(article.tags.join(' ')),
+    normalizeForSearch(article.description ?? ''),
+    normalizeForSearch(article.body),
+  ]
+
+  if (!titleInBody) texts.push(normalizeForSearch(article.title))
+
+  return texts
+}
+
+/**
+ * Counts non-overlapping occurrences of each distinct query word across the entry, with the same
+ * accent- and case-insensitive substring matching the search uses (`unspell` finds `hunspell`).
+ */
+function countOccurrences(article: Article, words: readonly string[]): number {
+  const texts = countableText(article)
+  let total = 0
+
+  for (const word of new Set(words)) {
+    for (const text of texts) {
+      let from = 0
+
+      for (;;) {
+        const at = text.indexOf(word, from)
+
+        if (at === -1) break
+
+        total += 1
+        from = at + word.length
+      }
+    }
+  }
+
+  return total
 }
 
 /** How well one word matches one field: a whole word beats a prefix, which beats a substring. */

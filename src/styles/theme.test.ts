@@ -242,6 +242,11 @@ describe('readability in both themes', () => {
     ['code on a code block', '--code-foreground', '--code-background'],
     ['inline code, on the raised surface', '--text-primary', '--surface'],
     [
+      'search occurrence count, on the raised surface',
+      '--link-color',
+      '--surface',
+    ],
+    [
       'quoted text, on the quote background',
       '--text-secondary',
       '--blockquote-background',

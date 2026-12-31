@@ -56,6 +56,7 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
           article,
           score: 0,
           matchedIn: [],
+          occurrences: 0,
         }))
   const words = query.trim().split(/\s+/).filter(Boolean)
 
@@ -111,7 +112,7 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
       </header>
 
       <ul className="search-results">
-        {results.map(({ article, matchedIn }) => {
+        {results.map(({ article, matchedIn, occurrences }) => {
           const summary = snippetAround(article.description ?? '', query)
 
           return (
@@ -149,6 +150,19 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
                     </span>
                   )}
                   <span className="search-result-meta">
+                    {occurrences > 0 && (
+                      <>
+                        <span className="search-result-count">
+                          {t(
+                            occurrences === 1
+                              ? 'occurrencesOne'
+                              : 'occurrencesMany',
+                            { count: occurrences },
+                          )}
+                        </span>
+                        {' · '}
+                      </>
+                    )}
                     {[
                       article.program,
                       formatDate(article.date, language),
