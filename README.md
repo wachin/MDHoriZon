@@ -667,10 +667,12 @@ The last point matters, and it is stronger than "deferred": the editor is **out 
   6 per row), a sidebar with the tag cloud and an optional AdSense unit, “Recently read” and bookmarks.
 - **Tags**: a tag cloud (45 tags plus “See more…”), a list of exactly the articles carrying a tag, and
   the article's own tags in its header.
-- **Search**: accent- and case-insensitive AND search over title, tags, description and body, a `tag:`
-  operator, marked matches, and a per-word breakdown in each result — `palabra (n)  tag (n)`: how many
-  times the word appears in the text and how many tags contain it, in the search page and the header
-  dropdown — with separate results per language.
+- **Search**: accent- and case-insensitive AND search over the readable text of title, tags,
+  description and body (Markdown marks and URLs are cleaned away), a `tag:` operator, marked matches,
+  and a per-word breakdown in each result — `palabra (n)  tag (n)`: occurrences in the readable text
+  and how many tags contain it — plus up to four preview lines with the searched words highlighted
+  (shared lines once), with «Mostrar más»/«Mostrar menos» for the rest in the search page; the header
+  dropdown stays compact with the counts; separate results per language.
 - **Each article**: byline linked to the history of the page in its language, the history block with
   “Leer más…”, related articles, previous/next pager, optional Disqus comments.
 - **Publishing**: every route prerendered to HTML with its own head (title, description, canonical,

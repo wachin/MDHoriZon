@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react'
 import type { Article } from '../core/content/article'
 import { loadAllBodies } from '../core/content/bundled'
-import { highlightText, snippetAround } from '../core/content/highlight'
 import { articlesWithTag, searchArticles } from '../core/content/search'
 import type { SearchResult } from '../core/content/search'
 import type { ContentRoutes } from '../core/content/urls'
-import { articleHref, coverUrl } from '../core/content/urls'
-import { AppLink } from './AppLink'
-import { SearchWordCounts } from './SearchWordCounts'
+import { SearchResultItem } from './SearchResultItem'
 import { useSearch } from './router'
 import { useLanguage, useText } from '../i18n/context'
-import { formatDate } from '../i18n/date'
 import { languageSearchPath } from '../i18n/language'
 
 export type SearchViewProps = {
@@ -22,7 +18,9 @@ export type SearchViewProps = {
 /**
  * The search screen. The query lives in the address (`?q=`), so a search can be linked to and the
  * back button walks through the searches; the model's weight and accent-insensitive AND matching come
- * from `searchArticles`. Results mark the words they matched with `<mark>` — real text, never HTML.
+ * from `searchArticles`. Results mark the words they matched with `<mark>` — real text, never HTML —
+ * and each one previews up to four matching lines (see `SearchResultItem`); the header dropdown stays
+ * compact with the title and the per-word counts.
  */
 export function SearchView({ articles, routes, base }: SearchViewProps) {
   const language = useLanguage()
@@ -113,58 +111,15 @@ export function SearchView({ articles, routes, base }: SearchViewProps) {
       </header>
 
       <ul className="search-results">
-        {results.map(({ article, matchedIn, wordCounts }) => {
-          const summary = snippetAround(article.description ?? '', query)
-
-          return (
-            <li key={article.id} className="search-result">
-              <AppLink
-                className="search-result-link"
-                href={articleHref(routes, article, base)}
-              >
-                <img
-                  className="search-result-cover"
-                  src={coverUrl(article, base)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="search-result-body">
-                  <span className="search-result-title">
-                    {highlightText(article.title, query).map((part, index) =>
-                      part.match ? (
-                        <mark key={index}>{part.text}</mark>
-                      ) : (
-                        part.text
-                      ),
-                    )}
-                  </span>
-                  {summary !== '' && (
-                    <span className="search-result-summary">
-                      {highlightText(summary, query).map((part, index) =>
-                        part.match ? (
-                          <mark key={index}>{part.text}</mark>
-                        ) : (
-                          part.text
-                        ),
-                      )}
-                    </span>
-                  )}
-                  <SearchWordCounts counts={wordCounts} />
-                  <span className="search-result-meta">
-                    {[
-                      article.program,
-                      formatDate(article.date, language),
-                      matchedIn.join(', '),
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </span>
-                </span>
-              </AppLink>
-            </li>
-          )
-        })}
+        {results.map((result) => (
+          <SearchResultItem
+            key={`${result.article.id}:${query}`}
+            result={result}
+            routes={routes}
+            base={base}
+            query={query}
+          />
+        ))}
       </ul>
       {tag === '' &&
         query !== '' &&

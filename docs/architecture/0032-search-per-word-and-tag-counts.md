@@ -1,6 +1,6 @@
 # 0032. Per-word occurrences and tag counts in search results
 
-- **Status:** accepted — implemented after Phase 35, requested by the author; amends [ADR 0031](0031-search-occurrence-counts.md)
+- **Status:** accepted — amended by [ADR 0033](0033-search-line-previews.md): matching, counts and lines now read the same cleaned readable text, and results preview matching lines; the history below is kept as written
 - **Date:** 2026-12-31
 - **Context:** ADR 0031 showed one total per result (`N veces`). The author asked to change how it works:
   with several words — e.g. searching `hunspell diccionario` — each result must show the count for

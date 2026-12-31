@@ -72,6 +72,70 @@ export function highlightText(text: string, query: string): TextPart[] {
   return parts.filter((part) => part.text !== '')
 }
 
+/**
+ * A readable excerpt around the matches, for the preview lines of a search result. Short lines come
+ * back whole; a long line is cut around its matches (all of them when they fit, otherwise the first
+ * one) with an ellipsis on the open side(s), so a 400-character paragraph does not flood the result.
+ * The cut is moved to a space when that does not lose a match, so words are not split. The caller
+ * highlights the result: every searched word inside the excerpt is still marked.
+ */
+export function excerptAround(text: string, query: string, max = 220): string {
+  if (text.length <= max) return text
+
+  const parts = highlightText(text, query)
+  const ranges: Array<[number, number]> = []
+  let at = 0
+
+  for (const part of parts) {
+    if (part.match) ranges.push([at, at + part.text.length])
+
+    at += part.text.length
+  }
+
+  if (ranges.length === 0) {
+    return `${text.slice(0, max - 1).trimEnd()}…`
+  }
+
+  const first = ranges[0]
+  const last = ranges[ranges.length - 1]
+  let start: number
+  let end: number
+
+  if (last[1] - first[0] <= max - 40) {
+    // Every match fits with some context on both sides.
+    start = Math.max(0, first[0] - 20)
+    end = Math.min(text.length, last[1] + 20)
+  } else {
+    // Too far apart: keep the first match and the text that follows it.
+    start = Math.max(0, first[0] - 40)
+    end = Math.min(text.length, start + max)
+    if (end < first[1]) end = Math.min(text.length, first[1])
+  }
+
+  if (start > 0) {
+    const space = text.indexOf(' ', start)
+
+    if (space !== -1 && space < first[0]) start = space + 1
+  }
+
+  if (end < text.length) {
+    let lastIncludedEnd = first[1]
+
+    for (const [, rangeEnd] of ranges) {
+      if (rangeEnd <= end) lastIncludedEnd = Math.max(lastIncludedEnd, rangeEnd)
+    }
+
+    const space = text.lastIndexOf(' ', end)
+
+    if (space !== -1 && space > lastIncludedEnd) end = space
+  }
+
+  const prefix = start > 0 ? '…' : ''
+  const suffix = end < text.length ? '…' : ''
+
+  return `${prefix}${text.slice(start, end).trim()}${suffix}`
+}
+
 /** The text around the first match, so a result shows the words in context rather than the opening. */
 export function snippetAround(text: string, query: string, radius = 90): string {
   const words = normalizeForSearch(query).split(/\s+/).filter(Boolean)

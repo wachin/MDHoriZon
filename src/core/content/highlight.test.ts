@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { highlightText, snippetAround } from './highlight'
+import { excerptAround, highlightText, snippetAround } from './highlight'
 
 describe('search highlighting', () => {
   it('marks the matching runs and keeps the original characters and case', () => {
@@ -21,5 +21,45 @@ describe('search highlighting', () => {
     const text = `${'x'.repeat(200)} install the package`
     expect(snippetAround(text, 'install', 20).startsWith('…')).toBe(true)
     expect(snippetAround('short install', 'install')).toBe('short install')
+  })
+})
+
+describe('result line excerpts', () => {
+  it('returns short lines whole', () => {
+    expect(excerptAround('hunspell en una línea corta', 'hunspell')).toBe(
+      'hunspell en una línea corta',
+    )
+  })
+
+  it('cuts a long line around the match with ellipses, without flooding the result', () => {
+    const text = `${'relleno '.repeat(40)}hunspell${' relleno'.repeat(40)}`
+    const excerpt = excerptAround(text, 'hunspell', 120)
+
+    expect(excerpt).toContain('hunspell')
+    expect(excerpt.startsWith('…')).toBe(true)
+    expect(excerpt.endsWith('…')).toBe(true)
+    expect(excerpt.length).toBeLessThanOrEqual(122)
+  })
+
+  it('keeps both searched words when they are close, and the match when it is at the start', () => {
+    const both = `${'x '.repeat(50)}hunspell y diccionario${' y'.repeat(60)}`
+    const excerpt = excerptAround(both, 'hunspell diccionario', 140)
+
+    expect(excerpt).toContain('hunspell')
+    expect(excerpt).toContain('diccionario')
+
+    const atStart = `hunspell ${'texto '.repeat(60)}`
+    const fromStart = excerptAround(atStart, 'hunspell', 100)
+
+    expect(fromStart.startsWith('hunspell')).toBe(true)
+    expect(fromStart.endsWith('…')).toBe(true)
+  })
+
+  it('falls back to a plain cut when the line has no match', () => {
+    const text = 'a '.repeat(80)
+    const excerpt = excerptAround(text, 'hunspell', 40)
+
+    expect(excerpt.endsWith('…')).toBe(true)
+    expect(excerpt.length).toBeLessThanOrEqual(41)
   })
 })

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { readArticle } from '../core/content/article'
 import { buildRoutes } from '../core/content/urls'
@@ -36,6 +36,103 @@ function open(search: string): void {
 
 afterEach(() => {
   window.history.replaceState(null, '', '/')
+})
+
+const lineArticles = [
+  readArticle({
+    path: 'ES/Largo/20260105-largo/largo.md',
+    text: '---\ntags:\n  - hunspell\n  - diccionario\ndescription: Resumen con hunspell\n---\n\n# Entrada con líneas\n\nhunspell y diccionario en la primera línea\nhunspell en la segunda\nhunspell en la tercera\nhunspell en la cuarta\ndiccionario en la quinta\n',
+  }),
+  readArticle({
+    path: 'ES/Solo/20260106-solo/solo.md',
+    text: '---\ntags:\n  - hunspell\ndescription: Resumen sin la palabra clave.\n---\n\n# Solo en la etiqueta\n\nTexto sin nada más.\n',
+  }),
+]
+const lineRoutes = buildRoutes(lineArticles)
+
+const linesOf = (link: HTMLElement): string[] =>
+  [...link.querySelectorAll('.search-result-line')].map((node) =>
+    (node.textContent ?? '').replace(/\s+/g, ' ').trim(),
+  )
+
+describe('the matched line previews', () => {
+  it('previews four lines, covers every word, and expands the rest with Mostrar más', () => {
+    open('?q=hunspell+diccionario')
+    render(
+      <LanguageProvider language="es">
+        <SearchView articles={lineArticles} routes={lineRoutes} base="/" />
+      </LanguageProvider>,
+    )
+
+    const link = screen.getByRole('link', { name: /Entrada con líneas/ })
+    expect(rowsOf(link)).toEqual([
+      'hunspell (5) tag (1)',
+      'diccionario (2) tag (1)',
+    ])
+    expect(linesOf(link)).toEqual([
+      'Resumen con hunspell',
+      'hunspell y diccionario en la primera línea',
+      'hunspell en la segunda',
+      'hunspell en la tercera',
+    ])
+    // The shared line marks every searched word it contains, once.
+    const shared = link.querySelectorAll('.search-result-line')[1]
+    expect(
+      [...shared.querySelectorAll('mark')].map((m) => m.textContent),
+    ).toEqual(['hunspell', 'diccionario'])
+    // The button is outside the link (expanding does not navigate) and announces its state.
+    const more = screen.getByRole('button', { name: 'Mostrar más (2)' })
+    expect(more.closest('a')).toBeNull()
+    expect(more.getAttribute('aria-expanded')).toBe('false')
+
+    fireEvent.click(more)
+
+    const path = window.location.pathname
+    expect(more.getAttribute('aria-expanded')).toBe('true')
+    expect(more.textContent).toBe('Mostrar menos')
+    expect(linesOf(link)).toHaveLength(6)
+    expect(linesOf(link)).toContain('diccionario en la quinta')
+    expect(window.location.pathname).toBe(path)
+
+    fireEvent.click(more)
+    expect(more.textContent).toBe('Mostrar más (2)')
+    expect(linesOf(link)).toHaveLength(4)
+  })
+
+  it('shows the description as context when the words only match the tags, with no button', () => {
+    open('?q=hunspell')
+    render(
+      <LanguageProvider language="es">
+        <SearchView articles={lineArticles} routes={lineRoutes} base="/" />
+      </LanguageProvider>,
+    )
+
+    const link = screen.getByRole('link', { name: /Solo en la etiqueta/ })
+    expect(rowsOf(link)).toEqual(['hunspell (0) tag (1)'])
+    expect(linesOf(link)).toEqual([])
+    expect(link.textContent).toContain('Resumen sin la palabra clave.')
+    // The other result on this page does have hidden lines; this one must not get a button.
+    const item = link.closest('li') as HTMLElement
+    expect(
+      within(item).queryByRole('button', { name: /Mostrar más/ }),
+    ).toBeNull()
+  })
+
+  it('needs no button when all the lines fit in four', () => {
+    open('?q=hunspell')
+    render(
+      <LanguageProvider language="es">
+        <SearchView articles={articles} routes={routes} base="/" />
+      </LanguageProvider>,
+    )
+
+    const first = screen.getByRole('link', { name: /Hunspell en Linux/ })
+    expect(linesOf(first)).toEqual([
+      'Guía de Hunspell',
+      'Hunspell ... hunspell ... HUNSPELL.',
+    ])
+    expect(screen.queryByRole('button', { name: /Mostrar más/ })).toBeNull()
+  })
 })
 
 describe('the search results page', () => {

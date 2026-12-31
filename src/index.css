@@ -778,6 +778,39 @@ body {
   color: var(--text-secondary);
   font-size: 0.875rem;
 }
+/* The matching lines previewed under a result: up to four, with the searched words marked. */
+.search-result-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-block-start: 0.15rem;
+}
+.search-result-line {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+/* "Show more" sits outside the result link so it expands without navigating; aligned with the body. */
+.search-result-more {
+  display: inline-block;
+  margin-block-start: 0.25rem;
+  margin-inline-start: calc(6.5rem + 0.9rem);
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--link-color);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.search-result-more:hover,
+.search-result-more:focus-visible {
+  color: var(--text-primary);
+}
 .search-result-meta {
   color: var(--text-secondary);
   font-size: 0.75rem;

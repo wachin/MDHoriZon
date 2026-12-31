@@ -9,7 +9,7 @@ import {
   readNavigation,
   sortArticles,
 } from './manifest'
-import { searchArticles } from './search'
+import { matchedLines, searchArticles, selectLines } from './search'
 
 /**
  * The manifest: one deterministic order, the groupings an index needs, and the navigation derived from
@@ -325,6 +325,95 @@ describe('search', () => {
     ])
     expect(searchArticles([entry], 'image')[0].wordCounts).toEqual([
       { word: 'image', text: 2, tags: 0 },
+    ])
+  })
+
+  it('reads, matches and counts readable text, not URLs or Markdown marks', () => {
+    const entry = readArticle({
+      path: 'ES/Texto/20260101-hunspell/hunspell.md',
+      text: '---\ntags:\n  - varios\n---\n\n# Hunspell\n\n**Hunspell** usa el [diccionario](https://ejemplo/diccionario/hunspell) y el paquete `hunspell-es`.\n\n![hunspell](https://ejemplo/hunspell.png)\n\n```bash\nsudo apt install hunspell-es\n```\n\n- **hunspell-es** (Español)\n\nhttps://ejemplo/hunspell\n\nFuente: https://ejemplo/hunspell aquí.\n',
+    })
+
+    // Title once + two in the prose + the code line + the list line. The link URL, the image target,
+    // the URL-only line and the bare URL (and its path) are not readable text; the `Fuente:` line
+    // left after dropping the URL does not match.
+    expect(searchArticles([entry], 'hunspell')[0].wordCounts).toEqual([
+      { word: 'hunspell', text: 5, tags: 0 },
+    ])
+    expect(matchedLines(entry, 'hunspell')).toEqual([
+      'Hunspell usa el diccionario y el paquete hunspell-es.',
+      'sudo apt install hunspell-es',
+      'hunspell-es (Español)',
+    ])
+  })
+
+  it('cleans headings, tables, quotes and skips URL-only lines when building preview lines', () => {
+    const entry = readArticle({
+      path: 'ES/Texto/20260101-hunspell/hunspell.md',
+      text: '# Título\n\n## Para Hunspell\n\n| Herramienta | Hunspell |\n| --- | --- |\n| diccionario | hunspell-es |\n\nhttps://ejemplo/hunspell\n\n> Hunspell en cita\n',
+    })
+
+    expect(matchedLines(entry, 'hunspell')).toEqual([
+      'Para Hunspell',
+      'Herramienta · Hunspell',
+      'diccionario · hunspell-es',
+      'Hunspell en cita',
+    ])
+    expect(searchArticles([entry], 'hunspell')[0].wordCounts).toEqual([
+      { word: 'hunspell', text: 4, tags: 0 },
+    ])
+  })
+
+  it('puts a matching description first and drops repeated lines from the preview', () => {
+    const entry = readArticle({
+      path: 'ES/Texto/20260101-hunspell/hunspell.md',
+      text: '---\ndescription: Resumen con Hunspell\n---\n\n# Entrada\n\nHunspell en el cuerpo.\n\nHunspell en el cuerpo.\n',
+    })
+
+    expect(matchedLines(entry, 'hunspell')).toEqual([
+      'Resumen con Hunspell',
+      'Hunspell en el cuerpo.',
+    ])
+    // Counting still counts the description and both body lines; the preview shows the line once.
+    expect(searchArticles([entry], 'hunspell')[0].wordCounts).toEqual([
+      { word: 'hunspell', text: 3, tags: 0 },
+    ])
+  })
+
+  it('has no preview lines when the words only match the title or the tags', () => {
+    const entry = readArticle({
+      path: 'ES/Texto/20260101-solo/solo.md',
+      text: '---\ntags:\n  - hunspell\n---\n\n# Hunspell\n\nSin coincidencias en el cuerpo.\n',
+    })
+
+    expect(matchedLines(entry, 'hunspell')).toEqual([])
+    expect(searchArticles([entry], 'hunspell')[0].wordCounts).toEqual([
+      { word: 'hunspell', text: 1, tags: 1 },
+    ])
+  })
+
+  it('picks four preview lines covering every searched word, shared lines once, in order', () => {
+    const entry = readArticle({
+      path: 'ES/Texto/20260101-linux/linux.md',
+      text: '# Entrada\n\nhunspell uno diccionario compartido\nhunspell dos\nhunspell tres\nhunspell cuatro\ndiccionario cinco\n',
+    })
+    const lines = matchedLines(entry, 'hunspell diccionario')
+
+    expect(lines).toHaveLength(5)
+    // The first line is shared, so it counts for both words; diccionario gets its own line (the last
+    // one) and the remaining places go to the earliest lines.
+    expect(selectLines(lines, 'hunspell diccionario')).toEqual([
+      'hunspell uno diccionario compartido',
+      'hunspell dos',
+      'hunspell tres',
+      'diccionario cinco',
+    ])
+    expect(selectLines(lines, 'hunspell', 2)).toEqual([
+      'hunspell uno diccionario compartido',
+      'hunspell dos',
+    ])
+    expect(selectLines(['una sola línea'], 'hunspell')).toEqual([
+      'una sola línea',
     ])
   })
 
