@@ -135,6 +135,70 @@ describe('the matched line previews', () => {
   })
 })
 
+const quoteArticles = [
+  readArticle({
+    path: 'ES/Jack/20260107-jack/jack.md',
+    text: '---\ntags:\n  - jack\n---\n\n# Jack audio\n\njack conecta el audio con qjackctl y JACK.\n',
+  }),
+  readArticle({
+    path: 'ES/Qjackctl/20260108-qjackctl/qjackctl.md',
+    text: '---\ntags:\n  - audio\n---\n\n# Qjackctl\n\nqjackctl es la interfaz gráfica.\n',
+  }),
+]
+const quoteRoutes = buildRoutes(quoteArticles)
+
+describe('exact words in double quotes', () => {
+  it('filters out the words that only contain the searched word', () => {
+    open('?q=jack')
+    const { unmount } = render(
+      <LanguageProvider language="es">
+        <SearchView articles={quoteArticles} routes={quoteRoutes} base="/" />
+      </LanguageProvider>,
+    )
+
+    // Plain: substring, so qjackctl's entry appears too.
+    expect(screen.getByRole('link', { name: /^Jack audio/ })).toBeDefined()
+    expect(screen.getByRole('link', { name: /^Qjackctl/ })).toBeDefined()
+    unmount()
+
+    open('?q=%22jack%22')
+    render(
+      <LanguageProvider language="es">
+        <SearchView articles={quoteArticles} routes={quoteRoutes} base="/" />
+      </LanguageProvider>,
+    )
+
+    const jack = screen.getByRole('link', { name: /^Jack audio/ })
+    expect(screen.queryByRole('link', { name: /^Qjackctl/ })).toBeNull()
+    // Whole words only: jack + JACK in the body, plus Jack in the title; one tag has it.
+    expect(rowsOf(jack)).toEqual(['jack (3) tag (1)'])
+    expect(linesOf(jack)).toEqual([
+      'jack conecta el audio con qjackctl y JACK.',
+    ])
+    expect(
+      [...jack.querySelectorAll('.search-result-line mark')].map(
+        (mark) => mark.textContent,
+      ),
+    ).toEqual(['jack', 'JACK'])
+  })
+
+  it('treats "JACK" as the same word as "jack"', () => {
+    open('?q=%22JACK%22')
+    render(
+      <LanguageProvider language="es">
+        <SearchView articles={quoteArticles} routes={quoteRoutes} base="/" />
+      </LanguageProvider>,
+    )
+
+    const jack = screen.getByRole('link', { name: /^Jack audio/ })
+    expect(screen.queryByRole('link', { name: /^Qjackctl/ })).toBeNull()
+    expect(rowsOf(jack)).toEqual(['JACK (3) tag (1)'])
+    expect(linesOf(jack)).toEqual([
+      'jack conecta el audio con qjackctl y JACK.',
+    ])
+  })
+})
+
 describe('the search results page', () => {
   it('breaks the counts down per word, with text occurrences and tag count', () => {
     open('?q=hunspell')

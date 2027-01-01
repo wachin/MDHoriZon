@@ -417,6 +417,112 @@ describe('search', () => {
     ])
   })
 
+  it('searches a quoted word as an exact word, ignoring case and accents', () => {
+    const exact = readArticle({
+      path: 'ES/Jack/20260107-jack/jack.md',
+      text: '---\ntags:\n  - jack\n  - qjackctl\n---\n\n# Jack audio\n\njack conecta el audio; qjackctl es su interfaz y JACK también.\n',
+    })
+    const other = readArticle({
+      path: 'ES/Qjackctl/20260108-qjackctl/qjackctl.md',
+      text: '---\ntags:\n  - audio\n---\n\n# Qjackctl\n\nqjackctl es la interfaz gráfica.\n',
+    })
+
+    // Unquoted: substring, so qjackctl matches too.
+    expect(searchArticles([exact, other], 'jack')).toHaveLength(2)
+
+    const quoted = searchArticles([exact, other], '"jack"')
+
+    expect(quoted).toHaveLength(1)
+    expect(quoted[0].article.path).toBe('ES/Jack/20260107-jack/jack.md')
+    expect(quoted[0].wordCounts).toEqual([
+      { word: 'jack', text: 3, tags: 1 },
+    ])
+    expect(matchedLines(exact, '"jack"')).toEqual([
+      'jack conecta el audio; qjackctl es su interfaz y JACK también.',
+    ])
+    expect(matchedLines(other, '"jack"')).toEqual([])
+
+    // "JACK" is the same as "jack"; the row keeps the typed form.
+    const upper = searchArticles([exact, other], '"JACK"')
+
+    expect(upper).toHaveLength(1)
+    expect(upper[0].wordCounts).toEqual([{ word: 'JACK', text: 3, tags: 1 }])
+    expect(matchedLines(exact, '"JACK"')).toEqual(matchedLines(exact, '"jack"'))
+
+    // Curly quotes and an unclosed opening quote mean the same.
+    expect(searchArticles([exact, other], '“jack”')).toHaveLength(1)
+    expect(searchArticles([exact, other], '"jack')).toHaveLength(1)
+
+    // A plain and a quoted copy of the same word make it exact.
+    expect(searchArticles([other], 'jack "JACK"')).toEqual([])
+  })
+
+  it('matches whole words only: punctuation and apostrophes are boundaries, letters and digits are not', () => {
+    const entry = readArticle({
+      path: 'ES/Pruebas/20260109-pruebas/pruebas.md',
+      text: "# Pruebas\n\njack, Jack, (jack), jack's, jack_audio, qjackctl, jack2, jacks, JACK.\n",
+    })
+
+    // jack, Jack, (jack), jack's, jack_audio and JACK; not qjackctl, jack2 or jacks.
+    expect(searchArticles([entry], '"jack"')[0].wordCounts).toEqual([
+      { word: 'jack', text: 6, tags: 0 },
+    ])
+    expect(searchArticles([entry], 'jack')[0].wordCounts).toEqual([
+      { word: 'jack', text: 9, tags: 0 },
+    ])
+  })
+
+  it('counts exact words in tags and combines several quoted words', () => {
+    const tagOnly = readArticle({
+      path: 'ES/Texto/20260110-tags/tags.md',
+      text: '---\ntags:\n  - jack\n  - qjackctl\n  - jack audio\n---\n\n# Otra entrada\n\nsin la palabra.\n',
+    })
+
+    expect(searchArticles([tagOnly], '"jack"')[0].wordCounts).toEqual([
+      { word: 'jack', text: 0, tags: 2 },
+    ])
+    expect(matchedLines(tagOnly, '"jack"')).toEqual([])
+
+    const both = readArticle({
+      path: 'ES/Texto/20260111-audio/audio.md',
+      text: '---\ntags:\n  - audio\n---\n\n# Jack audio\n\njack conecta el audio.\n',
+    })
+
+    expect(searchArticles([both], '"jack audio"')[0].wordCounts).toEqual([
+      { word: 'jack', text: 2, tags: 0 },
+      { word: 'audio', text: 2, tags: 1 },
+    ])
+    expect(searchArticles([both], '"jack" "audio"')).toHaveLength(1)
+    expect(searchArticles([both], 'tag:audio "jack"')[0].wordCounts).toEqual([
+      { word: 'jack', text: 2, tags: 0 },
+    ])
+    // Quoted, tag: is a literal word, not a filter.
+    expect(searchArticles([both], '"tag:audio"')).toEqual([])
+    expect(searchArticles([both], '""')).toEqual([])
+  })
+
+  it('leaves lines without the exact word out of the preview and its selection', () => {
+    const entry = readArticle({
+      path: 'ES/Jack/20260112-many/many.md',
+      text: '# Entrada\n\nqjackctl línea\njack uno\njack dos\njack tres\njack cuatro\njack cinco\n',
+    })
+    const lines = matchedLines(entry, '"jack"')
+
+    expect(lines).toEqual([
+      'jack uno',
+      'jack dos',
+      'jack tres',
+      'jack cuatro',
+      'jack cinco',
+    ])
+    expect(selectLines(lines, '"jack"')).toEqual([
+      'jack uno',
+      'jack dos',
+      'jack tres',
+      'jack cuatro',
+    ])
+  })
+
   it('returns nothing for an empty query, rather than everything', () => {
     expect(searchArticles(library, '   ')).toEqual([])
   })

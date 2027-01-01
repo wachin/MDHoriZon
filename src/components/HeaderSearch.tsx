@@ -122,6 +122,7 @@ export function HeaderSearch({ articles, routes, base }: HeaderSearchProps) {
               <p className="header-search-hints-title">{t('howToSearch')}</p>
               <ul>
                 <li>{t('hintEveryWord')}</li>
+                <li>{t('hintExact')}</li>
                 <li>{t('hintTag')}</li>
                 <li>{t('hintTagWords')}</li>
               </ul>

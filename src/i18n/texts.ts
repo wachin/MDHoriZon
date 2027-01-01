@@ -67,6 +67,8 @@ const en = {
   tryFewerWords: 'Try fewer or different words; every word has to appear.',
   howToSearch: 'How to search',
   hintEveryWord: 'android studio — every word must appear',
+  hintExact:
+    '"jack" — only the exact word: jack, not qjackctl; "JACK" is the same as "jack".',
   hintTag: 'tag:linux — only articles with that tag',
   hintTagWords: 'tag:debian gimp — both together',
   hintNote:
@@ -174,6 +176,8 @@ const es: Record<TextKey, string> = {
   tryFewerWords: 'Prueba con menos palabras o distintas; deben aparecer todas.',
   howToSearch: 'Cómo buscar',
   hintEveryWord: 'android studio — deben aparecer todas las palabras',
+  hintExact:
+    '"jack" — solo la palabra exacta: jack, no qjackctl; "JACK" es lo mismo que "jack".',
   hintTag: 'tag:linux — solo artículos con esa etiqueta',
   hintTagWords: 'tag:debian gimp — las dos cosas a la vez',
   hintNote:

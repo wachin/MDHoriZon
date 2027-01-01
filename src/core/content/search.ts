@@ -11,6 +11,13 @@
  *   typed is how a reader ends up scrolling a list of everything.
  * - Matching ignores case and accents, because a Spanish library is searched by people who type
  *   `guia` as often as `guía`.
+ * - A word in double quotes (`"jack"`, also `“jack”`) asks for that **exact word**: it matches only
+ *   when surrounded by characters that are not letters or digits, so `jack` and `JACK` match but
+ *   `qjackctl`, `jack2` or `jacks` do not. A quoted group with several words (`"jack audio"`) makes
+ *   each of them exact; an opening quote without a closing one runs to the end of the query.
+ *   Unquoted words keep the substring/prefix matching (`jack` still finds `qjackctl`). `tag:` is an
+ *   unquoted operator, so `"tag:linux"` is a literal exact word. Exactness applies to matching,
+ *   scores, counts, tag counts, preview lines, selection and highlighting alike.
  * - Matching, counting and line previews all read the same **readable text**: the Markdown is
  *   cleaned first (headings, list and emphasis marks, links — keeping their label — and inline code
  *   are reduced to the words a reader sees; image targets, link URLs, reference definitions and
@@ -71,46 +78,151 @@ export function normalizeForSearch(value: string): string {
     .toLowerCase()
 }
 
-type QueryToken = { raw: string; word: string }
+type QueryToken = { raw: string; word: string; exact: boolean }
 
 type Query = { textTokens: QueryToken[]; tagFilters: string[] }
 
+/** One distinct searched word and whether it is exact (it came from double quotes). */
+export type SearchTerm = { word: string; exact: boolean }
+
+/**
+ * Splits the query into text words (with their exact flag) and `tag:` filters. Straight double
+ * quotes and typographic `“…”` mark an exact word/group; an unclosed opening quote is exact to the
+ * end. `tag:linux` restricts the query to articles carrying that tag; the rest of the words are
+ * searched as usual, and a tag filter on its own lists every article with it.
+ */
 function parseQuery(query: string): Query {
-  // `tag:linux` restricts the query to articles carrying that tag; the rest of the words are searched
-  // as usual, and a tag filter on its own lists every article with it.
   const textTokens: QueryToken[] = []
   const tagFilters: string[] = []
+  let buffer = ''
+  let quoted = ''
+  let inQuotes = false
 
-  for (const raw of query.trim().split(/\s+/)) {
-    if (raw === '') continue
+  const addUnquoted = (raw: string): void => {
+    if (raw === '') return
 
     const word = normalizeForSearch(raw)
 
-    if (word === '') continue
+    if (word === '') return
 
     if (word.startsWith('tag:') && word.length > 4) {
       tagFilters.push(word.slice(4))
     } else {
-      textTokens.push({ raw, word })
+      textTokens.push({ raw, word, exact: false })
     }
   }
+
+  const addQuoted = (content: string): void => {
+    for (const raw of content.trim().split(/\s+/)) {
+      if (raw === '') continue
+
+      const word = normalizeForSearch(raw)
+
+      if (word === '') continue
+
+      textTokens.push({ raw, word, exact: true })
+    }
+  }
+
+  const flushBuffer = (): void => {
+    if (buffer === '') return
+
+    addUnquoted(buffer)
+    buffer = ''
+  }
+
+  const flushQuoted = (): void => {
+    if (quoted.trim() !== '') addQuoted(quoted)
+
+    quoted = ''
+  }
+
+  for (const char of query) {
+    if (inQuotes) {
+      if (char === '"' || char === '”') {
+        inQuotes = false
+        flushQuoted()
+      } else {
+        quoted += char
+      }
+    } else if (char === '"' || char === '“') {
+      flushBuffer()
+      inQuotes = true
+    } else if (/\s/.test(char)) {
+      flushBuffer()
+    } else {
+      buffer += char
+    }
+  }
+
+  if (inQuotes) flushQuoted()
+  else flushBuffer()
 
   return { textTokens, tagFilters }
 }
 
-/** Each distinct text word once, in the order it was typed, keeping the first typed form. */
+/**
+ * Each distinct text word once, in the order it was typed, keeping the first typed form: an exact
+ * duplicate wins over a plain one (`jack "jack"` is the exact word `jack`).
+ */
 function distinctTokens(textTokens: readonly QueryToken[]): QueryToken[] {
-  const tokens: QueryToken[] = []
-  const seen = new Set<string>()
+  const byWord = new Map<string, QueryToken>()
 
   for (const token of textTokens) {
-    if (seen.has(token.word)) continue
+    const previous = byWord.get(token.word)
 
-    seen.add(token.word)
-    tokens.push(token)
+    if (previous === undefined) {
+      byWord.set(token.word, token)
+    } else if (token.exact && !previous.exact) {
+      byWord.set(token.word, { ...previous, exact: true })
+    }
   }
 
-  return tokens
+  return [...byWord.values()]
+}
+
+/** The distinct searched text words, in typed order, with their exact flags (used by the interface). */
+export function searchTerms(query: string): SearchTerm[] {
+  return distinctTokens(parseQuery(query).textTokens).map(({ word, exact }) => ({
+    word,
+    exact,
+  }))
+}
+
+const WORD_CHAR = /[\p{L}\p{N}]/u
+
+function isWholeWord(text: string, at: number, length: number): boolean {
+  const before = at > 0 ? text[at - 1] : ''
+  const after = at + length < text.length ? text[at + length] : ''
+
+  return !WORD_CHAR.test(before) && !WORD_CHAR.test(after)
+}
+
+/**
+ * Where a term appears in an already folded (lowercased, accent-free) text: every non-overlapping
+ * occurrence for a plain word, or only the whole-word ones for an exact word (letters and digits are
+ * word characters; punctuation, hyphens, apostrophes and underscores are boundaries).
+ */
+export function findTermMatches(text: string, term: SearchTerm): number[] {
+  if (text === '' || term.word === '') return []
+
+  const starts: number[] = []
+  let from = 0
+
+  for (;;) {
+    const at = text.indexOf(term.word, from)
+
+    if (at === -1) break
+
+    if (!term.exact || isWholeWord(text, at, term.word.length)) {
+      starts.push(at)
+      from = at + term.word.length
+    } else {
+      from = at + 1
+    }
+  }
+
+  return starts
 }
 
 export function searchArticles(
@@ -121,10 +233,9 @@ export function searchArticles(
   const { textTokens, tagFilters } = parseQuery(query)
 
   // Every word is still required, duplicates included (as before); the breakdown lists each word once.
-  const words = textTokens.map((token) => token.word)
   const distinctWords = distinctTokens(textTokens)
 
-  if (words.length === 0 && tagFilters.length === 0) return []
+  if (textTokens.length === 0 && tagFilters.length === 0) return []
 
   // Word counts are computed after slicing: a common word can match hundreds of articles, and only
   // the returned ones need the breakdown.
@@ -139,7 +250,7 @@ export function searchArticles(
       continue
     }
 
-    if (words.length === 0) {
+    if (textTokens.length === 0) {
       results.push({ article, score: 0, matchedIn: ['tag'] })
       continue
     }
@@ -149,11 +260,11 @@ export function searchArticles(
     const matchedIn = new Set<SearchField>()
     let matchedEveryWord = true
 
-    for (const word of words) {
+    for (const token of textTokens) {
       let best: { field: SearchField; score: number } | null = null
 
       for (const [field, text] of fields) {
-        const points = scoreField(text, word, field)
+        const points = scoreField(text, token, field)
 
         if (points > 0 && (best === null || points > best.score)) {
           best = { field, score: points }
@@ -193,7 +304,7 @@ export function searchArticles(
         ? []
         : distinctWords.map((token) => ({
             word: token.raw,
-            ...countWord(result.article, token.word),
+            ...countWord(result.article, token),
           })),
   }))
 }
@@ -216,10 +327,9 @@ export function articlesWithTag(
  * shows the title), and identical lines appear once. Tag-only matches have no lines.
  */
 export function matchedLines(article: Article, query: string): string[] {
-  const { textTokens } = parseQuery(query)
-  const words = distinctTokens(textTokens).map((token) => token.word)
+  const terms = searchTerms(query)
 
-  if (words.length === 0) return []
+  if (terms.length === 0) return []
 
   const entry = cleanEntry(article)
   const lines: string[] = []
@@ -230,7 +340,7 @@ export function matchedLines(article: Article, query: string): string[] {
 
     const folded = normalizeForSearch(line)
 
-    if (!words.some((word) => folded.includes(word))) return
+    if (!terms.some((term) => findTermMatches(folded, term).length > 0)) return
 
     if (seen.has(folded)) return
 
@@ -257,17 +367,16 @@ export function selectLines(
 ): string[] {
   if (lines.length <= limit) return [...lines]
 
-  const words = distinctTokens(parseQuery(query).textTokens).map(
-    (token) => token.word,
-  )
+  const terms = searchTerms(query)
   const chosen = new Set<number>()
 
-  for (const word of words) {
+  for (const term of terms) {
     if (chosen.size >= limit) break
 
     const index = lines.findIndex(
       (line, at) =>
-        !chosen.has(at) && normalizeForSearch(line).includes(word),
+        !chosen.has(at) &&
+        findTermMatches(normalizeForSearch(line), term).length > 0,
     )
 
     if (index !== -1) chosen.add(index)
@@ -345,50 +454,42 @@ function fieldsOf(article: Article): Array<[SearchField, string]> {
   ]
 }
 
-/** Counts readable-text occurrences and containing tags for one normalised word. */
+/** Counts readable-text occurrences and containing tags for one searched term. */
 function countWord(
   article: Article,
-  word: string,
+  term: SearchTerm,
 ): { text: number; tags: number } {
   const entry = cleanEntry(article)
   const text =
-    countInText(entry.folded.title, word) +
-    countInText(entry.folded.description, word) +
-    countInText(entry.folded.body, word)
+    findTermMatches(entry.folded.title, term).length +
+    findTermMatches(entry.folded.description, term).length +
+    findTermMatches(entry.folded.body, term).length
 
-  const tags = article.tags.filter((tag) =>
-    normalizeForSearch(tag).includes(word),
+  const tags = article.tags.filter(
+    (tag) => findTermMatches(normalizeForSearch(tag), term).length > 0,
   ).length
 
   return { text, tags }
 }
 
-/** Non-overlapping occurrences of `word` in an already folded text. */
-function countInText(text: string, word: string): number {
-  let count = 0
-  let from = 0
-
-  for (;;) {
-    const at = text.indexOf(word, from)
-
-    if (at === -1) break
-
-    count += 1
-    from = at + word.length
-  }
-
-  return count
-}
-
-/** How well one word matches one field: a whole word beats a prefix, which beats a substring. */
-function scoreField(text: string, word: string, field: SearchField): number {
+/**
+ * How well one term matches one field: a whole word beats a prefix, which beats a substring. An
+ * exact term (from double quotes) only accepts whole-word occurrences, so `"jack"` never matches
+ * `qjackctl`.
+ */
+function scoreField(text: string, term: SearchTerm, field: SearchField): number {
   if (text === '') return 0
 
   const weight = WEIGHTS[field]
 
-  if (text === word) return weight * 3
-  if (new RegExp(`(?:^|\\s)${escapeRegExp(word)}`).test(text)) return weight * 2
-  if (text.includes(word)) return weight
+  if (text === term.word) return weight * 3
+  if (term.exact) {
+    return findTermMatches(text, term).length > 0 ? weight * 2 : 0
+  }
+  if (new RegExp(`(?:^|\\s)${escapeRegExp(term.word)}`).test(text)) {
+    return weight * 2
+  }
+  if (text.includes(term.word)) return weight
 
   return 0
 }

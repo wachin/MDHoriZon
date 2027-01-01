@@ -1,4 +1,4 @@
-import { normalizeForSearch } from './search'
+import { findTermMatches, normalizeForSearch, searchTerms } from './search'
 
 export type TextPart = { text: string; match: boolean }
 
@@ -7,15 +7,16 @@ export type TextPart = { text: string; match: boolean }
  * it matched without ever touching HTML: the caller renders `match` runs as `<mark>`.
  *
  * Matching is accent- and case-insensitive like the search itself; the original characters are kept.
- * Overlapping words are merged (the longest match wins from left to right).
+ * A word in double quotes is highlighted only where it is a whole word (`"jack"` marks `jack`, not
+ * the `jack` inside `qjackctl`), exactly as it matches. Overlapping words are merged (the longest
+ * match wins from left to right).
  */
 export function highlightText(text: string, query: string): TextPart[] {
-  const words = normalizeForSearch(query)
-    .split(/\s+/)
-    .filter((word) => word !== '')
-    .sort((left, right) => right.length - left.length)
+  const terms = searchTerms(query).sort(
+    (left, right) => right.word.length - left.word.length,
+  )
 
-  if (words.length === 0 || text === '') return [{ text, match: false }]
+  if (terms.length === 0 || text === '') return [{ text, match: false }]
 
   // A parallel normalised string with a map back to original indices: NFD can change lengths.
   const normalised: string[] = []
@@ -33,19 +34,12 @@ export function highlightText(text: string, query: string): TextPart[] {
   const haystack = normalised.join('')
   const ranges: Array<[number, number]> = []
 
-  for (const word of words) {
-    let from = 0
-
-    for (;;) {
-      const at = haystack.indexOf(word, from)
-
-      if (at === -1) break
-
+  for (const term of terms) {
+    for (const at of findTermMatches(haystack, term)) {
       const start = origin[at]
-      const end = origin[at + word.length - 1] + 1
+      const end = origin[at + term.word.length - 1] + 1
 
       ranges.push([start, end])
-      from = at + word.length
     }
   }
 
@@ -138,16 +132,15 @@ export function excerptAround(text: string, query: string, max = 220): string {
 
 /** The text around the first match, so a result shows the words in context rather than the opening. */
 export function snippetAround(text: string, query: string, radius = 90): string {
-  const words = normalizeForSearch(query).split(/\s+/).filter(Boolean)
-  const folded = normalizeForSearch(text)
-  const at = Math.min(
-    ...words.map((word) => {
-      const index = folded.indexOf(word)
-      return index === -1 ? Number.POSITIVE_INFINITY : index
-    }),
-  )
+  let at = 0
 
-  if (!Number.isFinite(at) || at <= radius) return text
+  for (const part of highlightText(text, query)) {
+    if (part.match) {
+      return at <= radius ? text : `…${text.slice(Math.max(0, at - radius))}`
+    }
 
-  return `…${text.slice(at - radius)}`
+    at += part.text.length
+  }
+
+  return text
 }

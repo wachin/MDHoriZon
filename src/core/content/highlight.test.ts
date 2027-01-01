@@ -24,6 +24,36 @@ describe('search highlighting', () => {
   })
 })
 
+describe('exact-word highlighting', () => {
+  it('marks only the whole word for a quoted query, case-insensitively', () => {
+    const matches = (query: string): string[] =>
+      highlightText('jack y qjackctl y JACK', query)
+        .filter((part) => part.match)
+        .map((part) => part.text)
+
+    expect(matches('"jack"')).toEqual(['jack', 'JACK'])
+    expect(matches('"JACK"')).toEqual(['jack', 'JACK'])
+    expect(matches('jack')).toEqual(['jack', 'jack', 'JACK'])
+  })
+
+  it('centers an excerpt on the exact word, not on a longer word that contains it', () => {
+    const text = `${'qjackctl '.repeat(30)}${'relleno '.repeat(30)}jack ${'relleno '.repeat(30)}`
+    const excerpt = excerptAround(text, '"jack"', 120)
+
+    expect(excerpt).toContain('jack')
+    expect(excerpt).not.toContain('qjackctl')
+  })
+
+  it('takes the snippet from the exact word, not from qjackctl', () => {
+    const text = `${'qjackctl '.repeat(20)}${'relleno '.repeat(5)}jack fin`
+    const snippet = snippetAround(text, '"jack"', 10)
+
+    expect(snippet.startsWith('…')).toBe(true)
+    expect(snippet).toContain('jack fin')
+    expect(snippet).not.toContain('qjackctl')
+  })
+})
+
 describe('result line excerpts', () => {
   it('returns short lines whole', () => {
     expect(excerptAround('hunspell en una línea corta', 'hunspell')).toBe(

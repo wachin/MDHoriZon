@@ -14,6 +14,14 @@ const articles = [
     path: 'ES/Gimp/20260102-dos/dos.md',
     text: '---\ntags:\n  - gimp\n---\n# GIMP sin fondo\n\nTexto.\n',
   }),
+  readArticle({
+    path: 'ES/Audio/20260103-jack/jack.md',
+    text: '---\ntags:\n  - audio\n---\n# Jack audio\n\njack conecta el audio y qjackctl es su interfaz.\n',
+  }),
+  readArticle({
+    path: 'ES/Audio/20260104-qjackctl/qjackctl.md',
+    text: '---\ntags:\n  - audio\n---\n# Qjackctl interfaz\n\nqjackctl es la interfaz gráfica.\n',
+  }),
 ]
 const routes = buildRoutes(articles)
 const base = '/MDHoriZon/'
@@ -69,6 +77,39 @@ describe('the header search', () => {
     ])
   })
 
+  it('teaches exact words in the tutorial and filters by them, ignoring case', () => {
+    render(<HeaderSearch articles={articles} routes={routes} base={base} />)
+    const input = screen.getByRole('searchbox')
+
+    fireEvent.focus(input)
+    expect(
+      screen.getByText(
+        /"jack" — only the exact word: jack, not qjackctl; "JACK" is the same as "jack"/,
+      ),
+    ).toBeDefined()
+
+    // Plain word: substring, so both the Jack and the Qjackctl entries appear.
+    fireEvent.change(input, { target: { value: 'jack' } })
+    expect(screen.getByRole('link', { name: /^Jack audio/ })).toBeDefined()
+    expect(
+      screen.getByRole('link', { name: /^Qjackctl interfaz/ }),
+    ).toBeDefined()
+
+    // Quoted: only the whole word "jack"; qjackctl does not match.
+    fireEvent.change(input, { target: { value: '"jack"' } })
+    expect(screen.getByRole('link', { name: /^Jack audio/ })).toBeDefined()
+    expect(
+      screen.queryByRole('link', { name: /^Qjackctl interfaz/ }),
+    ).toBeNull()
+
+    // Same with capitals.
+    fireEvent.change(input, { target: { value: '"JACK"' } })
+    expect(screen.getByRole('link', { name: /^Jack audio/ })).toBeDefined()
+    expect(
+      screen.queryByRole('link', { name: /^Qjackctl interfaz/ }),
+    ).toBeNull()
+  })
+
   it('filters with the tag operator', () => {
     render(<HeaderSearch articles={articles} routes={routes} base={base} />)
     fireEvent.change(screen.getByRole('searchbox'), {
@@ -117,5 +158,12 @@ describe('the header search', () => {
 
     expect(spanish.getAttribute('placeholder')).toBe('Buscar en PFSLE…')
     expect(spanish.getAttribute('aria-label')).toBe('Buscar en PFSLE')
+
+    fireEvent.focus(spanish)
+    expect(
+      screen.getByText(
+        /"jack" — solo la palabra exacta: jack, no qjackctl; "JACK" es lo mismo que "jack"/,
+      ),
+    ).toBeDefined()
   })
 })
